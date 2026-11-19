@@ -112,7 +112,11 @@ if (mode === '--local') await local();
 else if (mode === '--remote') await remote();
 else throw new Error('使い方: check-deps.ts --local | --remote');
 
-for (const w of warnings) console.warn(`△ ${w}`);
+// 警告（間接的に入る部品の放置など）は件数と先頭の5件だけ出す。全部見るときは VERBOSE=1
+const shown = process.env.VERBOSE ? warnings : warnings.slice(0, 5);
+for (const w of shown) console.warn(`△ ${w}`);
+if (warnings.length > shown.length)
+  console.warn(`△ ほか ${warnings.length - shown.length} 件（全部見るときは VERBOSE=1）`);
 if (problems.length) {
   for (const p of problems) console.error(`✗ ${p}`);
   process.exit(1);

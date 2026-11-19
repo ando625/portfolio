@@ -1,0 +1,45 @@
+# GitHub で回すのは軽い検査だけ（重い検査は手元の make ci で push の前に回す。C-1・D-8・D-9）
+#   secrets: push と PR のたびに、秘密情報の検出（gitleaks）
+#   audit:   週1回、部品の脆弱性（npm audit）
+# 部品は GitHub 公式のものだけを使い、SHA で固定する（D-6b の 7）
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    # 毎週月曜 9:00（日本時間）
+    - cron: '0 0 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  secrets:
+    if: github.event_name == 'push' || github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: 秘密情報の検出（make secrets-all と同じイメージ）
+        run: >-
+          docker run --rm -v "$PWD":/repo -w /repo
+          ghcr.io/gitleaks/gitleaks:v8.30.1@sha256:c00b6bd0aeb3071cbcb79009cb16a60dd9e0a7c60e2be9ab65d25e6bc8abbb7f
+          git --redact --no-banner /repo
+
+  audit:
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+      - name: 部品の脆弱性（ロックファイルだけを見る。部品は入れない）
+        run: npm audit --package-lock-only

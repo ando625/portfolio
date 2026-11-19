@@ -38,6 +38,16 @@ check: install
 	$(RUN) node scripts/check-media.ts
 	@echo "✓ make check が緑です"
 
+## push の前の全部の検査（CI と同じ中身＋ビルド。pre-push で自動で動く）
+ci: check
+	$(RUN) node scripts/check-deps.ts --remote
+	$(RUN) npm audit signatures
+	$(RUN) npm audit
+	$(RUN) sh -c 'rm -rf out .next && npm run build'
+	$(RUN) node scripts/check-export.ts
+	$(MAKE) -s secrets-all
+	@echo "✓ make ci が緑です"
+
 ## 秘密情報の検出: これからコミットする変更だけ（pre-commit で使う）
 secrets-staged:
 	$(GITLEAKS) git --pre-commit --staged --redact --no-banner /repo
