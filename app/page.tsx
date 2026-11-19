@@ -2,7 +2,7 @@
 export default function Home() {
   return (
     <main className="mx-auto max-w-3xl px-4 py-24">
-      <p className="text-sm font-semibold tracking-widest text-accent">PORTFOLIO</p>
+      <p className="text-accent text-sm font-semibold tracking-widest">PORTFOLIO</p>
       <h1 className="mt-2 text-3xl font-bold">ando-studio</h1>
       <p className="mt-4">準備中です。</p>
     </main>

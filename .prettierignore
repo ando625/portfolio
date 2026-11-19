@@ -1,0 +1,6 @@
+.next/
+out/
+node_modules/
+package-lock.json
+# 文書は表の形を手で整えているので、Formatter（書式を自動でそろえる道具）の対象にしない
+*.md
