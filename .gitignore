@@ -1,0 +1,29 @@
+# 秘密の値を書くファイル（見本の .env.example だけは git に入れる）
+.env
+.env.*
+!.env.example
+
+# 部品（npm ci で入れ直せる）
+node_modules/
+
+# Next.js のビルドの結果（Cloudflare Pages がビルドし直す）
+.next/
+out/
+next-env.d.ts
+*.tsbuildinfo
+
+# 検査やテストの途中で作られるファイル
+coverage/
+.cache/
+npm-debug.log*
+
+# ローカルの DB ファイル（このサイトでは使わないが、誤って入れないため）
+*.sqlite
+*.sqlite3
+*.db
+
+# 各自のパソコンだけの設定
+.claude/settings.local.json
+.DS_Store
+.vscode/
+.idea/
