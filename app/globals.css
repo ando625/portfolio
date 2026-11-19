@@ -1,0 +1,14 @@
+@import 'tailwindcss';
+
+/* 色の決まり（差し色をブルー中心にするかターコイズ中心にするかは未決定。決まったらここを直す） */
+@theme {
+  --color-paper: #fbfaf7;
+  --color-ink: #14213d;
+  --color-accent: #2563eb;
+  --color-accent-2: #14b8a6;
+}
+
+html {
+  color: var(--color-ink);
+  background: var(--color-paper);
+}
