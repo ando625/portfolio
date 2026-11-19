@@ -1,0 +1,8 @@
+#!/bin/sh
+# コミットの直前に走る検査（C-6）: 秘密情報の検出 → make check
+set -e
+cd "$(git rev-parse --show-toplevel)"
+echo "▶ pre-commit: 秘密情報の検出（gitleaks）"
+make -s secrets-staged
+echo "▶ pre-commit: make check"
+make -s check

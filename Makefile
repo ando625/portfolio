@@ -1,7 +1,9 @@
 # よく使うコマンド。中身は Docker のコンテナの中で動かす（パソコンに Node は要らない）
 RUN = docker compose run --rm -T app
+# 秘密情報の検出（gitleaks）。公式イメージを版と SHA で固定する（D-9）
+GITLEAKS = docker run --rm -v "$(CURDIR)":/repo -w /repo ghcr.io/gitleaks/gitleaks:v8.30.1@sha256:c00b6bd0aeb3071cbcb79009cb16a60dd9e0a7c60e2be9ab65d25e6bc8abbb7f
 
-.PHONY: setup dev build-image install check ci format
+.PHONY: setup dev build-image install check ci format secrets-staged secrets-all
 
 ## 最初に1回: git の検査（.githooks）を有効にして、コンテナを作る
 setup:
@@ -35,3 +37,11 @@ check: install
 	$(RUN) npm test
 	$(RUN) node scripts/check-media.ts
 	@echo "✓ make check が緑です"
+
+## 秘密情報の検出: これからコミットする変更だけ（pre-commit で使う）
+secrets-staged:
+	$(GITLEAKS) git --pre-commit --staged --redact --no-banner /repo
+
+## 秘密情報の検出: 履歴をすべて（make ci で使う）
+secrets-all:
+	$(GITLEAKS) git --redact --no-banner /repo
