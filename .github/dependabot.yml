@@ -1,0 +1,31 @@
+# 部品の更新を月1回知らせる（D-14）。PR は手元で make ci を回してからマージする（docs/update-policy.md）
+version: 2
+updates:
+  - package-ecosystem: 'npm'
+    directory: '/'
+    schedule:
+      interval: 'monthly'
+    # 公開から7日たった版だけを提案させる（D-6b の「できたばかりの版は弾く」とそろえる）
+    cooldown:
+      default-days: 7
+    # 小さい更新は1つの PR にまとめる。大きい更新（メジャー版）は1つずつ別の PR にする
+    groups:
+      minor-and-patch:
+        update-types:
+          - 'minor'
+          - 'patch'
+    open-pull-requests-limit: 5
+
+  - package-ecosystem: 'github-actions'
+    directory: '/'
+    schedule:
+      interval: 'monthly'
+    cooldown:
+      default-days: 7
+
+  - package-ecosystem: 'docker'
+    directory: '/'
+    schedule:
+      interval: 'monthly'
+    cooldown:
+      default-days: 7
