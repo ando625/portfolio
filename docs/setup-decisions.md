@@ -92,7 +92,7 @@
 | GitHub Actions | 手元と同じコマンド | 軽い検査だけ（gitleaks と週1回の npm audit） | C-1 の「重い検査は手元の push の時点で回す」に合わせた |
 
 ## 残っていること（2026-11-19 時点）
-- `make ci` は、`npm audit` が minimatch の脆弱性（moderate・ビルドだけの部品・GHSA-g3hv-75wg-m249）で赤。直った eslint 10.15.0 が公開から7日たつ 2026-11-20 に上げる（`docs/vulnerability-triage.md`）。
+- `make ci` は、`npm audit` が minimatch の脆弱性（moderate・ビルドだけの部品・GHSA-g3hv-75wg-m249）で赤。直った eslint 10.15.0 が公開から7日たつ 2026-11-21 6:34（日本時間）以降に上げる（`docs/vulnerability-triage.md`）。
 - `.env.example` をユーザーが作る（中身はコメントだけ。キーの名前も今は無い）。
 - GitHub のリポジトリの作成・push・Secret scanning と Push protection の設定・Cloudflare Pages の接続（ユーザーが画面で行う）。
 
