@@ -158,10 +158,43 @@ export const works: Work[] = [
         media: {
           kind: 'image',
           src: '/works/jobmatch-ai/thumbnail.webp',
-          alt: 'JobMatch AI のトップ画面。AIが求人を提案する紹介とイラスト',
+          alt: '求人の詳細画面。AIマッチスコア71点と、AIが書いた診断の文',
           width: 1200,
           height: 675,
         },
+      },
+      {
+        role: 'screenshot',
+        media: {
+          kind: 'image',
+          src: '/works/jobmatch-ai/ai-match.webp',
+          alt: '求人の詳細画面。AIマッチスコア71点と、AIが書いた診断の文',
+          width: 1280,
+          height: 720,
+        },
+        caption: 'AIマッチ診断',
+      },
+      {
+        role: 'screenshot',
+        media: {
+          kind: 'image',
+          src: '/works/jobmatch-ai/ai-trend.webp',
+          alt: 'トレンド・スキル分析の画面。Reactについて AI が答えた文',
+          width: 1280,
+          height: 720,
+        },
+        caption: 'スキルのトレンド分析',
+      },
+      {
+        role: 'screenshot',
+        media: {
+          kind: 'image',
+          src: '/works/jobmatch-ai/ai-company.webp',
+          alt: '企業向けAI診断。応募者の採用のメリット・懸念点・結論',
+          width: 1280,
+          height: 720,
+        },
+        caption: '企業向けのAI診断',
       },
       {
         role: 'screenshot',
@@ -214,7 +247,7 @@ export const works: Work[] = [
       '投稿された報告を Python と Gemini が分析し、「順調」「要確認」「リスクあり」の3段階で自動で仕分ける',
       '長い報告も3行ほどに要約し、朝の進捗確認を短くする',
       '毎日のスコアをグラフにして、チームの調子の変化を数字でつかめるようにした',
-      '社内マニュアル（PDF）を読み取って質問に答える AI 相談室（RAG）。検索は自分のコンテナの中で行い、外部サービスの障害に左右されにくくした',
+      '社内マニュアルを読み取って質問に答える AI 相談室（RAG）。検索は自分のコンテナの中で行い、外部サービスの障害に左右されにくくした',
     ],
     attachments: [
       {
@@ -231,12 +264,34 @@ export const works: Work[] = [
         role: 'screenshot',
         media: {
           kind: 'image',
-          src: '/works/checkpoint-ai/reports.webp',
-          alt: '業務報告の一覧。AIの判定「順調」とスコアが表示されている',
+          src: '/works/checkpoint-ai/ai-report.webp',
+          alt: '投稿した業務報告。AIの判定「要確認」・スコア・AIの要約',
           width: 1280,
           height: 720,
         },
-        caption: 'AIが仕分けた業務報告',
+        caption: 'AIが仕分けて要約した業務報告',
+      },
+      {
+        role: 'screenshot',
+        media: {
+          kind: 'image',
+          src: '/works/checkpoint-ai/ai-insights.webp',
+          alt: 'AI詳細分析の画面。来週の予測スコア・AIの総評・話題ごとの傾向',
+          width: 1280,
+          height: 720,
+        },
+        caption: 'AIによるチームの分析',
+      },
+      {
+        role: 'screenshot',
+        media: {
+          kind: 'image',
+          src: '/works/checkpoint-ai/ai-chat.webp',
+          alt: '社内マニュアル AI相談室。有給休暇と手当の質問に AI が答えている',
+          width: 1280,
+          height: 720,
+        },
+        caption: 'マニュアルに答えるAI相談室',
       },
       {
         role: 'screenshot',
