@@ -90,6 +90,7 @@
 | .claude/settings.json の deny | `.env.*` を読む | `.env`・`.env.local`・`.env.*.local`・`.env.development`・`.env.production`・`.env.test` を名前で指定 | `.env.*` だと `.env.example` まで読めなくなるため |
 | .env.example | AI が作る | **ユーザーが作る** | 作業中の AI の許可設定（`.env.*` の書き込みの禁止）に当たったため。中身は下の「残っていること」 |
 | GitHub Actions | 手元と同じコマンド | 軽い検査だけ（gitleaks と週1回の npm audit） | C-1 の「重い検査は手元の push の時点で回す」に合わせた |
+| デザイン | 明るい背景・ブルーかターコイズの差し色 | ダークネイビーの背景とガラスのバブル（`docs/adr/0005-design-glass-bubbles.md`） | 最初のデザインは仮のものだった。2026-11-20 にユーザーが参考デザインを用意し、正式に決めた |
 
 ## 残っていること（2026-11-19 時点）
 - `make ci` は、`npm audit` が minimatch の脆弱性（moderate・ビルドだけの部品・GHSA-g3hv-75wg-m249）で赤。直った eslint 10.15.0 が公開から7日たつ 2026-11-21 6:34（日本時間）以降に上げる（`docs/vulnerability-triage.md`）。
