@@ -4,29 +4,12 @@
 // 2026-11-20: 5つのアプリの紹介文は、各リポジトリの README から下書きした。本人が直してから 'published' にする。
 // 5つとも、教材や課題ではない自主制作で、担当した範囲（role）は個人制作だと本人に確かめた（2026-11-20）。
 // market-analyzer は、本人の判断で載せない（2026-11-20）。
-// 公開する前に足すもの: 画面写真（thumbnail を1つ以上）・完成した年月（createdOn）。
+// 完成した年月（createdOn）は、本人の話（作るのにかかったのは最初のコミットから長くても1週間ほど）をもとに、
+// 最初のコミットの日に1週間を足した月にした。同じ月の作品は、最初のコミットが新しい順に並べた（並べ替えは順番を保つため）。
+// 公開する前に足すもの: 画面写真（thumbnail を1つ以上）。
 import type { Work } from '../types/work.ts';
 
 export const works: Work[] = [
-  {
-    slug: 'qrorder',
-    title: 'Digital Menu',
-    category: 'app',
-    status: 'draft',
-    summary: 'QR コードを読むだけで、テーブルから注文が届く飲食店向けのモバイルオーダー',
-    purpose:
-      '少ない人数でもお店を回せるように、注文を取る・伝票を運ぶ手間をシステムに任せる。注文の記録を売上の分析にも使えるようにする。',
-    role: '企画・設計・フロントエンド・バックエンド・環境構築（個人制作）',
-    highlights: [
-      'お客はログイン不要。QR コードから開いたページで、そのまま注文できるようにした',
-      '注文した瞬間に、厨房の画面へ通知が届く（Laravel Reverb の WebSocket）。ページを読み込み直す必要がない',
-      '注文全体ではなく料理1品ずつ「提供済み」を管理し、複数品の注文でも出し忘れを防ぐ',
-      '日別の売上・注文件数・人気料理のランキングを、管理画面のダッシュボードで見られる',
-    ],
-    attachments: [],
-    tools: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Laravel 13', 'PHP 8.5', 'Laravel Reverb', 'MySQL', 'Docker'],
-    links: { repo: 'https://github.com/ando625/QROrder' },
-  },
   {
     slug: 'mystic-japan',
     title: '日本神秘紀行',
@@ -55,6 +38,58 @@ export const works: Work[] = [
       'Docker',
     ],
     links: { repo: 'https://github.com/ando625/mystic-japan' },
+    createdOn: '2026-07',
+  },
+  {
+    slug: 'qrorder',
+    title: 'Digital Menu',
+    category: 'app',
+    status: 'draft',
+    summary: 'QR コードを読むだけで、テーブルから注文が届く飲食店向けのモバイルオーダー',
+    purpose:
+      '少ない人数でもお店を回せるように、注文を取る・伝票を運ぶ手間をシステムに任せる。注文の記録を売上の分析にも使えるようにする。',
+    role: '企画・設計・フロントエンド・バックエンド・環境構築（個人制作）',
+    highlights: [
+      'お客はログイン不要。QR コードから開いたページで、そのまま注文できるようにした',
+      '注文した瞬間に、厨房の画面へ通知が届く（Laravel Reverb の WebSocket）。ページを読み込み直す必要がない',
+      '注文全体ではなく料理1品ずつ「提供済み」を管理し、複数品の注文でも出し忘れを防ぐ',
+      '日別の売上・注文件数・人気料理のランキングを、管理画面のダッシュボードで見られる',
+    ],
+    attachments: [],
+    tools: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Laravel 13', 'PHP 8.5', 'Laravel Reverb', 'MySQL', 'Docker'],
+    links: { repo: 'https://github.com/ando625/QROrder' },
+    createdOn: '2026-04',
+  },
+  {
+    slug: 'jobmatch-ai',
+    title: 'JobMatch AI',
+    category: 'app',
+    status: 'draft',
+    summary: 'スキルの一致度と AI の診断で、合う求人が分かる転職マッチングサービス',
+    purpose:
+      '自分に合う求人かどうかの判断にかかる時間を減らす。スキルを登録するだけで一致度が分かり、気になる求人だけ AI の詳しい分析を受けられるようにする。',
+    role: '企画・設計・フロントエンド・バックエンド・AI 連携・環境構築（個人制作）',
+    highlights: [
+      '求人カードには、登録したスキルと求人の必須スキルの一致度（0〜100%）をいつも表示する',
+      'Gemini API は「AI マッチ診断」を押したときだけ呼び、費用の無駄をなくした。自己紹介と仕事内容も合わせて分析する',
+      '求職者・企業・管理者の3つの立場ごとに、使える画面と API を Laravel の Policy と Middleware で分けた',
+      '企業と求職者が、応募から面接の調整までアプリの中でやり取りできるメッセージ機能',
+    ],
+    attachments: [],
+    tools: [
+      'Next.js',
+      'TypeScript',
+      'Tailwind CSS',
+      'Laravel 13',
+      'PHP 8.5',
+      'Python',
+      'FastAPI',
+      'Gemini API',
+      'MySQL',
+      'Docker',
+    ],
+    links: { repo: 'https://github.com/ando625/jobmatchAI' },
+    createdOn: '2026-03',
   },
   {
     slug: 'checkpoint-ai',
@@ -86,6 +121,7 @@ export const works: Work[] = [
       'Docker',
     ],
     links: { repo: 'https://github.com/ando625/checkpointAI' },
+    createdOn: '2026-03',
   },
   {
     slug: 'snsapp',
@@ -105,35 +141,6 @@ export const works: Work[] = [
     attachments: [],
     tools: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Laravel 13', 'PHP 8.5', 'Python', 'MySQL', 'Docker'],
     links: { repo: 'https://github.com/ando625/snsapp' },
-  },
-  {
-    slug: 'jobmatch-ai',
-    title: 'JobMatch AI',
-    category: 'app',
-    status: 'draft',
-    summary: 'スキルの一致度と AI の診断で、合う求人が分かる転職マッチングサービス',
-    purpose:
-      '自分に合う求人かどうかの判断にかかる時間を減らす。スキルを登録するだけで一致度が分かり、気になる求人だけ AI の詳しい分析を受けられるようにする。',
-    role: '企画・設計・フロントエンド・バックエンド・AI 連携・環境構築（個人制作）',
-    highlights: [
-      '求人カードには、登録したスキルと求人の必須スキルの一致度（0〜100%）をいつも表示する',
-      'Gemini API は「AI マッチ診断」を押したときだけ呼び、費用の無駄をなくした。自己紹介と仕事内容も合わせて分析する',
-      '求職者・企業・管理者の3つの立場ごとに、使える画面と API を Laravel の Policy と Middleware で分けた',
-      '企業と求職者が、応募から面接の調整までアプリの中でやり取りできるメッセージ機能',
-    ],
-    attachments: [],
-    tools: [
-      'Next.js',
-      'TypeScript',
-      'Tailwind CSS',
-      'Laravel 13',
-      'PHP 8.5',
-      'Python',
-      'FastAPI',
-      'Gemini API',
-      'MySQL',
-      'Docker',
-    ],
-    links: { repo: 'https://github.com/ando625/jobmatchAI' },
+    createdOn: '2026-03',
   },
 ];
