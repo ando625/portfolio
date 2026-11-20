@@ -39,6 +39,11 @@ export type VideoDetails = {
   aiTools?: { name: string; usage: string; licenseCheckedOn?: string }[];
 };
 
+// バナーなど静止画のデザイン。AI で作るときは、使ったツールと規約を確かめた日を書く（ADR-0005）
+export type DesignDetails = {
+  aiTools?: { name: string; usage: string; licenseCheckedOn?: string }[];
+};
+
 export type Work = {
   slug: string;
   title: string;
@@ -53,4 +58,5 @@ export type Work = {
   links?: { demo?: string; repo?: string };
   createdOn?: string;
   video?: VideoDetails;
+  design?: DesignDetails;
 };

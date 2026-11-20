@@ -75,3 +75,16 @@ test('AI 動画は規約を確かめた日が無いと止める', () => {
     0,
   );
 });
+
+test('バナーは使った AI ツール（使っていなければ空の配列）と規約を確かめた日が無いと止める', () => {
+  const base = { slug: 'bn', category: 'banner' as const };
+  assert.equal(validateWorks([sample(base)]).length, 1);
+  assert.equal(validateWorks([sample({ ...base, design: { aiTools: [{ name: 'X', usage: '生成' }] } })]).length, 1);
+  assert.equal(
+    validateWorks([
+      sample({ ...base, design: { aiTools: [{ name: 'X', usage: '生成', licenseCheckedOn: '2026-11-20' }] } }),
+    ]).length,
+    0,
+  );
+  assert.equal(validateWorks([sample({ ...base, design: { aiTools: [] } })]).length, 0);
+});

@@ -36,6 +36,11 @@ export function validateWorks(works: readonly Work[]): string[] {
     if (w.category === 'ai-video' && !w.video?.aiTools?.every((t) => t.licenseCheckedOn)) {
       problems.push(`${at}: AI 動画は、使った AI ツールの規約を確かめた日（licenseCheckedOn）を書く`);
     }
+    if (w.category === 'banner' && !w.design?.aiTools?.every((t) => t.licenseCheckedOn)) {
+      problems.push(
+        `${at}: バナーは、使った AI ツール（使っていなければ空の配列）と規約を確かめた日（licenseCheckedOn）を書く`,
+      );
+    }
   }
   return problems;
 }
