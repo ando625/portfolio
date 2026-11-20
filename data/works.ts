@@ -1,8 +1,10 @@
 // 作品の台帳。作品はここにだけ書く。ページや部品からは直接読まず、lib/works.ts を通す（D-13）。
 // 架空の作品は書かない。作りかけは status: 'draft' にする（公開されない）。
 //
-// 2026-11-20: 6つのアプリの紹介文は、各リポジトリの README から下書きした。本人が直してから 'published' にする。
-// 公開する前に足すもの: 画面写真（thumbnail を1つ以上）・完成した年月（createdOn）。担当した範囲（role）は、6つとも個人制作だと本人に確かめた（2026-11-20）。
+// 2026-11-20: 5つのアプリの紹介文は、各リポジトリの README から下書きした。本人が直してから 'published' にする。
+// 5つとも、教材や課題ではない自主制作で、担当した範囲（role）は個人制作だと本人に確かめた（2026-11-20）。
+// market-analyzer は、本人の判断で載せない（2026-11-20）。
+// 公開する前に足すもの: 画面写真（thumbnail を1つ以上）・完成した年月（createdOn）。
 import type { Work } from '../types/work.ts';
 
 export const works: Work[] = [
@@ -103,37 +105,6 @@ export const works: Work[] = [
     attachments: [],
     tools: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Laravel 13', 'PHP 8.5', 'Python', 'MySQL', 'Docker'],
     links: { repo: 'https://github.com/ando625/snsapp' },
-  },
-  {
-    slug: 'market-analyzer',
-    title: 'Market Analyzer',
-    category: 'app',
-    status: 'draft',
-    summary: '書籍の価格と評価を自動で集めて、カテゴリごとに分析する市場分析ツール',
-    purpose:
-      'スクレイピングの技術と、ネット上のルールやマナーを一緒に学ぶ。練習用に許可されたサイト（books.toscrape.com）だけを対象に、集めたデータを役に立つ情報に加工する。',
-    role: '企画・設計・フロントエンド・バックエンド・データ収集・環境構築（個人制作）',
-    highlights: [
-      'Python がデータを集め、Laravel が保存と集計、Next.js がグラフ表示と、役割をはっきり分けた',
-      '1時間ごとに自動で集め直し、ボタンを押さなくても新しいデータを保つ',
-      '「評価が高くて安い」カテゴリを自動で見つけ、掘り出し物として目立たせる',
-      '相手のサーバーに負担をかけないよう、取りに行く間隔を空けた。保存は全部成功か全部失敗かを保証する',
-    ],
-    attachments: [],
-    tools: [
-      'Next.js',
-      'TypeScript',
-      'Tailwind CSS',
-      'Recharts',
-      'Laravel 13',
-      'PHP 8.5',
-      'Python',
-      'FastAPI',
-      'BeautifulSoup4',
-      'MySQL',
-      'Docker',
-    ],
-    links: { repo: 'https://github.com/ando625/market-analyzer' },
   },
   {
     slug: 'jobmatch-ai',

@@ -9,7 +9,7 @@
 - [ ] 正式なデザイン（`docs/adr/0005-design-glass-bubbles.md`）: ダークネイビーの背景・ガラスのバブル・飾りの泡・弾けて一覧へ移る動き・Bento Grid（大きさの違うカードを敷き詰める並べ方）の一覧
 - [ ] バブルの素材: とんぼ玉の模様（青・紫・緑）の透明な WebP（軽い画像の形式のこと）。AI で作るなら、規約を確かめた日を残す
 - [ ] 部品: 実績カード・カテゴリの絞り込み（カテゴリ別のページへのリンク）・画像・YouTube（押したら再生／自動再生（消音））・動画ファイル（一時停止ボタン付き）・16:9 と 9:16 の枠
-- [ ] 載せるアプリ6つの紹介文（README とコードから下書きし、ユーザーが直す）: QROrder（代表作）・mystic-japan・checkpointAI・snsapp・market-analyzer・jobmatchAI
+- [ ] 載せるアプリ5つの紹介文（README とコードから下書きし、ユーザーが直す）: QROrder（代表作）・mystic-japan・checkpointAI・snsapp・jobmatchAI（market-analyzer は 2026-11-20 に載せないと決めた）
 - [ ] スマートフォン対応・色のコントラスト・キーボードだけでの操作
 - [ ] ページのタイトル・説明文・OGP（SNS で共有したときの表示のこと）・`sitemap.xml`
 - [ ] `public/_headers`（Cloudflare Pages（無料でサイトを置ける場所のこと）でセキュリティ用のヘッダーを付ける設定）

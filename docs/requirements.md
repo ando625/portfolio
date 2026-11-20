@@ -8,8 +8,9 @@
 - 仕事を頼むかもしれない人（個人・小さな会社の担当者）。スマートフォンで見ることも多い。
 
 ## 載せるもの
-- 今: Phase 1 で更新を済ませた Web アプリ6つ
-  - QROrder（代表作）・mystic-japan・checkpointAI・snsapp・market-analyzer・jobmatchAI
+- 今: Phase 1 で更新を済ませた Web アプリ5つ（どれも教材や課題ではない自主制作）
+  - QROrder（代表作）・mystic-japan・checkpointAI・snsapp・jobmatchAI
+  - market-analyzer は載せない（2026-11-20 にユーザーが決めた）
 - 将来: 下の6つのカテゴリの作品を、できたものから足す
   - Web アプリ開発（`app`）／Web サイト・LP 制作（`website`）／バナー・広告画像制作（`banner`）／AI 動画制作（`ai-video`）／インタラクティブコンテンツ（`interactive`）／業務ツール・自動化（`tool`）
   - AI 動画は、企業・商品の PR 動画とストーリー動画の両方を載せる予定
