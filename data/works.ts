@@ -6,7 +6,7 @@
 // market-analyzer は、本人の判断で載せない（2026-11-20）。
 // 完成した年月（createdOn）は、本人の話（作るのにかかったのは最初のコミットから長くても1週間ほど）をもとに、
 // 最初のコミットの日に1週間を足した月にした。同じ月の作品は、最初のコミットが新しい順に並べた（並べ替えは順番を保つため）。
-// 公開する前に足すもの: 画面写真（thumbnail を1つ以上）。
+// 画面写真は 2026-11-20 に、各アプリを手元の Docker で動かし、見本のデータだけで撮った（日本神秘紀行は公開中のサイトから）。
 import type { Work } from '../types/work.ts';
 
 export const works: Work[] = [
@@ -25,7 +25,40 @@ export const works: Work[] = [
       'スポットのことを質問できる AI 旅ガイド（Gemini API）。スポットの神話や歴史を渡して、その場所に合った答えを返す',
       'アプリ全体とスポットごとの BGM、静止画がゆっくり動く演出で、ゲームのような没入感を出した',
     ],
-    attachments: [],
+    attachments: [
+      {
+        role: 'thumbnail',
+        media: {
+          kind: 'image',
+          src: '/works/mystic-japan/thumbnail.webp',
+          alt: '日本神秘紀行のホーム画面。鳥居と滝の夜景にメニューが並ぶ',
+          width: 1200,
+          height: 675,
+        },
+      },
+      {
+        role: 'screenshot',
+        media: {
+          kind: 'image',
+          src: '/works/mystic-japan/map.webp',
+          alt: '日本地図にスポットのピンが並ぶ「日本の絶景MAP」の画面',
+          width: 1280,
+          height: 720,
+        },
+        caption: '日本地図からスポットを選ぶ',
+      },
+      {
+        role: 'screenshot',
+        media: {
+          kind: 'image',
+          src: '/works/mystic-japan/spot.webp',
+          alt: 'スポット「青い池」の詳細画面。オーロラと青い池の画像',
+          width: 1280,
+          height: 720,
+        },
+        caption: 'スポットの詳細（画像・BGM・AI旅ガイド・御朱印）',
+      },
+    ],
     tools: [
       'Next.js',
       'TypeScript',
@@ -55,7 +88,51 @@ export const works: Work[] = [
       '注文全体ではなく料理1品ずつ「提供済み」を管理し、複数品の注文でも出し忘れを防ぐ',
       '日別の売上・注文件数・人気料理のランキングを、管理画面のダッシュボードで見られる',
     ],
-    attachments: [],
+    attachments: [
+      {
+        role: 'thumbnail',
+        media: {
+          kind: 'image',
+          src: '/works/qrorder/thumbnail.webp',
+          alt: 'Digital Menu のトップ画面。ピザの写真の上に店名と入店ボタン',
+          width: 1200,
+          height: 675,
+        },
+      },
+      {
+        role: 'screenshot',
+        media: {
+          kind: 'image',
+          src: '/works/qrorder/menu-mobile.webp',
+          alt: 'スマートフォンで開いたテーブル1のメニュー画面',
+          width: 780,
+          height: 1688,
+        },
+        caption: 'お客のメニュー（スマートフォン）',
+      },
+      {
+        role: 'screenshot',
+        media: {
+          kind: 'image',
+          src: '/works/qrorder/kitchen.webp',
+          alt: '厨房の画面。テーブルごとに注文と提供済みボタンが並ぶ',
+          width: 1280,
+          height: 720,
+        },
+        caption: '厨房の画面（Kitchen Display）',
+      },
+      {
+        role: 'screenshot',
+        media: {
+          kind: 'image',
+          src: '/works/qrorder/sales.webp',
+          alt: '売上レポートの画面。売上・注文数・人気メニュー・カテゴリ別売上',
+          width: 1280,
+          height: 720,
+        },
+        caption: '売上ダッシュボード',
+      },
+    ],
     tools: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Laravel 13', 'PHP 8.5', 'Laravel Reverb', 'MySQL', 'Docker'],
     links: { repo: 'https://github.com/ando625/QROrder' },
     createdOn: '2026-04',
@@ -75,7 +152,40 @@ export const works: Work[] = [
       '求職者・企業・管理者の3つの立場ごとに、使える画面と API を Laravel の Policy と Middleware で分けた',
       '企業と求職者が、応募から面接の調整までアプリの中でやり取りできるメッセージ機能',
     ],
-    attachments: [],
+    attachments: [
+      {
+        role: 'thumbnail',
+        media: {
+          kind: 'image',
+          src: '/works/jobmatch-ai/thumbnail.webp',
+          alt: 'JobMatch AI のトップ画面。AIが求人を提案する紹介とイラスト',
+          width: 1200,
+          height: 675,
+        },
+      },
+      {
+        role: 'screenshot',
+        media: {
+          kind: 'image',
+          src: '/works/jobmatch-ai/jobs.webp',
+          alt: '求人カードの一覧。各カードにスキル適合度が表示されている',
+          width: 1280,
+          height: 720,
+        },
+        caption: '求人ごとのスキル適合度',
+      },
+      {
+        role: 'screenshot',
+        media: {
+          kind: 'image',
+          src: '/works/jobmatch-ai/company.webp',
+          alt: '企業の管理画面。掲載中の求人と応募者数の一覧',
+          width: 1280,
+          height: 720,
+        },
+        caption: '企業向けの管理画面',
+      },
+    ],
     tools: [
       'Next.js',
       'TypeScript',
@@ -106,7 +216,39 @@ export const works: Work[] = [
       '毎日のスコアをグラフにして、チームの調子の変化を数字でつかめるようにした',
       '社内マニュアル（PDF）を読み取って質問に答える AI 相談室（RAG）。検索は自分のコンテナの中で行い、外部サービスの障害に左右されにくくした',
     ],
-    attachments: [],
+    attachments: [
+      {
+        role: 'thumbnail',
+        media: {
+          kind: 'image',
+          src: '/works/checkpoint-ai/thumbnail.webp',
+          alt: '分析データの画面。平均スコア・週間推移・ステータス分布のグラフ',
+          width: 1200,
+          height: 675,
+        },
+      },
+      {
+        role: 'screenshot',
+        media: {
+          kind: 'image',
+          src: '/works/checkpoint-ai/reports.webp',
+          alt: '業務報告の一覧。AIの判定「順調」とスコアが表示されている',
+          width: 1280,
+          height: 720,
+        },
+        caption: 'AIが仕分けた業務報告',
+      },
+      {
+        role: 'screenshot',
+        media: {
+          kind: 'image',
+          src: '/works/checkpoint-ai/top.webp',
+          alt: 'CheckPoint AI のトップ画面',
+          width: 1280,
+          height: 720,
+        },
+      },
+    ],
     tools: [
       'Next.js',
       'TypeScript',
@@ -138,7 +280,39 @@ export const works: Work[] = [
       'コメントやいいねがあると、ベルのマークに未読の数が出て、押すとその投稿まで移動する',
       'スマートフォンでもパソコンでも、文字が重ならず押しやすいレイアウトにした',
     ],
-    attachments: [],
+    attachments: [
+      {
+        role: 'thumbnail',
+        media: {
+          kind: 'image',
+          src: '/works/snsapp/thumbnail.webp',
+          alt: 'タイムライン。前向きな投稿が金色の枠とお祝いの言葉で表示されている',
+          width: 1200,
+          height: 675,
+        },
+      },
+      {
+        role: 'screenshot',
+        media: {
+          kind: 'image',
+          src: '/works/snsapp/timeline-mobile.webp',
+          alt: 'スマートフォンで開いたタイムライン',
+          width: 780,
+          height: 1688,
+        },
+        caption: 'タイムライン（スマートフォン）',
+      },
+      {
+        role: 'screenshot',
+        media: {
+          kind: 'image',
+          src: '/works/snsapp/top.webp',
+          alt: 'EagleChat のトップ画面。ログインと登録のボタン',
+          width: 1280,
+          height: 720,
+        },
+      },
+    ],
     tools: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Laravel 13', 'PHP 8.5', 'Python', 'MySQL', 'Docker'],
     links: { repo: 'https://github.com/ando625/snsapp' },
     createdOn: '2026-03',
