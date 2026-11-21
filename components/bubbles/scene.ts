@@ -1,0 +1,60 @@
+// 1画面目の構図（ADR-0005）。ユーザーが用意した完成イメージ（1672×941）から測った値を、
+// 1画面目の幅に対する割合で持つ。cx・cy は玉の中心、d は直径。
+import type { BubbleKind } from '../../lib/bubbles.ts';
+
+export type Place = { cx: number; cy: number; d: number };
+export type DecorKind = 'small' | 'flower' | 'purple' | 'green';
+
+/** 作品のバブルの置き場所（作品の種類ごと） */
+export const SLOT: Record<BubbleKind, Place> = {
+  'web-app': { cx: 0.4115, cy: 0.2703, d: 0.344 },
+  design: { cx: 0.7727, cy: 0.1782, d: 0.266 },
+  'ai-motion': { cx: 0.7087, cy: 0.393, d: 0.263 },
+};
+
+/**
+ * 作品がまだ無い種類の場所には、同じ色のガラス玉を「飾りの泡」として置く（作品も文字も入れない。2026-11-21 本人が決めた）。
+ * 作品ができてバブルを出すと、飾りは自動で消える。
+ */
+export const EMPTY_SLOT_GLASS: Partial<Record<BubbleKind, DecorKind>> = { design: 'purple', 'ai-motion': 'green' };
+
+/** スマートフォン（縦に並べるとき）の飾りの置き場所。無いものはスマートフォンでは出さない */
+export type NarrowPlace = { left: string; top: string; size: string };
+
+export type DecorItem = Place & { kind: DecorKind; narrow?: NarrowPlace };
+
+const NARROW_GLASS: Record<string, NarrowPlace> = {
+  purple: { left: '64%', top: '-4%', size: '30vw' },
+  green: { left: '-6%', top: '62%', size: '26vw' },
+};
+
+/** 作品のバブル以外の飾り（花の大きめの泡と、小さな泡） */
+const EXTRA: DecorItem[] = [
+  { cx: 0.574, cy: 0.0897, d: 0.114, kind: 'flower' },
+  { cx: 0.915, cy: 0.368, d: 0.078, kind: 'small', narrow: { left: '6%', top: '2%', size: '9vw' } },
+  { cx: 0.975, cy: 0.173, d: 0.066, kind: 'small' },
+  { cx: 0.335, cy: 0.502, d: 0.054, kind: 'small', narrow: { left: '84%', top: '86%', size: '8vw' } },
+];
+
+/** 出すバブルの種類から、飾りの一覧を決める */
+export function decorFor(shown: readonly BubbleKind[]): DecorItem[] {
+  const glass = (Object.keys(EMPTY_SLOT_GLASS) as BubbleKind[])
+    .filter((k) => !shown.includes(k))
+    .map((k) => {
+      const kind = EMPTY_SLOT_GLASS[k]!;
+      return { ...SLOT[k], kind, narrow: NARROW_GLASS[kind] };
+    });
+  return [...glass, ...EXTRA];
+}
+
+/** 文字の上に玉が入らないよう、動く範囲の左端（幅に対する割合） */
+export const LEFT_WALL = 0.22;
+
+/** 広い画面での置き場所を、CSS の変数（cqw は1画面目の幅の1%）にする */
+export function placeVars(p: Place): Record<string, string> {
+  return {
+    '--l': `${((p.cx - p.d / 2) * 100).toFixed(2)}cqw`,
+    '--t': `${((p.cy - p.d / 2) * 100).toFixed(2)}cqw`,
+    '--d': `${(p.d * 100).toFixed(2)}cqw`,
+  };
+}

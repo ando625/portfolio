@@ -1,47 +1,28 @@
 'use client';
 
 import { useRouter } from 'next/navigation';
-import { useLayoutEffect, useRef, useState, useSyncExternalStore, type MouseEvent } from 'react';
-import { initialLayout, step, type Pointer } from '../../lib/bubble-physics.ts';
+import { useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore, type MouseEvent } from 'react';
+import { step, type Body, type Pointer } from '../../lib/bubble-physics.ts';
 import type { BubbleData } from '../../lib/bubbles.ts';
 import { Bubble } from './Bubble';
-import { DecorBubble, type DecorKind } from './DecorBubble';
+import { DecorBubble } from './DecorBubble';
 import { PopTransition } from './PopTransition';
+import { decorFor, LEFT_WALL, SLOT, type Place } from './scene';
 
 /**
  * トップのバブルの動き（ADR-0005・docs/spec.md「トップのバブル」）。
+ * 置き場所は CSS だけで決まる（scene.ts）。動きが無くても、完成イメージと同じ構図になる。
  * - static: 動きを減らす設定のとき。止まったバブル。押すと弾けずにそのまま移る
  * - float: スマートフォン（幅が狭いとき）。縦に並べてゆっくり漂うだけ。タップで弾ける
- * - physics: それ以外。漂う・マウスで押すと逃げる・ぶつかって跳ね返る。押すと弾ける
- * サーバーで作る最初の HTML は static の形（ふつうのリンク）。ブラウザで動きを足す。
+ * - physics: それ以外。元の位置のまわりを漂い、マウスで押すと逃げ、ぶつかって跳ね返る。押すと弾ける
  */
 type Mode = 'static' | 'float' | 'physics';
 
 const REDUCE = '(prefers-reduced-motion: reduce)';
 const NARROW = '(max-width: 767px)';
-const FIELD_HEIGHT = 600;
 const POP_MS = 520;
-
-type Decor = { r: number; left: string; top: string; kind?: DecorKind };
-
-// 飾りの泡の大きさ（半径）と、動かないときの置き場所。先頭は花の模様の大きめの泡（ADR-0005）
-const DECOR: Decor[] = [
-  { r: 92, left: '64%', top: '2%', kind: 'flower' },
-  { r: 40, left: '4%', top: '10%' },
-  { r: 26, left: '86%', top: '58%' },
-  { r: 34, left: '8%', top: '74%' },
-  { r: 20, left: '70%', top: '86%' },
-  { r: 28, left: '36%', top: '2%' },
-];
-
-// スマートフォンでは、大きなバブルに重ならないよう、端に小さく置く
-const DECOR_NARROW: Decor[] = [
-  { r: 44, left: '72%', top: '-4%', kind: 'flower' },
-  { r: 16, left: '2%', top: '4%' },
-  { r: 20, left: '84%', top: '86%' },
-];
-
-const mainRadius = (count: number) => (count === 1 ? 185 : count === 2 ? 150 : 130);
+// ぶつかる大きさは、見た目より少し小さくする（玉の縁は透けているので、少し重なって見えても自然）
+const HIT = 0.85;
 
 function subscribe(onChange: () => void) {
   const lists = [REDUCE, NARROW].map((q) => window.matchMedia(q));
@@ -59,14 +40,15 @@ export function BubbleField({ bubbles }: { bubbles: BubbleData[] }) {
   const fieldRef = useRef<HTMLDivElement>(null);
   const els = useRef<(HTMLElement | null)[]>([]);
   const [pop, setPop] = useState<{ x: number; y: number; index: number } | null>(null);
-  const physics = mode === 'physics';
-  const r = mainRadius(bubbles.length);
+  const decor = useMemo(() => decorFor(bubbles.map((b) => b.kind)), [bubbles]);
+  const places: Place[] = useMemo(() => [...bubbles.map((b) => SLOT[b.kind]), ...decor], [bubbles, decor]);
 
   useLayoutEffect(() => {
     const field = fieldRef.current;
-    if (!physics || !field) return;
-    let width = field.clientWidth;
-    const bodies = initialLayout([...bubbles.map(() => r), ...DECOR.map((d) => d.r)], width, FIELD_HEIGHT);
+    if (mode !== 'physics' || !field) return;
+    let width = 0;
+    let height = 0;
+    let bodies: Body[] = [];
     let pointer: Pointer = null;
     let raf = 0;
     let last = 0;
@@ -75,10 +57,29 @@ export function BubbleField({ bubbles }: { bubbles: BubbleData[] }) {
     const draw = () =>
       bodies.forEach((b, i) => {
         const el = els.current[i];
-        if (el) el.style.transform = `translate3d(${b.x - b.r}px, ${b.y - b.r}px, 0)`;
+        const r = b.r / HIT;
+        if (el) el.style.transform = `translate3d(${b.x - r}px, ${b.y - r}px, 0)`;
       });
+    // 1画面目の大きさから、元の位置と大きさを px にする（大きさが変わったら作り直す）
+    const setup = () => {
+      width = field.clientWidth;
+      height = field.clientHeight;
+      bodies = places.map((p, i) => {
+        const r = (p.d * width) / 2;
+        const el = els.current[i];
+        if (el) {
+          el.style.left = '0px';
+          el.style.top = '0px';
+          el.style.width = el.style.height = `${r * 2}px`;
+        }
+        const hx = p.cx * width;
+        const hy = p.cy * width;
+        return { x: hx, y: hy, vx: 0, vy: 0, r: r * HIT, hx, hy, phase: i * 1.7 };
+      });
+      draw();
+    };
     const tick = (now: number) => {
-      step(bodies, width, FIELD_HEIGHT, (now - last) / 1000, pointer);
+      step(bodies, { left: width * LEFT_WALL, top: 0, right: width, bottom: height }, (now - last) / 1000, pointer);
       last = now;
       draw();
       raf = requestAnimationFrame(tick);
@@ -108,10 +109,11 @@ export function BubbleField({ bubbles }: { bubbles: BubbleData[] }) {
       else stop();
     });
     const ro = new ResizeObserver(() => {
-      width = field.clientWidth;
+      if (field.clientWidth !== width) setup();
     });
 
-    draw();
+    const elements = els.current;
+    setup();
     start();
     field.addEventListener('pointermove', onMove);
     field.addEventListener('pointerleave', onLeave);
@@ -125,8 +127,13 @@ export function BubbleField({ bubbles }: { bubbles: BubbleData[] }) {
       document.removeEventListener('visibilitychange', onVisibility);
       io.disconnect();
       ro.disconnect();
+      // 動きをやめたら、CSS の置き場所に戻す
+      elements.forEach((el) => {
+        if (!el) return;
+        el.style.left = el.style.top = el.style.width = el.style.height = el.style.transform = '';
+      });
     };
-  }, [physics, bubbles, r]);
+  }, [mode, places]);
 
   const onBubbleClick = (e: MouseEvent<HTMLAnchorElement>, index: number, href: string) => {
     // 動きを減らす設定のときと、新しいタブで開く操作のときは、ふつうのリンクのまま
@@ -146,53 +153,38 @@ export function BubbleField({ bubbles }: { bubbles: BubbleData[] }) {
         : 'バブルを押すと、制作実績へ移ります';
 
   return (
-    <>
-      <div
-        ref={fieldRef}
-        className={
-          physics
-            ? 'relative w-full'
-            : 'relative flex flex-col items-center justify-center gap-10 py-10 md:min-h-[600px] md:flex-row'
-        }
-        style={physics ? { height: FIELD_HEIGHT } : undefined}
-      >
-        {bubbles.map((b, i) => (
-          <Bubble
-            key={b.kind}
-            data={b}
-            ref={(el) => {
-              els.current[i] = el;
-            }}
-            popping={pop?.index === i}
-            float={mode === 'float'}
-            style={physics ? { position: 'absolute', left: 0, top: 0, width: r * 2, height: r * 2 } : undefined}
-            onClick={(e) => onBubbleClick(e, i, b.href)}
-          />
-        ))}
-        {(mode === 'float' ? DECOR_NARROW : DECOR).map((d, k) => (
-          <DecorBubble
-            key={k}
-            ref={(el) => {
-              els.current[bubbles.length + k] = el;
-            }}
-            size={d.r * 2}
-            kind={d.kind}
-            float={mode === 'float'}
-            style={
-              physics
-                ? { position: 'absolute', left: 0, top: 0 }
-                : { position: 'absolute', left: d.left, top: d.top, animationDelay: `${-k * 1.3}s` }
-            }
-          />
-        ))}
-        <PopTransition at={pop} />
-      </div>
-      <p className="text-mute mt-2 flex items-center gap-3 text-sm">
+    <div
+      ref={fieldRef}
+      className="relative flex flex-col items-center gap-10 pt-10 pb-6 md:absolute md:inset-0 md:block md:p-0"
+    >
+      {bubbles.map((b, i) => (
+        <Bubble
+          key={b.kind}
+          data={b}
+          ref={(el) => {
+            els.current[i] = el;
+          }}
+          popping={pop?.index === i}
+          float={mode === 'float'}
+          onClick={(e) => onBubbleClick(e, i, b.href)}
+        />
+      ))}
+      {decor.map((d, k) => (
+        <DecorBubble
+          key={`${d.kind}-${k}`}
+          item={d}
+          ref={(el) => {
+            els.current[bubbles.length + k] = el;
+          }}
+          float={mode === 'float'}
+        />
+      ))}
+      <p className="text-mute z-20 flex items-center gap-3 text-sm md:absolute md:top-[48.5cqw] md:left-[3.9cqw] md:text-[max(0.75rem,0.95cqw)] md:leading-7">
         {mode === 'physics' && (
           <svg
             aria-hidden="true"
             viewBox="0 0 24 36"
-            className="h-7 w-5"
+            className="h-8 w-5 shrink-0"
             fill="none"
             stroke="currentColor"
             strokeWidth="1.5"
@@ -203,6 +195,7 @@ export function BubbleField({ bubbles }: { bubbles: BubbleData[] }) {
         )}
         {hint}
       </p>
-    </>
+      <PopTransition at={pop} />
+    </div>
   );
 }

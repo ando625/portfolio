@@ -97,6 +97,7 @@ type DesignDetails = {
 | AI MOTION（動画） | `ai-video` | `/works/category/ai-video/` |
 
 - 出すバブルは `getActiveCategories()` から決める。公開中の作品が1つも無いバブルは出さない。
+- 置き場所は完成イメージ（ADR-0005）から測った割合で決める（`components/bubbles/scene.ts`）。作品の無い種類の場所には、同じ色のガラス玉を飾りの泡として置く。
 - 中に入れる画像は、そのバブルの作品の thumbnail から選ぶ。動画は入れず静止画にする（`<video>` の決まりのため）。
 - 飾りの泡: 文字も作品も入っていない小さな泡を数個と、花の模様の大きめの泡を1つ置く。押せるが弾けない。`aria-hidden` にし、Tab でも止まらない。大きめの泡も作品のバブルには数えない。
 - 動きの順番

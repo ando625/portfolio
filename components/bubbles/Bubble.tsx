@@ -2,20 +2,21 @@ import Image from 'next/image';
 import Link from 'next/link';
 import type { CSSProperties, MouseEventHandler, Ref } from 'react';
 import type { BubbleData, BubbleKind } from '../../lib/bubbles.ts';
+import { placeVars, SLOT } from './scene';
 
 type Props = {
   data: BubbleData;
   ref?: Ref<HTMLAnchorElement>;
-  style?: CSSProperties;
   popping?: boolean;
   float?: boolean;
   onClick?: MouseEventHandler<HTMLAnchorElement>;
 };
 
 // バブルの種類ごとのガラスの素材（AI で作った透明な WebP。docs/design-assets.md）。
-// DESIGN（紫）と AI MOTION（緑）の素材は、作品ができてバブルを出すときに足す。
-const GLASS: Partial<Record<BubbleKind, string>> = {
+const GLASS: Record<BubbleKind, string> = {
   'web-app': '/bubbles/bubble-blue.webp',
+  design: '/bubbles/bubble-purple.webp',
+  'ai-motion': '/bubbles/bubble-green.webp',
 };
 
 function KindIcon({ kind }: { kind: BubbleKind }) {
@@ -30,8 +31,10 @@ function KindIcon({ kind }: { kind: BubbleKind }) {
 }
 
 /** 作品のガラスのバブル1つ。ふつうのリンクなので、動きが無くても押せば移る */
-export function Bubble({ data, ref, style, popping = false, float = false, onClick }: Props) {
+export function Bubble({ data, ref, popping = false, float = false, onClick }: Props) {
   const glass = GLASS[data.kind];
+  // スマートフォンでは縦に並べ、広い画面では完成イメージの場所に置く（scene.ts）
+  const style = placeVars(SLOT[data.kind]) as CSSProperties;
   return (
     <Link
       ref={ref}
@@ -39,7 +42,7 @@ export function Bubble({ data, ref, style, popping = false, float = false, onCli
       onClick={onClick}
       style={style}
       aria-label={`${data.label}（${data.sub}）の制作実績 ${data.count}件`}
-      className={`group z-10 block shrink-0 rounded-full ${style?.position === 'absolute' ? '' : 'relative size-[min(84vw,360px)]'} ${float ? 'bubble-float' : ''}`}
+      className={`group relative z-10 block size-[min(84vw,360px)] shrink-0 rounded-full md:absolute md:top-[var(--t)] md:left-[var(--l)] md:size-[var(--d)] ${float ? 'bubble-float' : ''}`}
     >
       <span
         className={`relative block size-full transition-[transform,opacity] duration-300 ease-out ${
@@ -47,17 +50,13 @@ export function Bubble({ data, ref, style, popping = false, float = false, onCli
         }`}
       >
         {/* ガラスの玉（画像は玉が枠の 92% ほどなので、少し大きく描いて枠いっぱいにする） */}
-        {glass ? (
-          <Image
-            src={glass}
-            alt=""
-            fill
-            sizes="380px"
-            className="scale-[1.08] object-contain drop-shadow-[0_24px_40px_rgb(4_8_26/0.6)]"
-          />
-        ) : (
-          <span className="absolute inset-0 rounded-full border border-white/20 bg-white/5" />
-        )}
+        <Image
+          src={glass}
+          alt=""
+          fill
+          sizes="(min-width: 768px) 35vw, 84vw"
+          className="glass-img scale-[1.08] object-contain drop-shadow-[0_24px_40px_rgb(4_8_26/0.6)]"
+        />
         {/* ガラスの中に浮かぶ作品の画面 */}
         {data.image && (
           <span className="absolute top-[24%] left-1/2 w-[58%] -translate-x-1/2 -rotate-3 overflow-hidden rounded-lg shadow-[0_12px_30px_rgb(4_8_26/0.55)] ring-1 ring-white/40">
@@ -73,7 +72,7 @@ export function Bubble({ data, ref, style, popping = false, float = false, onCli
         )}
         {/* 画面の上にもガラスの映り込みを重ねて、中に入っているように見せる */}
         <span aria-hidden="true" className="glass-shine absolute inset-[6%] rounded-full" />
-        <span className="bg-night/75 absolute bottom-[15%] left-1/2 flex -translate-x-1/2 items-center gap-3 rounded-full py-2 pr-2 pl-5 whitespace-nowrap shadow-lg ring-1 ring-white/15">
+        <span className="bg-night/55 absolute bottom-[15%] left-1/2 flex -translate-x-1/2 items-center gap-3 rounded-full py-2 pr-2 pl-5 whitespace-nowrap shadow-lg ring-1 ring-white/15">
           <span className="text-ink">
             <KindIcon kind={data.kind} />
           </span>

@@ -41,6 +41,13 @@ body {
 
 /* ガラスのバブル（ADR-0005）は、AI で作った透明な WebP の素材で描く（public/bubbles/）。
    backdrop-filter は使わない（スマートフォンで重いため）。 */
+/* ガラスの素材は中央が白っぽく不透明なので、中央だけを半分透かし、うしろの紺色が見えるようにする（完成イメージの深いガラスに近づける） */
+.glass-img {
+  -webkit-mask-image: radial-gradient(circle at 50% 50%, rgb(0 0 0 / 0.42) 0 38%, #000 64%);
+  mask-image: radial-gradient(circle at 50% 50%, rgb(0 0 0 / 0.42) 0 38%, #000 64%);
+  filter: saturate(1.25) contrast(1.05);
+}
+
 /* 映り込み: 左上の光と、右下の細い反射 */
 .glass-shine {
   pointer-events: none;
