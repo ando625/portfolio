@@ -5,7 +5,7 @@ import { useLayoutEffect, useRef, useState, useSyncExternalStore, type MouseEven
 import { initialLayout, step, type Pointer } from '../../lib/bubble-physics.ts';
 import type { BubbleData } from '../../lib/bubbles.ts';
 import { Bubble } from './Bubble';
-import { DecorBubble } from './DecorBubble';
+import { DecorBubble, type DecorKind } from './DecorBubble';
 import { PopTransition } from './PopTransition';
 
 /**
@@ -19,27 +19,29 @@ type Mode = 'static' | 'float' | 'physics';
 
 const REDUCE = '(prefers-reduced-motion: reduce)';
 const NARROW = '(max-width: 767px)';
-const FIELD_HEIGHT = 560;
+const FIELD_HEIGHT = 600;
 const POP_MS = 520;
 
-// 飾りの泡の大きさ（半径）と、動かないときの置き場所
-const DECOR = [
-  { r: 44, left: '6%', top: '12%' },
-  { r: 26, left: '82%', top: '8%' },
-  { r: 34, left: '88%', top: '62%' },
-  { r: 18, left: '14%', top: '72%' },
-  { r: 22, left: '70%', top: '84%' },
-  { r: 30, left: '30%', top: '4%' },
+type Decor = { r: number; left: string; top: string; kind?: DecorKind };
+
+// 飾りの泡の大きさ（半径）と、動かないときの置き場所。先頭は花の模様の大きめの泡（ADR-0005）
+const DECOR: Decor[] = [
+  { r: 92, left: '64%', top: '2%', kind: 'flower' },
+  { r: 40, left: '4%', top: '10%' },
+  { r: 26, left: '86%', top: '58%' },
+  { r: 34, left: '8%', top: '74%' },
+  { r: 20, left: '70%', top: '86%' },
+  { r: 28, left: '36%', top: '2%' },
 ];
 
-// スマートフォンでは、大きなバブルに重ならないよう、小さい泡を端に3つだけ置く
-const DECOR_NARROW = [
-  { r: 16, left: '2%', top: '2%' },
-  { r: 12, left: '90%', top: '8%' },
-  { r: 20, left: '86%', top: '84%' },
+// スマートフォンでは、大きなバブルに重ならないよう、端に小さく置く
+const DECOR_NARROW: Decor[] = [
+  { r: 44, left: '72%', top: '-4%', kind: 'flower' },
+  { r: 16, left: '2%', top: '4%' },
+  { r: 20, left: '84%', top: '86%' },
 ];
 
-const mainRadius = (count: number) => (count === 1 ? 165 : count === 2 ? 145 : 128);
+const mainRadius = (count: number) => (count === 1 ? 185 : count === 2 ? 150 : 130);
 
 function subscribe(onChange: () => void) {
   const lists = [REDUCE, NARROW].map((q) => window.matchMedia(q));
@@ -136,45 +138,71 @@ export function BubbleField({ bubbles }: { bubbles: BubbleData[] }) {
     window.setTimeout(() => router.push(href), POP_MS);
   };
 
+  const hint =
+    mode === 'physics'
+      ? 'バブルに触れてみてください（近づくと逃げて、ぶつかり合います）'
+      : mode === 'float'
+        ? 'バブルをタップすると、制作実績へ移ります'
+        : 'バブルを押すと、制作実績へ移ります';
+
   return (
-    <div
-      ref={fieldRef}
-      className={
-        physics
-          ? 'relative w-full'
-          : 'relative flex flex-col items-center justify-center gap-10 py-10 md:min-h-[560px] md:flex-row'
-      }
-      style={physics ? { height: FIELD_HEIGHT } : undefined}
-    >
-      {bubbles.map((b, i) => (
-        <Bubble
-          key={b.kind}
-          data={b}
-          ref={(el) => {
-            els.current[i] = el;
-          }}
-          popping={pop?.index === i}
-          float={mode === 'float'}
-          style={physics ? { position: 'absolute', left: 0, top: 0, width: r * 2, height: r * 2 } : undefined}
-          onClick={(e) => onBubbleClick(e, i, b.href)}
-        />
-      ))}
-      {(mode === 'float' ? DECOR_NARROW : DECOR).map((d, k) => (
-        <DecorBubble
-          key={k}
-          ref={(el) => {
-            els.current[bubbles.length + k] = el;
-          }}
-          size={d.r * 2}
-          float={mode === 'float'}
-          style={
-            physics
-              ? { position: 'absolute', left: 0, top: 0 }
-              : { position: 'absolute', left: d.left, top: d.top, animationDelay: `${-k * 1.3}s` }
-          }
-        />
-      ))}
-      <PopTransition at={pop} />
-    </div>
+    <>
+      <div
+        ref={fieldRef}
+        className={
+          physics
+            ? 'relative w-full'
+            : 'relative flex flex-col items-center justify-center gap-10 py-10 md:min-h-[600px] md:flex-row'
+        }
+        style={physics ? { height: FIELD_HEIGHT } : undefined}
+      >
+        {bubbles.map((b, i) => (
+          <Bubble
+            key={b.kind}
+            data={b}
+            ref={(el) => {
+              els.current[i] = el;
+            }}
+            popping={pop?.index === i}
+            float={mode === 'float'}
+            style={physics ? { position: 'absolute', left: 0, top: 0, width: r * 2, height: r * 2 } : undefined}
+            onClick={(e) => onBubbleClick(e, i, b.href)}
+          />
+        ))}
+        {(mode === 'float' ? DECOR_NARROW : DECOR).map((d, k) => (
+          <DecorBubble
+            key={k}
+            ref={(el) => {
+              els.current[bubbles.length + k] = el;
+            }}
+            size={d.r * 2}
+            kind={d.kind}
+            float={mode === 'float'}
+            style={
+              physics
+                ? { position: 'absolute', left: 0, top: 0 }
+                : { position: 'absolute', left: d.left, top: d.top, animationDelay: `${-k * 1.3}s` }
+            }
+          />
+        ))}
+        <PopTransition at={pop} />
+      </div>
+      <p className="text-mute mt-2 flex items-center gap-3 text-sm">
+        {mode === 'physics' && (
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 24 36"
+            className="h-7 w-5"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.5"
+          >
+            <rect x="2" y="2" width="20" height="32" rx="10" />
+            <path d="M12 8v6" strokeLinecap="round" />
+          </svg>
+        )}
+        {hint}
+      </p>
+    </>
   );
 }
