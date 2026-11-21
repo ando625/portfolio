@@ -2,6 +2,7 @@
 // 架空の作品は書かない。作りかけは status: 'draft' にする（公開されない）。
 //
 // 2026-11-20: 5つのアプリの紹介文は、各リポジトリの README から下書きした。本人が直してから 'published' にする。
+// 2026-11-21: 本人の判断で、5つとも 'published' にした。
 // 5つとも、教材や課題ではない自主制作で、担当した範囲（role）は個人制作だと本人に確かめた（2026-11-20）。
 // market-analyzer は、本人の判断で載せない（2026-11-20）。
 // 完成した年月（createdOn）は、本人の話（作るのにかかったのは最初のコミットから長くても1週間ほど）をもとに、
@@ -14,7 +15,7 @@ export const works: Work[] = [
     slug: 'mystic-japan',
     title: '日本神秘紀行',
     category: 'app',
-    status: 'draft',
+    status: 'published',
     summary: '日本の神秘スポットを、ゲームの図鑑のように巡る和風ファンタジーの Web アプリ',
     purpose:
       'AI を使って、世界観のある Web アプリを個人でどこまで作れるかを試す。企画・画像・音楽・コードまで AI と一緒に作り切る。',
@@ -77,7 +78,7 @@ export const works: Work[] = [
     slug: 'qrorder',
     title: 'Digital Menu',
     category: 'app',
-    status: 'draft',
+    status: 'published',
     summary: 'QR コードを読むだけで、テーブルから注文が届く飲食店向けのモバイルオーダー',
     purpose:
       '少ない人数でもお店を回せるように、注文を取る・伝票を運ぶ手間をシステムに任せる。注文の記録を売上の分析にも使えるようにする。',
@@ -141,7 +142,7 @@ export const works: Work[] = [
     slug: 'jobmatch-ai',
     title: 'JobMatch AI',
     category: 'app',
-    status: 'draft',
+    status: 'published',
     summary: 'スキルの一致度と AI の診断で、合う求人が分かる転職マッチングサービス',
     purpose:
       '自分に合う求人かどうかの判断にかかる時間を減らす。スキルを登録するだけで一致度が分かり、気になる求人だけ AI の詳しい分析を受けられるようにする。',
@@ -238,7 +239,7 @@ export const works: Work[] = [
     slug: 'checkpoint-ai',
     title: 'CheckPoint AI',
     category: 'app',
-    status: 'draft',
+    status: 'published',
     summary: 'AI が業務報告を要約し、仕事の危険度を自動で仕分けする報告管理ツール',
     purpose:
       '職場の「言った・言わない」をなくし、報告する側も確認する側も自分のペースで仕事ができるようにする。たまった報告を AI が要約し、助けが必要な人をすぐ見つけられるようにする。',
@@ -324,7 +325,7 @@ export const works: Work[] = [
     slug: 'snsapp',
     title: 'SNSアプリ',
     category: 'app',
-    status: 'draft',
+    status: 'published',
     summary: '投稿の気持ちを読み取って、お祝いや寄り添いの演出を返す SNS',
     purpose:
       'ただ投稿するだけでなく、温かい場所になる SNS を作る。画面がきびきび動く心地よさと、投稿の気持ちに反応する優しさを形にする。',
