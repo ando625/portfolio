@@ -1,14 +1,38 @@
 @import 'tailwindcss';
 
-/* 色の決まり（差し色をブルー中心にするかターコイズ中心にするかは未決定。決まったらここを直す） */
+/* 色の決まり（ADR-0005）: ダークネイビーの背景に、とんぼ玉の深い青・緑・紫を差す。
+   文字の色は、背景（night・night-2）とのコントラストが WCAG AA（4.5:1 以上）になる値にした。 */
 @theme {
-  --color-paper: #fbfaf7;
-  --color-ink: #14213d;
-  --color-accent: #2563eb;
-  --color-accent-2: #14b8a6;
+  --color-night: #0a1230;
+  --color-night-2: #121c42;
+  --color-line: #2a3766;
+  --color-ink: #eef1f8;
+  --color-mute: #aeb8d3;
+  --color-ruri: #8db8ff;
+  --color-hisui: #74d6b9;
+  --color-fuji: #bfa9ff;
+
+  --font-sans:
+    'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', 'Yu Gothic UI', 'Meiryo', system-ui, sans-serif;
 }
 
 html {
   color: var(--color-ink);
-  background: var(--color-paper);
+  background: var(--color-night);
+}
+
+/* 背景に、とんぼ玉の色をごく薄くにじませる（強いネオンにしない） */
+body {
+  background:
+    radial-gradient(60rem 40rem at 85% -10%, rgb(63 104 196 / 0.22), transparent 70%),
+    radial-gradient(50rem 36rem at -10% 30%, rgb(124 92 214 / 0.16), transparent 70%),
+    radial-gradient(46rem 30rem at 60% 110%, rgb(46 160 132 / 0.12), transparent 70%), var(--color-night);
+  background-attachment: fixed;
+}
+
+/* キーボードで選んだ場所が見えるようにする */
+:focus-visible {
+  outline: 2px solid var(--color-ruri);
+  outline-offset: 3px;
+  border-radius: 6px;
 }

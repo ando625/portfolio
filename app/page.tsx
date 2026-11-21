@@ -1,10 +1,16 @@
-// 土台づくりの段階の仮のページ。作品やスキルはまだ載せない（架空の実績を載せない決まり）
+import Link from 'next/link';
+import { Container } from '../components/layout/Container';
+
+// 仮のトップ。ガラスのバブル（ADR-0005）は次の段階で作る。架空の実績は載せない。
 export default function Home() {
   return (
-    <main className="mx-auto max-w-3xl px-4 py-24">
-      <p className="text-accent text-sm font-semibold tracking-widest">PORTFOLIO</p>
-      <h1 className="mt-2 text-3xl font-bold">ando-studio</h1>
-      <p className="mt-4">準備中です。</p>
-    </main>
+    <Container className="py-24">
+      <p className="text-ruri text-sm font-semibold tracking-[0.3em]">PORTFOLIO</p>
+      <h1 className="mt-3 text-3xl font-bold sm:text-4xl">想像を、現実に。</h1>
+      <p className="text-mute mt-4">トップページは準備中です。</p>
+      <Link href="/works/" className="text-ruri mt-8 inline-block underline underline-offset-4">
+        制作実績を見る
+      </Link>
+    </Container>
   );
 }

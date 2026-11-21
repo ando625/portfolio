@@ -1,0 +1,131 @@
+import Link from 'next/link';
+import type { ReactNode } from 'react';
+import { CATEGORY_LABELS, categoryPath } from '../../lib/categories.ts';
+import type { Attachment, ImageMedia, Work } from '../../types/work.ts';
+import { MediaImage } from '../media/MediaImage';
+import { Tag } from '../ui/Tag';
+
+const isImage = (a: Attachment): a is Attachment & { media: ImageMedia } => a.media.kind === 'image';
+
+function Block({ en, ja, children }: { en: string; ja: string; children: ReactNode }) {
+  return (
+    <section className="border-line/70 mt-12 border-t pt-8">
+      <p className="text-ruri text-xs font-semibold tracking-[0.3em]">{en}</p>
+      <h2 className="mt-1 text-xl font-bold">{ja}</h2>
+      <div className="mt-5">{children}</div>
+    </section>
+  );
+}
+
+/**
+ * 作品の詳細。並びは docs/spec.md のとおり
+ * 作品の動画 → 目的 → 担当 → 工夫 → 画面と操作 → 使った技術 → リンク。
+ * 動画の部品（VideoPlayer・YouTubeEmbed）は、動画のある作品を載せるときに足す。
+ */
+export function WorkDetail({ work }: { work: Work }) {
+  const thumbnail = work.attachments.find((a) => a.role === 'thumbnail');
+  const screenshots = work.attachments.filter((a) => a.role === 'screenshot').filter(isImage);
+  const links = [
+    work.links?.demo && { href: work.links.demo, label: '公開中のサイトを見る' },
+    work.links?.repo && { href: work.links.repo, label: 'ソースコード（GitHub）' },
+  ].filter((l): l is { href: string; label: string } => Boolean(l));
+
+  return (
+    <article>
+      <Link href="/works/" className="text-mute hover:text-ink text-sm">
+        ← 制作実績の一覧へ
+      </Link>
+      <header className="mt-6">
+        <div className="text-mute flex items-center gap-3 text-sm">
+          <Link href={categoryPath(work.category)}>
+            <Tag tone="ruri">{CATEGORY_LABELS[work.category]}</Tag>
+          </Link>
+          {work.createdOn && <span>{work.createdOn.replace('-', '.')}</span>}
+        </div>
+        <h1 className="mt-4 text-3xl font-bold sm:text-4xl">{work.title}</h1>
+        <p className="text-mute mt-4 max-w-3xl leading-8">{work.summary}</p>
+      </header>
+
+      {thumbnail && isImage(thumbnail) && (
+        <div className="border-line mt-10 overflow-hidden rounded-2xl border">
+          <MediaImage media={thumbnail.media} sizes="(min-width: 1152px) 1088px, 100vw" priority className="w-full" />
+        </div>
+      )}
+
+      <Block en="PURPOSE" ja="目的">
+        <p className="max-w-3xl leading-8">{work.purpose}</p>
+      </Block>
+
+      <Block en="ROLE" ja="担当">
+        <p className="max-w-3xl leading-8">{work.role}</p>
+      </Block>
+
+      <Block en="POINTS" ja="工夫したこと">
+        <ul className="max-w-3xl space-y-3">
+          {work.highlights.map((h) => (
+            <li key={h} className="flex gap-3 leading-8">
+              <span aria-hidden="true" className="bg-hisui mt-3.5 size-1.5 shrink-0 rounded-full" />
+              <span>{h}</span>
+            </li>
+          ))}
+        </ul>
+      </Block>
+
+      {screenshots.length > 0 && (
+        <Block en="SCREENS" ja="画面と操作">
+          <ul className="grid items-start gap-8 md:grid-cols-2">
+            {screenshots.map((s) => {
+              const portrait = s.media.height > s.media.width;
+              return (
+                <li key={s.media.src} className={portrait ? 'md:row-span-2 md:justify-self-center' : ''}>
+                  <figure>
+                    <div
+                      className={`border-line overflow-hidden rounded-xl border ${portrait ? 'mx-auto max-w-[300px]' : ''}`}
+                    >
+                      <MediaImage
+                        media={s.media}
+                        sizes={portrait ? '300px' : '(min-width: 768px) 50vw, 100vw'}
+                        className="w-full"
+                      />
+                    </div>
+                    {s.caption && <figcaption className="text-mute mt-3 text-center text-sm">{s.caption}</figcaption>}
+                  </figure>
+                </li>
+              );
+            })}
+          </ul>
+        </Block>
+      )}
+
+      {work.tools && work.tools.length > 0 && (
+        <Block en="TOOLS" ja="使った技術">
+          <ul className="flex flex-wrap gap-2">
+            {work.tools.map((t) => (
+              <li key={t}>
+                <Tag>{t}</Tag>
+              </li>
+            ))}
+          </ul>
+        </Block>
+      )}
+
+      {links.length > 0 && (
+        <Block en="LINKS" ja="リンク">
+          <ul className="flex flex-wrap gap-4">
+            {links.map((l) => (
+              <li key={l.href}>
+                <a
+                  href={l.href}
+                  rel="noopener noreferrer"
+                  className="border-ruri/60 text-ruri hover:bg-ruri/10 inline-block rounded-full border px-5 py-2 text-sm transition-colors"
+                >
+                  {l.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </Block>
+      )}
+    </article>
+  );
+}
