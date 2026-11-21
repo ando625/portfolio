@@ -17,7 +17,7 @@
 | `@types/node` | 26.6.6 | devDependencies | Node.js の型 | ビルドだけ | 止める |
 | `@types/react` | 19.3.0 | devDependencies | React の型 | ビルドだけ | 止める |
 | `@types/react-dom` | 19.3.0 | devDependencies | React DOM の型 | ビルドだけ | 止める |
-| `eslint` | 10.14.0 | devDependencies | Linter（動かさずに危ない書き方を探す道具）。C-4。9 系は 2026-08-06 で EOL。10.15.0 は公開から7日たっていなかったため 10.14.0。eslint-config-next 16.4 以降は ESLint 10 に対応（中の一部の部品は peer の警告が出るが、公式が想定している） | ビルドだけ | 止める |
+| `eslint` | 10.15.0 | devDependencies | Linter（動かさずに危ない書き方を探す道具）。C-4。9 系は 2026-08-06 で EOL。2026-11-21 に 10.14.0 から上げた（minimatch の弱点 GHSA-g3hv-75wg-m249 を直すため。公開から7日たったことを確かめた）。eslint-config-next 16.4 以降は ESLint 10 に対応（中の一部の部品は peer の警告が出るが、公式が想定している） | ビルドだけ | 止める |
 | `eslint-config-next` | 16.4.6 | devDependencies | Next.js 公式の ESLint の設定（C-4） | ビルドだけ | 止める |
 | `prettier` | 3.10.0 | devDependencies | Formatter（書式を自動でそろえる道具）。C-4。3.10.1 は公開から7日たっていなかったため | ビルドだけ | 止める |
 | `prettier-plugin-tailwindcss` | 0.8.1 | devDependencies | className の並び順をそろえる（C-4） | ビルドだけ | 止める |

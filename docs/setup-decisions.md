@@ -68,7 +68,7 @@
 | react | 19.3.1（2026-10-14 公開） | `npm view react version` | 2026-11-19 |
 | typescript | 7.0.2（2026-07-08 公開） | `npm view typescript version` | 2026-11-19 |
 | tailwindcss | 4.3.5（2026-11-06 公開） | `npm view tailwindcss version` | 2026-11-19 |
-| eslint | 10.15.0（2026-11-13 公開） | `npm view eslint version` | 2026-11-19 |
+| eslint | 10.15.0（2026-11-13 公開） | `npm view eslint version` | 2026-11-21 |
 | eslint-config-next | 16.4.6（2026-11-09 公開） | `npm view eslint-config-next version` | 2026-11-19 |
 | prettier | 3.10.1（2026-11-12 公開） | `npm view prettier version` | 2026-11-19 |
 | prettier-plugin-tailwindcss | 0.8.1（2026-07-15 公開） | `npm view prettier-plugin-tailwindcss version` | 2026-11-19 |
