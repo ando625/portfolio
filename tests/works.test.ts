@@ -2,7 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { works } from '../data/works.ts';
-import { activeCategories, publishedWorks, validateWorks } from '../lib/works.ts';
+import { activeCategories, publishedWorks, toolsInUse, validateWorks } from '../lib/works.ts';
 import type { Work } from '../types/work.ts';
 
 function sample(over: Partial<Work>): Work {
@@ -87,4 +87,17 @@ test('バナーは使った AI ツール（使っていなければ空の配列�
     0,
   );
   assert.equal(validateWorks([sample({ ...base, design: { aiTools: [] } })]).length, 0);
+});
+
+test('使った技術は、公開中の作品だけから、使った作品の数が多い順に数える', () => {
+  const w = (slug: string, status: Work['status'], tools: string[]) => sample({ slug, status, tools });
+  const result = toolsInUse([
+    w('a', 'published', ['Next.js', 'Laravel']),
+    w('b', 'published', ['Next.js', 'Next.js']),
+    w('c', 'draft', ['Vue']),
+  ]);
+  assert.deepEqual(result, [
+    { name: 'Next.js', count: 2 },
+    { name: 'Laravel', count: 1 },
+  ]);
 });

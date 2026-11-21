@@ -4,12 +4,13 @@ import { Container } from '../components/layout/Container';
 import { SectionHeading } from '../components/ui/Section';
 import { WorkCard } from '../components/works/WorkCard';
 import { buildBubbles } from '../lib/bubbles.ts';
-import { getPublishedWorks, getWorkBySlug } from '../lib/works.ts';
+import { CATEGORY_DESCRIPTIONS, CATEGORY_LABELS } from '../lib/categories.ts';
+import { getActiveCategories, getPublishedWorks, getWorkBySlug } from '../lib/works.ts';
 
 // 代表作（docs/spec.md のトップ）
 const FEATURED_SLUG = 'qrorder';
 
-// 「できること（要約）」と「お問い合わせへのボタン」は、Services と Contact のページを作るときに足す
+// 「お問い合わせへのボタン」は、Contact のページ（Google フォーム）ができてから足す
 export default function Home() {
   const bubbles = buildBubbles(getPublishedWorks());
   const featured = getWorkBySlug(FEATURED_SLUG);
@@ -40,6 +41,21 @@ export default function Home() {
           </Link>
         </Container>
       )}
+
+      <Container className="mt-20">
+        <SectionHeading en="SERVICES" ja="対応できること" />
+        <ul className="mt-8 grid max-w-3xl gap-6">
+          {getActiveCategories().map((c) => (
+            <li key={c} className="border-line bg-night-2/60 rounded-2xl border p-6">
+              <h3 className="text-lg font-bold">{CATEGORY_LABELS[c]}</h3>
+              <p className="text-mute mt-3 text-sm leading-7">{CATEGORY_DESCRIPTIONS[c]}</p>
+            </li>
+          ))}
+        </ul>
+        <Link href="/services/" className="text-ruri mt-8 inline-block underline underline-offset-4">
+          対応できることを詳しく見る
+        </Link>
+      </Container>
     </>
   );
 }

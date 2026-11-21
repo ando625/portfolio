@@ -2,8 +2,12 @@ import Link from 'next/link';
 import { Container } from './Container';
 
 // メニューは Works / Services / About / Contact（docs/spec.md）。
-// まだ作っていないページへのリンクは、リンク切れになるため、ページを作ったときに足す。
-const NAV = [{ href: '/works/', label: 'Works' }];
+// Contact は Google フォームができてから足す（リンク切れや仮の URL を置かないため）。
+const NAV = [
+  { href: '/works/', label: 'Works' },
+  { href: '/services/', label: 'Services' },
+  { href: '/about/', label: 'About' },
+];
 
 export function Header() {
   return (

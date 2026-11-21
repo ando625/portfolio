@@ -15,6 +15,14 @@ export function activeCategories(works: readonly Work[]): WorkCategory[] {
   return WORK_CATEGORIES.filter((c) => used.has(c));
 }
 
+/** 公開中の作品で使った技術を、使った作品の数が多い順に返す（同じ数なら、先に出てきた順） */
+export function toolsInUse(works: readonly Work[]): { name: string; count: number }[] {
+  const counts = new Map<string, number>();
+  for (const w of publishedWorks(works))
+    for (const t of new Set(w.tools ?? [])) counts.set(t, (counts.get(t) ?? 0) + 1);
+  return [...counts].map(([name, count]) => ({ name, count })).sort((a, b) => b.count - a.count);
+}
+
 /** 台帳の決まりを確かめ、問題の一覧を返す（空なら問題なし） */
 export function validateWorks(works: readonly Work[]): string[] {
   const problems: string[] = [];
@@ -48,4 +56,5 @@ export function validateWorks(works: readonly Work[]): string[] {
 // ページから使う関数（台帳の中身をここで渡す）
 export const getPublishedWorks = (): Work[] => publishedWorks(allWorks);
 export const getActiveCategories = (): WorkCategory[] => activeCategories(allWorks);
+export const getToolsInUse = (): { name: string; count: number }[] => toolsInUse(allWorks);
 export const getWorkBySlug = (slug: string): Work | undefined => getPublishedWorks().find((w) => w.slug === slug);
