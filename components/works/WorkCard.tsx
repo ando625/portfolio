@@ -38,10 +38,10 @@ export function WorkCard({ work, size = 'normal' }: { work: Work; size?: CardSiz
   return (
     <Link
       href={workPath(work.slug)}
-      className={`group border-line bg-night-2/70 hover:border-ruri/60 flex h-full overflow-hidden ${layout.card} rounded-2xl border transition-colors`}
+      className={`group glass-card flex h-full overflow-hidden ${layout.card} rounded-2xl`}
     >
       {thumb && (
-        <div className={`overflow-hidden ${layout.image}`}>
+        <div className={`m-3 overflow-hidden rounded-xl ring-1 ring-white/10 ${layout.image}`}>
           <MediaImage
             media={thumb}
             sizes={layout.sizes}

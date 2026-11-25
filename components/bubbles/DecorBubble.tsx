@@ -6,9 +6,9 @@ import { placeVars } from './scene';
 // 飾りの泡の素材（AI で作った透明な WebP。docs/design-assets.md）
 const SRC: Record<DecorKind, string> = {
   small: '/bubbles/bubble-small.webp',
-  flower: '/bubbles/aurora-orb-flower.webp',
-  purple: '/bubbles/aurora-orb-purple.webp',
-  green: '/bubbles/aurora-orb-green.webp',
+  flower: '/bubbles/bubble-flower.webp',
+  purple: '/bubbles/bubble-purple.webp',
+  green: '/bubbles/bubble-green.webp',
 };
 
 /** 飾りの泡。作品も文字も入れない。読み上げソフトに読ませず、Tab でも止まらない（ADR-0005） */
@@ -42,7 +42,7 @@ export function DecorBubble({
         height={400}
         sizes="(min-width: 768px) 28vw, 30vw"
         loading="eager"
-        className={`size-full scale-[1.08] object-contain ${item.kind === 'small' ? 'opacity-80' : 'orb-glass'}`}
+        className={`size-full scale-[1.08] object-contain ${item.kind === 'small' ? 'opacity-80' : ''}`}
       />
     </div>
   );

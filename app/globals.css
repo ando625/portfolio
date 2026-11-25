@@ -41,11 +41,40 @@ body {
 
 /* ガラスのバブル（ADR-0005）は、AI で作った透明な WebP の素材で描く（public/bubbles/）。
    backdrop-filter は使わない（スマートフォンで重いため）。 */
-/* ガラス玉を背景になじませる: スクリーンで重ね、玉の中の暗い所は背景が透けて、光る縁と模様だけが残るようにする */
-.orb-glass {
-  mix-blend-mode: screen;
+/* ガラスの素材は中央を透かして作ってあるので、CSS で色や透明度を足さない（素材のまま見せる） */
+
+/* ガラス風の作品カード（AURORA GLASS）。半透明の紺・細い青紫の線・控えめな光。ホバーで少しだけ浮く */
+.glass-card {
+  border: 1px solid rgb(150 160 255 / 0.32);
+  background: linear-gradient(155deg, rgb(52 58 140 / 0.32), rgb(12 16 46 / 0.62) 55%, rgb(30 24 80 / 0.4));
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.14),
+    0 12px 32px rgb(2 4 20 / 0.45),
+    0 0 22px rgb(110 100 255 / 0.12);
+  transition:
+    transform 0.3s ease,
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
 }
-/* 映り込み: 左上の光と、右下の細い反射 */
+.glass-card:hover,
+.glass-card:focus-visible {
+  transform: translateY(-4px);
+  border-color: rgb(185 195 255 / 0.6);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.2),
+    0 16px 40px rgb(2 4 20 / 0.5),
+    0 0 30px rgb(120 110 255 / 0.26);
+}
+@media (prefers-reduced-motion: reduce) {
+  .glass-card {
+    transition: none;
+  }
+  .glass-card:hover,
+  .glass-card:focus-visible {
+    transform: none;
+  }
+}
+
 /* ガラス風のボタン（AURORA GLASS）。細い青紫の線と、ホバーで少しだけ光る */
 .aurora-button {
   border: 1px solid rgb(170 180 255 / 0.55);
@@ -65,6 +94,7 @@ body {
     0 0 18px rgb(120 130 255 / 0.35);
 }
 
+/* 映り込み: 左上の光と、右下の細い反射 */
 .glass-shine {
   pointer-events: none;
   background:

@@ -14,9 +14,9 @@ type Props = {
 
 // バブルの種類ごとのガラスの素材（AI で作った透明な WebP。docs/design-assets.md）。
 const GLASS: Record<BubbleKind, string> = {
-  'web-app': '/bubbles/aurora-orb-blue.webp',
-  design: '/bubbles/aurora-orb-purple.webp',
-  'ai-motion': '/bubbles/aurora-orb-green.webp',
+  'web-app': '/bubbles/bubble-blue.webp',
+  design: '/bubbles/bubble-purple.webp',
+  'ai-motion': '/bubbles/bubble-green.webp',
 };
 
 function KindIcon({ kind }: { kind: BubbleKind }) {
@@ -55,7 +55,7 @@ export function Bubble({ data, ref, popping = false, float = false, onClick }: P
           alt=""
           fill
           sizes="(min-width: 768px) 35vw, 84vw"
-          className="orb-glass scale-[1.08] object-contain"
+          className="scale-[1.08] object-contain drop-shadow-[0_24px_40px_rgb(4_8_26/0.6)]"
         />
         {/* ガラスの中に浮かぶ作品の画面 */}
         {data.image && (
