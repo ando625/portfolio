@@ -55,7 +55,7 @@ export function Bubble({ data, ref, popping = false, float = false, onClick }: P
           alt=""
           fill
           sizes="(min-width: 768px) 35vw, 84vw"
-          className="glass-img scale-[1.08] object-contain drop-shadow-[0_24px_40px_rgb(4_8_26/0.6)]"
+          className="scale-[1.08] object-contain drop-shadow-[0_24px_40px_rgb(4_8_26/0.6)]"
         />
         {/* ガラスの中に浮かぶ作品の画面 */}
         {data.image && (

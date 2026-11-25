@@ -17,53 +17,69 @@ export default function Home() {
   const featured = getWorkBySlug(FEATURED_SLUG);
   return (
     <>
-      {/* 1画面目（ADR-0005）。広い画面では完成イメージと同じ 1672:941 の枠に、幅に対する割合（cqw）で置く。
-          ヘッダーの下まで背景を敷くため、上にずらしてヘッダーと重ねる */}
-      <section className="@container relative isolate -mt-16 overflow-hidden pt-16 md:aspect-[1672/941] md:pt-0">
-        <Image
-          src="/bubbles/background.webp"
-          alt=""
-          fill
-          priority
-          sizes="100vw"
-          className="-z-10 object-cover object-bottom"
-        />
+      {/* 1画面目と代表作（ADR-0005・AURORA GLASS）。オーロラの背景を、ヘッダーの下から代表作のうしろまで敷く */}
+      <div className="relative isolate -mt-16">
         <div
           aria-hidden="true"
-          className="to-night absolute inset-x-0 bottom-0 -z-10 h-24 bg-gradient-to-b from-transparent"
-        />
-        <div className="relative z-20 px-5 pt-10 sm:px-8 md:absolute md:top-[10.5cqw] md:left-[5.1cqw] md:w-[19cqw] md:p-0">
-          <h1 className="font-serif text-5xl leading-[1.25] tracking-[0.08em] whitespace-nowrap sm:text-6xl md:text-[max(2.2rem,4.3cqw)]">
-            想像を、
-            <br />
-            現実に。
-          </h1>
-          <p className="text-mute mt-6 font-serif text-xs tracking-[0.2em] md:mt-[2.2cqw] md:text-[max(0.62rem,0.74cqw)]">
-            CREATIVE DEVELOPMENT STUDIO
-          </p>
-          <p className="text-ink/85 mt-6 font-serif text-sm leading-8 md:mt-[2.6cqw] md:text-[max(0.78rem,0.95cqw)] md:leading-[1.9]">
-            Web アプリを、
-            <br />
-            企画から公開まで一人で作る
-            <br />
-            クリエイティブスタジオ。
-          </p>
-          <span aria-hidden="true" className="bg-mute/70 mt-6 block h-px w-8 md:mt-[2cqw]" />
+          className="absolute inset-x-0 top-0 -z-10 h-[100svh] md:-top-[7vw] md:aspect-[1672/941] md:h-auto"
+        >
+          <Image src="/bubbles/aurora.webp" alt="" fill priority sizes="100vw" className="object-cover object-bottom" />
+          {/* 左の文字を読みやすくするため、左側だけ光を抑える */}
+          <div className="from-night/75 via-night/25 absolute inset-0 bg-gradient-to-r via-35% to-transparent" />
+          <div className="to-night absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-b from-transparent" />
         </div>
-        {bubbles.length > 0 && <BubbleField bubbles={bubbles} />}
-      </section>
 
-      {featured && (
-        <Container className="mt-12">
-          <SectionHeading en="FEATURED" ja="代表作" />
-          <div className="mt-8">
-            <WorkCard work={featured} size="wide" />
+        {/* 広い画面では、デザイン案と同じ 1672:610 の枠に、幅に対する割合（cqw）で置く */}
+        <section className="@container relative overflow-hidden pt-16 md:aspect-[1672/610] md:pt-0">
+          <div className="relative z-20 px-5 pt-10 sm:px-8 md:absolute md:top-[6.8cqw] md:left-[8.4cqw] md:w-[19cqw] md:p-0">
+            <h1 className="font-serif text-5xl leading-[1.25] tracking-[0.08em] whitespace-nowrap sm:text-6xl md:text-[max(2.2rem,4.1cqw)]">
+              想像を、
+              <br />
+              現実に。
+            </h1>
+            <p className="text-mute mt-6 font-serif text-xs tracking-[0.2em] md:mt-[1.9cqw] md:text-[max(0.62rem,0.78cqw)]">
+              CREATIVE DEVELOPMENT STUDIO
+            </p>
+            <p className="text-ink/85 mt-6 text-sm leading-8 md:mt-[1.8cqw] md:text-[max(0.78rem,0.96cqw)] md:leading-[1.65]">
+              Web アプリを、
+              <br />
+              企画から公開まで一人で作る
+              <br />
+              クリエイティブスタジオ。
+            </p>
+            <span aria-hidden="true" className="bg-mute/70 mt-6 block h-px w-8 md:mt-[1.6cqw]" />
+            <Link
+              href="/works/"
+              className="aurora-button mt-6 inline-flex items-center gap-3 rounded-full px-6 py-2.5 text-sm md:mt-[1.6cqw] md:px-[1.9cqw] md:py-[0.7cqw] md:text-[max(0.8rem,1.05cqw)]"
+            >
+              View Works
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                className="size-4"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.8"
+              >
+                <path d="M5 12h14m-5-5 5 5-5 5" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+            </Link>
           </div>
-          <Link href="/works/" className="text-ruri mt-8 inline-block underline underline-offset-4">
-            制作実績をすべて見る
-          </Link>
-        </Container>
-      )}
+          {bubbles.length > 0 && <BubbleField bubbles={bubbles} />}
+        </section>
+
+        {featured && (
+          <Container className="pt-12 md:pt-4">
+            <SectionHeading en="FEATURED" ja="代表作" />
+            <div className="mt-8">
+              <WorkCard work={featured} size="wide" />
+            </div>
+            <Link href="/works/" className="text-ruri mt-8 inline-block underline underline-offset-4">
+              制作実績をすべて見る
+            </Link>
+          </Container>
+        )}
+      </div>
 
       <Container className="mt-20">
         <SectionHeading en="SERVICES" ja="対応できること" />

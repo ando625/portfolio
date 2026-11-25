@@ -1,4 +1,4 @@
-// 1画面目の構図（ADR-0005）。ユーザーが用意した完成イメージ（1672×941）から測った値を、
+// 1画面目の構図（ADR-0005）。AURORA GLASS のデザイン案（1672×941。2026-11-25 本人が承認）から測った値を、
 // 1画面目の幅に対する割合で持つ。cx・cy は玉の中心、d は直径。
 import type { BubbleKind } from '../../lib/bubbles.ts';
 
@@ -7,9 +7,9 @@ export type DecorKind = 'small' | 'flower' | 'purple' | 'green';
 
 /** 作品のバブルの置き場所（作品の種類ごと） */
 export const SLOT: Record<BubbleKind, Place> = {
-  'web-app': { cx: 0.4115, cy: 0.2703, d: 0.344 },
-  design: { cx: 0.7727, cy: 0.1782, d: 0.266 },
-  'ai-motion': { cx: 0.7087, cy: 0.393, d: 0.263 },
+  'web-app': { cx: 0.4545, cy: 0.1938, d: 0.297 },
+  design: { cx: 0.7452, cy: 0.1262, d: 0.196 },
+  'ai-motion': { cx: 0.6914, cy: 0.2751, d: 0.168 },
 };
 
 /**
@@ -30,10 +30,10 @@ const NARROW_GLASS: Record<string, NarrowPlace> = {
 
 /** 作品のバブル以外の飾り（花の大きめの泡と、小さな泡） */
 const EXTRA: DecorItem[] = [
-  { cx: 0.574, cy: 0.0897, d: 0.114, kind: 'flower' },
-  { cx: 0.915, cy: 0.368, d: 0.078, kind: 'small', narrow: { left: '6%', top: '2%', size: '9vw' } },
-  { cx: 0.975, cy: 0.173, d: 0.066, kind: 'small' },
-  { cx: 0.335, cy: 0.502, d: 0.054, kind: 'small', narrow: { left: '84%', top: '86%', size: '8vw' } },
+  { cx: 0.6, cy: 0.0562, d: 0.088, kind: 'flower' },
+  { cx: 0.9, cy: 0.1238, d: 0.05, kind: 'small', narrow: { left: '6%', top: '2%', size: '9vw' } },
+  { cx: 0.8433, cy: 0.2673, d: 0.056, kind: 'small' },
+  { cx: 0.323, cy: 0.3116, d: 0.031, kind: 'small', narrow: { left: '84%', top: '86%', size: '8vw' } },
 ];
 
 /** 出すバブルの種類から、飾りの一覧を決める */
@@ -48,7 +48,7 @@ export function decorFor(shown: readonly BubbleKind[]): DecorItem[] {
 }
 
 /** 文字の上に玉が入らないよう、動く範囲の左端（幅に対する割合） */
-export const LEFT_WALL = 0.22;
+export const LEFT_WALL = 0.27;
 
 /** 広い画面での置き場所を、CSS の変数（cqw は1画面目の幅の1%）にする */
 export function placeVars(p: Place): Record<string, string> {

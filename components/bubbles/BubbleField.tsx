@@ -179,7 +179,7 @@ export function BubbleField({ bubbles }: { bubbles: BubbleData[] }) {
           float={mode === 'float'}
         />
       ))}
-      <p className="text-mute z-20 flex items-center gap-3 text-sm md:absolute md:top-[48.5cqw] md:left-[3.9cqw] md:text-[max(0.75rem,0.95cqw)] md:leading-7">
+      <p className="text-mute z-20 flex items-center gap-3 text-sm md:absolute md:top-[33cqw] md:left-[9.3cqw] md:text-[max(0.75rem,0.95cqw)] md:leading-7">
         {mode === 'physics' && (
           <svg
             aria-hidden="true"

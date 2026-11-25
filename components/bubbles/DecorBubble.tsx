@@ -42,7 +42,7 @@ export function DecorBubble({
         height={400}
         sizes="(min-width: 768px) 28vw, 30vw"
         loading="eager"
-        className={`size-full scale-[1.08] object-contain ${item.kind === 'small' ? 'opacity-80' : 'glass-img'}`}
+        className={`size-full scale-[1.08] object-contain ${item.kind === 'small' ? 'opacity-80' : ''}`}
       />
     </div>
   );

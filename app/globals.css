@@ -41,14 +41,27 @@ body {
 
 /* ガラスのバブル（ADR-0005）は、AI で作った透明な WebP の素材で描く（public/bubbles/）。
    backdrop-filter は使わない（スマートフォンで重いため）。 */
-/* ガラスの素材は中央が白っぽく不透明なので、中央だけを半分透かし、うしろの紺色が見えるようにする（完成イメージの深いガラスに近づける） */
-.glass-img {
-  -webkit-mask-image: radial-gradient(circle at 50% 50%, rgb(0 0 0 / 0.42) 0 38%, #000 64%);
-  mask-image: radial-gradient(circle at 50% 50%, rgb(0 0 0 / 0.42) 0 38%, #000 64%);
-  filter: saturate(1.25) contrast(1.05);
+/* ガラスの素材は中央を透かして作ってあるので、CSS で色や透明度を足さない（素材のまま見せる） */
+/* 映り込み: 左上の光と、右下の細い反射 */
+/* ガラス風のボタン（AURORA GLASS）。細い青紫の線と、ホバーで少しだけ光る */
+.aurora-button {
+  border: 1px solid rgb(170 180 255 / 0.55);
+  background: rgb(10 14 40 / 0.35);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.12);
+  transition:
+    box-shadow 0.25s ease,
+    border-color 0.25s ease,
+    background-color 0.25s ease;
+}
+.aurora-button:hover,
+.aurora-button:focus-visible {
+  border-color: rgb(190 200 255 / 0.9);
+  background: rgb(30 36 90 / 0.45);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.18),
+    0 0 18px rgb(120 130 255 / 0.35);
 }
 
-/* 映り込み: 左上の光と、右下の細い反射 */
 .glass-shine {
   pointer-events: none;
   background:
