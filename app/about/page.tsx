@@ -5,6 +5,7 @@ import { SectionHeading } from '../../components/ui/Section';
 import { Tag } from '../../components/ui/Tag';
 import { workPath } from '../../lib/categories.ts';
 import { getToolsInUse } from '../../lib/works.ts';
+import { PageBackdrop } from '../../components/layout/PageBackdrop';
 
 export const metadata: Metadata = {
   title: '自己紹介・スキル',
@@ -41,51 +42,56 @@ const STRENGTHS = [
 export default function AboutPage() {
   const tools = getToolsInUse();
   return (
-    <Container className="py-16">
-      <SectionHeading en="ABOUT" ja="自己紹介" as="h1" />
-      <p className="mt-6 max-w-2xl leading-8">
-        ando-studio は、Web
-        アプリを企画から公開まで一人で作っている個人のスタジオです。ブランドコピーは「想像を、現実に。」。頭の中にある「こんなものがあったら」を、実際に動く形にします。
-      </p>
+    <>
+      <PageBackdrop />
+      <Container className="py-16">
+        <SectionHeading en="ABOUT" ja="自己紹介" as="h1" />
+        <p className="mt-6 max-w-2xl leading-8">
+          ando-studio は、Web
+          アプリを企画から公開まで一人で作っている個人のスタジオです。ブランドコピーは「想像を、現実に。」。頭の中にある「こんなものがあったら」を、実際に動く形にします。
+        </p>
 
-      <section className="mt-14">
-        <SectionHeading en="STRENGTHS" ja="強み" />
-        <ul className="mt-8 grid gap-6 md:grid-cols-3">
-          {STRENGTHS.map((s) => (
-            <li key={s.title} className="glass-panel rounded-2xl p-6">
-              <h3 className="text-lg font-bold">{s.title}</h3>
-              <p className="text-mute mt-3 text-sm leading-7">{s.body}</p>
-              <p className="mt-4 flex flex-wrap gap-x-4 gap-y-1 text-sm">
-                {s.works.length === 0 ? (
-                  <Link href="/works/" className="text-ruri underline underline-offset-4">
-                    制作実績を見る
-                  </Link>
-                ) : (
-                  s.works.map((w) => (
-                    <Link key={w.slug} href={workPath(w.slug)} className="text-ruri underline underline-offset-4">
-                      {w.label}
+        <section className="mt-14">
+          <SectionHeading en="STRENGTHS" ja="強み" />
+          <ul className="mt-8 grid gap-6 md:grid-cols-3">
+            {STRENGTHS.map((s) => (
+              <li key={s.title} className="glass-panel rounded-2xl p-6">
+                <h3 className="text-lg font-bold">{s.title}</h3>
+                <p className="text-mute mt-3 text-sm leading-7">{s.body}</p>
+                <p className="mt-4 flex flex-wrap gap-x-4 gap-y-1 text-sm">
+                  {s.works.length === 0 ? (
+                    <Link href="/works/" className="text-ruri underline underline-offset-4">
+                      制作実績を見る
                     </Link>
-                  ))
-                )}
-              </p>
-            </li>
-          ))}
-        </ul>
-      </section>
+                  ) : (
+                    s.works.map((w) => (
+                      <Link key={w.slug} href={workPath(w.slug)} className="text-ruri underline underline-offset-4">
+                        {w.label}
+                      </Link>
+                    ))
+                  )}
+                </p>
+              </li>
+            ))}
+          </ul>
+        </section>
 
-      <section className="mt-14">
-        <SectionHeading en="SKILLS" ja="使える技術とツール" />
-        <p className="text-mute mt-4 text-sm">載せている作品で実際に使ったものだけです。（ ）は使った作品の数です。</p>
-        <ul className="mt-6 flex flex-wrap gap-2">
-          {tools.map((t) => (
-            <li key={t.name}>
-              <Tag>
-                {t.name}（{t.count}）
-              </Tag>
-            </li>
-          ))}
-        </ul>
-      </section>
-    </Container>
+        <section className="mt-14">
+          <SectionHeading en="SKILLS" ja="使える技術とツール" />
+          <p className="text-mute mt-4 text-sm">
+            載せている作品で実際に使ったものだけです。（ ）は使った作品の数です。
+          </p>
+          <ul className="mt-6 flex flex-wrap gap-2">
+            {tools.map((t) => (
+              <li key={t.name}>
+                <Tag>
+                  {t.name}（{t.count}）
+                </Tag>
+              </li>
+            ))}
+          </ul>
+        </section>
+      </Container>
+    </>
   );
 }

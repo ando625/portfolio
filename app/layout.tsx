@@ -2,7 +2,6 @@ import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 import { Footer } from '../components/layout/Footer';
 import { Header } from '../components/layout/Header';
-import { PageBackdrop } from '../components/layout/PageBackdrop';
 import './globals.css';
 
 export const metadata: Metadata = {
@@ -14,7 +13,6 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="ja">
       <body className="relative isolate flex min-h-screen flex-col font-sans antialiased">
-        <PageBackdrop />
         <Header />
         <main className="flex-1">{children}</main>
         <Footer />

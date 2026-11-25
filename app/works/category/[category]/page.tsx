@@ -6,6 +6,7 @@ import { WorkGrid } from '../../../../components/works/WorkGrid';
 import { CATEGORY_LABELS } from '../../../../lib/categories.ts';
 import { getActiveCategories, getPublishedWorks } from '../../../../lib/works.ts';
 import type { WorkCategory } from '../../../../types/work.ts';
+import { PageBackdrop } from '../../../../components/layout/PageBackdrop';
 
 type Params = { category: string };
 
@@ -29,10 +30,13 @@ export default async function CategoryPage({ params }: { params: Promise<Params>
   if (!category) notFound();
   const works = getPublishedWorks().filter((w) => w.category === category);
   return (
-    <div className="mx-auto w-full max-w-[1520px] px-5 py-16 sm:px-8 md:px-[6.6vw]">
-      <PageHeading en="WORKS" ja={`${CATEGORY_LABELS[category]}の制作実績`} />
-      <CategoryNav categories={getActiveCategories()} current={category} />
-      <WorkGrid works={works} />
-    </div>
+    <>
+      <PageBackdrop />
+      <div className="mx-auto w-full max-w-[1520px] px-5 py-16 sm:px-8 md:px-[6.6vw]">
+        <PageHeading en="WORKS" ja={`${CATEGORY_LABELS[category]}の制作実績`} />
+        <CategoryNav categories={getActiveCategories()} current={category} />
+        <WorkGrid works={works} />
+      </div>
+    </>
   );
 }

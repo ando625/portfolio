@@ -30,8 +30,9 @@ const NARROW_GLASS: Record<string, NarrowPlace> = {
 };
 
 /**
- * 作品のバブル以外の飾り（花の大きめの泡と、13個の小さなガラス玉。2026-11-25 本人が用意した素材）。
- * 置き場所は、作品のバブルや左の文字と重ならない所にした。
+ * 作品のバブル以外の飾り（花の大きめの泡と、小さなガラス玉5個。2026-11-25 本人が用意した素材）。
+ * 多すぎたので、似た色どうしから1つずつ選んだ（ミント・金と氷青・ラベンダーの桜・桜色・紫）。
+ * 置き場所は、作品のバブルや左の文字・上のメニューと重ならない所にした。
  */
 const EXTRA: DecorItem[] = [
   { cx: 0.615, cy: 0.088, d: 0.084, kind: 'flower' },
@@ -40,13 +41,10 @@ const EXTRA: DecorItem[] = [
     cy: 0.07,
     d: 0.034,
     kind: 'glass',
-    src: '/bubbles/glass-deco-01.webp',
+    src: '/bubbles/glass-deco-03.webp',
     narrow: { left: '82%', top: '44%', size: '10vw' },
   },
-  { cx: 0.335, cy: 0.315, d: 0.03, kind: 'glass', src: '/bubbles/glass-deco-02.webp' },
-  { cx: 0.555, cy: 0.33, d: 0.036, kind: 'glass', src: '/bubbles/glass-deco-03.webp' },
-  { cx: 0.86, cy: 0.075, d: 0.036, kind: 'glass', src: '/bubbles/glass-deco-04.webp' },
-  { cx: 0.95, cy: 0.075, d: 0.03, kind: 'glass', src: '/bubbles/glass-deco-05.webp' },
+  { cx: 0.555, cy: 0.33, d: 0.036, kind: 'glass', src: '/bubbles/glass-deco-09.webp' },
   {
     cx: 0.905,
     cy: 0.135,
@@ -55,20 +53,15 @@ const EXTRA: DecorItem[] = [
     src: '/bubbles/glass-deco-06.webp',
     narrow: { left: '6%', top: '2%', size: '11vw' },
   },
-  { cx: 0.965, cy: 0.215, d: 0.034, kind: 'glass', src: '/bubbles/glass-deco-07.webp' },
-  { cx: 0.87, cy: 0.235, d: 0.04, kind: 'glass', src: '/bubbles/glass-deco-08.webp' },
-  { cx: 0.8, cy: 0.33, d: 0.034, kind: 'glass', src: '/bubbles/glass-deco-09.webp' },
+  { cx: 0.85, cy: 0.3, d: 0.034, kind: 'glass', src: '/bubbles/glass-deco-12.webp' },
   {
-    cx: 0.93,
-    cy: 0.32,
-    d: 0.032,
+    cx: 0.955,
+    cy: 0.25,
+    d: 0.03,
     kind: 'glass',
-    src: '/bubbles/glass-deco-10.webp',
+    src: '/bubbles/glass-deco-08.webp',
     narrow: { left: '84%', top: '86%', size: '9vw' },
   },
-  { cx: 0.52, cy: 0.06, d: 0.026, kind: 'glass', src: '/bubbles/glass-deco-11.webp' },
-  { cx: 0.668, cy: 0.05, d: 0.022, kind: 'glass', src: '/bubbles/glass-deco-12.webp' },
-  { cx: 0.6, cy: 0.345, d: 0.028, kind: 'glass', src: '/bubbles/glass-deco-13.webp' },
 ];
 
 /** 出すバブルの種類から、飾りの一覧を決める */
