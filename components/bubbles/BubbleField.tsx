@@ -4,7 +4,7 @@ import { useRouter } from 'next/navigation';
 import { useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore, type MouseEvent } from 'react';
 import { step, type Body, type Pointer } from '../../lib/bubble-physics.ts';
 import type { BubbleData } from '../../lib/bubbles.ts';
-import { Bubble, type BubbleLook } from './Bubble';
+import { Bubble } from './Bubble';
 import { DecorBubble } from './DecorBubble';
 import { PopTransition } from './PopTransition';
 import { decorFor, LEFT_WALL, SLOT, TOP_WALL_PX, type Place } from './scene';
@@ -40,8 +40,6 @@ export function BubbleField({ bubbles }: { bubbles: BubbleData[] }) {
   const fieldRef = useRef<HTMLDivElement>(null);
   const els = useRef<(HTMLElement | null)[]>([]);
   const [pop, setPop] = useState<{ x: number; y: number; index: number } | null>(null);
-  // 見比べ用のデザイン案（決まったら消す）
-  const [look, setLook] = useState<BubbleLook>('a');
   const decor = useMemo(() => decorFor(bubbles.map((b) => b.kind)), [bubbles]);
   const places: Place[] = useMemo(() => [...bubbles.map((b) => SLOT[b.kind]), ...decor], [bubbles, decor]);
 
@@ -171,7 +169,6 @@ export function BubbleField({ bubbles }: { bubbles: BubbleData[] }) {
           ref={(el) => {
             els.current[i] = el;
           }}
-          look={look}
           popping={pop?.index === i}
           float={mode === 'float'}
           onClick={(e) => onBubbleClick(e, i, b.href)}
@@ -204,27 +201,6 @@ export function BubbleField({ bubbles }: { bubbles: BubbleData[] }) {
         {hint}
       </p>
       <PopTransition at={pop} />
-      {/* 見比べ用の切り替え（本人がデザインを決めたら消す） */}
-      <div className="fixed right-4 bottom-4 z-50 flex items-center gap-2 rounded-full bg-[#060a1f]/90 p-1.5 pl-4 text-sm shadow-xl ring-1 ring-white/25">
-        <span className="text-mute">デザイン案</span>
-        {(
-          [
-            ['a', 'A 濃い額'],
-            ['b', 'B ガラスに沈める'],
-            ['c', 'C 端末風'],
-          ] as const
-        ).map(([key, label]) => (
-          <button
-            key={key}
-            type="button"
-            aria-pressed={look === key}
-            onClick={() => setLook(key)}
-            className={`rounded-full px-3 py-1.5 ${look === key ? 'bg-ruri text-night font-bold' : 'text-ink hover:bg-white/10'}`}
-          >
-            {label}
-          </button>
-        ))}
-      </div>
     </div>
   );
 }

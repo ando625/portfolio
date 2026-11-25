@@ -73,6 +73,24 @@ export default function Home() {
           </div>
           {bubbles.length > 0 && <BubbleField bubbles={bubbles} />}
         </section>
+      </div>
+
+      {/* 下の方（代表作から下）。上の玉と組紐に合わせた背景を敷き、上の端は透かして1画面目の背景につなげる */}
+      <div className="relative isolate pb-10">
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 -z-10 [mask-image:linear-gradient(to_bottom,transparent,#000_14%,#000_80%,transparent)]"
+        >
+          <Image
+            src="/bubbles/cords-lower.webp"
+            alt=""
+            fill
+            sizes="100vw"
+            className="object-cover object-[50%_calc(100%+240px)]"
+          />
+          {/* 文字の側（左）だけ光を抑えて、見出しやリンクを読みやすくする */}
+          <div className="from-night/85 via-night/45 absolute inset-0 bg-gradient-to-r via-45% to-transparent" />
+        </div>
 
         {featured && (
           <Container className="pt-12 md:pt-4">
@@ -85,22 +103,22 @@ export default function Home() {
             </Link>
           </Container>
         )}
-      </div>
 
-      <Container className="mt-20">
-        <SectionHeading en="SERVICES" ja="対応できること" />
-        <ul className="mt-8 grid max-w-3xl gap-6">
-          {getActiveCategories().map((c) => (
-            <li key={c} className="glass-panel rounded-2xl p-6">
-              <h3 className="text-lg font-bold">{CATEGORY_LABELS[c]}</h3>
-              <p className="text-mute mt-3 text-sm leading-7">{CATEGORY_DESCRIPTIONS[c]}</p>
-            </li>
-          ))}
-        </ul>
-        <Link href="/services/" className="text-ruri mt-8 inline-block underline underline-offset-4">
-          対応できることを詳しく見る
-        </Link>
-      </Container>
+        <Container className="mt-20">
+          <SectionHeading en="SERVICES" ja="対応できること" />
+          <ul className="mt-8 grid max-w-3xl gap-6">
+            {getActiveCategories().map((c) => (
+              <li key={c} className="glass-panel rounded-2xl p-6">
+                <h3 className="text-lg font-bold">{CATEGORY_LABELS[c]}</h3>
+                <p className="text-mute mt-3 text-sm leading-7">{CATEGORY_DESCRIPTIONS[c]}</p>
+              </li>
+            ))}
+          </ul>
+          <Link href="/services/" className="text-ruri mt-8 inline-block underline underline-offset-4">
+            対応できることを詳しく見る
+          </Link>
+        </Container>
+      </div>
     </>
   );
 }

@@ -4,27 +4,12 @@ import type { CSSProperties, MouseEventHandler, Ref } from 'react';
 import type { BubbleData, BubbleKind } from '../../lib/bubbles.ts';
 import { placeVars, SLOT } from './scene';
 
-/**
- * バブルの中の作品の画面と、押しボタンの見せ方の案（2026-11-25 本人に見比べてもらう。決まったら1つに絞る）。
- * - a: 濃い額 … 画面を暗い額に入れ、ボタンを濃い紺にする
- * - b: ガラスに沈める … 画面に青い色と縁のぼかしをかけて玉になじませ、ボタンを藍と紫のグラデーションにする
- * - c: 端末風 … 画面をノートパソコン風の枠に入れ、ボタンを濃い瑠璃色にする
- */
-export type BubbleLook = 'a' | 'b' | 'c';
-
-const PREVIEW: Record<BubbleLook, string> = {
-  a: 'top-[23%] w-[60%] rounded-xl bg-[#060a1f] p-[2.5%] shadow-[0_16px_40px_rgb(2_4_20/0.85)] ring-1 ring-[#a8b4ff]/55',
-  b: 'top-[24%] w-[58%] rounded-lg shadow-[0_10px_30px_rgb(4_8_26/0.5)] ring-1 ring-white/25',
-  c: 'top-[22%] w-[60%] rounded-t-lg bg-[#05081a] px-[2.5%] pt-[2.5%] pb-[3%] shadow-[0_18px_40px_rgb(2_4_20/0.85)] ring-1 ring-white/25',
-};
-const PILL: Record<BubbleLook, string> = {
-  a: 'bg-[#080c28]/92 ring-1 ring-[#aab4ff]/55 shadow-[0_8px_24px_rgb(2_4_20/0.7)]',
-  b: 'bg-gradient-to-r from-[#1f2c86] to-[#3b2190] ring-1 ring-white/35 shadow-[0_0_22px_rgb(110_120_255/0.55)]',
-  c: 'bg-[#1b3a9e] ring-1 ring-white/45 shadow-[0_8px_24px_rgb(2_4_20/0.6)]',
-};
+// バブルの中の作品の画面は、ノートパソコン風の枠に入れ、押しボタンは濃い瑠璃色にする（2026-11-25 本人が3案から「端末風」を選んだ）
+const PREVIEW =
+  'top-[22%] w-[60%] rounded-t-lg bg-[#05081a] px-[2.5%] pt-[2.5%] pb-[3%] shadow-[0_18px_40px_rgb(2_4_20/0.85)] ring-1 ring-white/25';
+const PILL = 'bg-[#1b3a9e] ring-1 ring-white/45 shadow-[0_8px_24px_rgb(2_4_20/0.6)]';
 
 type Props = {
-  look?: BubbleLook;
   data: BubbleData;
   ref?: Ref<HTMLAnchorElement>;
   popping?: boolean;
@@ -51,7 +36,7 @@ function KindIcon({ kind }: { kind: BubbleKind }) {
 }
 
 /** 作品のガラスのバブル1つ。ふつうのリンクなので、動きが無くても押せば移る */
-export function Bubble({ data, ref, popping = false, float = false, onClick, look = 'a' }: Props) {
+export function Bubble({ data, ref, popping = false, float = false, onClick }: Props) {
   const glass = GLASS[data.kind];
   // スマートフォンでは縦に並べ、広い画面では完成イメージの場所に置く（scene.ts）
   const style = placeVars(SLOT[data.kind]) as CSSProperties;
@@ -75,14 +60,12 @@ export function Bubble({ data, ref, popping = false, float = false, onClick, loo
           alt=""
           fill
           sizes="(min-width: 768px) 35vw, 84vw"
-          className="scale-[1.08] object-contain drop-shadow-[0_24px_40px_rgb(4_8_26/0.6)]"
+          className="work-glass scale-[1.08] object-contain drop-shadow-[0_24px_40px_rgb(4_8_26/0.6)]"
         />
         {/* ガラスの中に浮かぶ作品の画面 */}
         {data.image && (
-          <span className={`absolute left-1/2 -translate-x-1/2 -rotate-3 ${PREVIEW[look]}`}>
-            <span
-              className={`relative block overflow-hidden ${look === 'b' ? 'rounded-lg [mask-image:radial-gradient(120%_120%_at_50%_45%,#000_55%,transparent_100%)]' : 'rounded-md'}`}
-            >
+          <span className={`absolute left-1/2 -translate-x-1/2 -rotate-3 ${PREVIEW}`}>
+            <span className="relative block overflow-hidden rounded-md">
               <Image
                 src={data.image.src}
                 alt=""
@@ -91,27 +74,22 @@ export function Bubble({ data, ref, popping = false, float = false, onClick, loo
                 sizes="220px"
                 className="block w-full"
               />
-              {look === 'b' && (
-                <span className="absolute inset-0 bg-gradient-to-b from-[#3a4fd6]/25 via-transparent to-[#0a1230]/45" />
-              )}
             </span>
-            {/* 端末風: ノートパソコンの台 */}
-            {look === 'c' && (
-              <span className="absolute top-full left-1/2 block h-[7%] w-[116%] -translate-x-1/2 rounded-b-lg bg-gradient-to-b from-[#c9cfe6] to-[#7c84a6] shadow-[0_8px_18px_rgb(2_4_20/0.7)]" />
-            )}
+            {/* ノートパソコンの台 */}
+            <span className="absolute top-full left-1/2 block h-[7%] w-[116%] -translate-x-1/2 rounded-b-lg bg-gradient-to-b from-[#c9cfe6] to-[#7c84a6] shadow-[0_8px_18px_rgb(2_4_20/0.7)]" />
           </span>
         )}
         {/* 画面の上にもガラスの映り込みを重ねて、中に入っているように見せる */}
         <span aria-hidden="true" className="glass-shine absolute inset-[6%] rounded-full" />
         <span
-          className={`absolute bottom-[15%] left-1/2 flex -translate-x-1/2 items-center gap-3 rounded-full py-2 pr-2 pl-5 whitespace-nowrap ${PILL[look]}`}
+          className={`absolute bottom-[15%] left-1/2 flex -translate-x-1/2 items-center gap-3 rounded-full py-2 pr-2 pl-5 whitespace-nowrap ${PILL}`}
         >
           <span className="text-ink">
             <KindIcon kind={data.kind} />
           </span>
           <span className="text-left">
             <span className="block font-serif text-base tracking-[0.16em]">{data.label}</span>
-            <span className={`block text-xs ${look === 'a' ? 'text-mute' : 'text-ink/85'}`}>
+            <span className="text-ink/85 block text-xs">
               {data.sub}・{data.count}件
             </span>
           </span>

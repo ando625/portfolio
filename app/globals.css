@@ -41,7 +41,12 @@ body {
 
 /* ガラスのバブル（ADR-0005）は、AI で作った透明な WebP の素材で描く（public/bubbles/）。
    backdrop-filter は使わない（スマートフォンで重いため）。 */
-/* ガラスの素材は中央を透かして作ってあるので、CSS で色や透明度を足さない（素材のまま見せる） */
+/* 作品を入れるガラス玉は、中の画面がなじむよう少しだけ透かす（縁と模様は残す。2026-11-25 本人の指示） */
+.work-glass {
+  opacity: 0.92;
+  -webkit-mask-image: radial-gradient(circle at 50% 50%, rgb(0 0 0 / 0.62) 0 42%, rgb(0 0 0 / 0.85) 62%, #000 76%);
+  mask-image: radial-gradient(circle at 50% 50%, rgb(0 0 0 / 0.62) 0 42%, rgb(0 0 0 / 0.85) 62%, #000 76%);
+}
 
 /* ガラス風の枠（AURORA GLASS）。サイト全体で、この3つだけを使ってそろえる。
    - .glass-panel: 動かない枠（説明の箱・画像の額）
