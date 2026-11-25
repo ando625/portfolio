@@ -34,10 +34,10 @@ const NARROW_GLASS: Record<string, NarrowPlace> = {
  * 置き場所は、作品のバブルや左の文字と重ならない所にした。
  */
 const EXTRA: DecorItem[] = [
-  { cx: 0.6, cy: 0.0562, d: 0.088, kind: 'flower' },
+  { cx: 0.615, cy: 0.088, d: 0.084, kind: 'flower' },
   {
     cx: 0.3,
-    cy: 0.04,
+    cy: 0.07,
     d: 0.034,
     kind: 'glass',
     src: '/bubbles/glass-deco-01.webp',
@@ -45,8 +45,8 @@ const EXTRA: DecorItem[] = [
   },
   { cx: 0.335, cy: 0.315, d: 0.03, kind: 'glass', src: '/bubbles/glass-deco-02.webp' },
   { cx: 0.555, cy: 0.33, d: 0.036, kind: 'glass', src: '/bubbles/glass-deco-03.webp' },
-  { cx: 0.86, cy: 0.04, d: 0.036, kind: 'glass', src: '/bubbles/glass-deco-04.webp' },
-  { cx: 0.95, cy: 0.06, d: 0.03, kind: 'glass', src: '/bubbles/glass-deco-05.webp' },
+  { cx: 0.86, cy: 0.075, d: 0.036, kind: 'glass', src: '/bubbles/glass-deco-04.webp' },
+  { cx: 0.95, cy: 0.075, d: 0.03, kind: 'glass', src: '/bubbles/glass-deco-05.webp' },
   {
     cx: 0.905,
     cy: 0.135,
@@ -66,8 +66,8 @@ const EXTRA: DecorItem[] = [
     src: '/bubbles/glass-deco-10.webp',
     narrow: { left: '84%', top: '86%', size: '9vw' },
   },
-  { cx: 0.52, cy: 0.025, d: 0.026, kind: 'glass', src: '/bubbles/glass-deco-11.webp' },
-  { cx: 0.68, cy: 0.025, d: 0.024, kind: 'glass', src: '/bubbles/glass-deco-12.webp' },
+  { cx: 0.52, cy: 0.06, d: 0.026, kind: 'glass', src: '/bubbles/glass-deco-11.webp' },
+  { cx: 0.668, cy: 0.05, d: 0.022, kind: 'glass', src: '/bubbles/glass-deco-12.webp' },
   { cx: 0.6, cy: 0.345, d: 0.028, kind: 'glass', src: '/bubbles/glass-deco-13.webp' },
 ];
 
@@ -84,6 +84,9 @@ export function decorFor(shown: readonly BubbleKind[]): DecorItem[] {
 
 /** 文字の上に玉が入らないよう、動く範囲の左端（幅に対する割合） */
 export const LEFT_WALL = 0.27;
+
+/** ヘッダー（メニュー）の高さ。玉がメニューの上に入らないよう、動く範囲の上端にする */
+export const TOP_WALL_PX = 72;
 
 /** 広い画面での置き場所を、CSS の変数（cqw は1画面目の幅の1%）にする */
 export function placeVars(p: Place): Record<string, string> {

@@ -21,7 +21,7 @@ export default function Home() {
       <div className="relative isolate -mt-16">
         <div
           aria-hidden="true"
-          className="absolute inset-x-0 top-0 -z-10 h-[100svh] md:-top-[7vw] md:aspect-[1672/941] md:h-auto"
+          className="absolute inset-x-0 top-0 -z-10 h-[100svh] [mask-image:linear-gradient(to_bottom,#000_62%,transparent)] md:-top-[7vw] md:aspect-[1672/941] md:h-auto"
         >
           <Image
             src="/bubbles/cords-aurora.webp"
@@ -33,7 +33,6 @@ export default function Home() {
           />
           {/* 左の文字を読みやすくするため、左側だけ光を抑える */}
           <div className="from-night/75 via-night/25 absolute inset-0 bg-gradient-to-r via-35% to-transparent" />
-          <div className="to-night absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-b from-transparent" />
         </div>
 
         {/* 広い画面では、デザイン案と同じ 1672:610 の枠に、幅に対する割合（cqw）で置く */}

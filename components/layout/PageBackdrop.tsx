@@ -8,10 +8,9 @@ export function PageBackdrop() {
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[440px] overflow-hidden md:h-[34vw] md:max-h-[560px]"
+      className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[440px] overflow-hidden [mask-image:linear-gradient(to_bottom,#000_55%,transparent)] md:h-[34vw] md:max-h-[560px]"
     >
       <Image src="/bubbles/aurora.webp" alt="" fill sizes="100vw" className="object-cover object-top opacity-80" />
-      <div className="to-night absolute inset-0 bg-gradient-to-b from-transparent via-transparent" />
       <Image
         src="/bubbles/glass-deco-12.webp"
         alt=""
