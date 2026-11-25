@@ -1,23 +1,18 @@
-import { bentoSpans } from '../../lib/bento.ts';
+import { bentoLayout } from '../../lib/bento.ts';
 import type { Work } from '../../types/work.ts';
-import { type CardSize, WorkCard } from './WorkCard';
+import { ShowcaseCard } from './ShowcaseCard';
 
-function sizeOf(span: string): CardSize {
-  if (span.includes('row-span-2')) return 'large';
-  if (span.includes('col-span-')) return 'wide';
-  return 'normal';
-}
-
-export function WorkGrid({ works, layout = 'grid' }: { works: Work[]; layout?: 'grid' | 'bento' }) {
+/** 制作実績の一覧。Bento Grid で、先頭の2件を大きく、残りを3件ずつ並べる（AURORA GLASS のデザイン案） */
+export function WorkGrid({ works }: { works: Work[] }) {
   if (works.length === 0) {
     return <p className="text-mute mt-10">公開中の作品は、まだありません。</p>;
   }
-  const spans = layout === 'bento' ? bentoSpans(works.length) : [];
+  const cells = bentoLayout(works.length);
   return (
-    <ul className="mt-10 grid gap-6 md:grid-cols-3">
+    <ul className="mt-10 grid gap-6 md:grid-cols-6">
       {works.map((w, i) => (
-        <li key={w.slug} className={spans[i] ?? ''}>
-          <WorkCard work={w} size={sizeOf(spans[i] ?? '')} />
+        <li key={w.slug} className={cells[i]!.span}>
+          <ShowcaseCard work={w} size={cells[i]!.size} />
         </li>
       ))}
     </ul>

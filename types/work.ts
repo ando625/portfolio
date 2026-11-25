@@ -59,4 +59,6 @@ export type Work = {
   createdOn?: string;
   video?: VideoDetails;
   design?: DesignDetails;
+  // 一覧のカードの画像が白っぽいアプリの画面なら 'light'。暗い背景になじむよう、ノートパソコン風の枠に入れて見せる（画像は暗くしない）
+  screenTone?: 'light' | 'dark';
 };

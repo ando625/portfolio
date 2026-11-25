@@ -1,17 +1,20 @@
-// Bento Grid のカードの大きさ（Tailwind の class）を決める。md 以上の3列が前提
+// Bento Grid（大きさの違うカードを敷き詰める並べ方）。md 以上の6列のマス目が前提（AURORA GLASS のデザイン案）
+export type BentoSize = 'feature' | 'compact';
+export type BentoCell = { size: BentoSize; span: string };
+
 /**
- * Bento Grid（大きさの違うカードを敷き詰める並べ方）の、カードごとの大きさを決める。
- * 先頭（いちばん新しい作品）を2×2の大きなカードにし、最後の行が余るときは最後のカードを広げて隙間をなくす。
+ * カードごとの大きさを決める。先頭の2件（新しい作品）を大きなカード（3列ずつ）にし、残りは3件ずつ（2列ずつ）並べる。
+ * 最後の行が余るときは、残りのカードを広げて隙間をなくす。
  */
-export function bentoSpans(count: number): string[] {
-  return Array.from({ length: count }, (_, i) => {
-    if (i === 0 && count === 2) return 'md:col-span-2';
-    if (i === 0 && count > 2) return 'md:col-span-2 md:row-span-2';
-    if (count > 3 && i === count - 1) {
-      const rest = (count - 3) % 3;
-      if (rest === 1) return 'md:col-span-3';
-      if (rest === 2) return 'md:col-span-2';
-    }
-    return '';
+export function bentoLayout(count: number): BentoCell[] {
+  if (count === 1) return [{ size: 'feature', span: 'md:col-span-6' }];
+  const rest = count - 2;
+  const lastRowStart = 2 + Math.floor((rest - 1) / 3) * 3;
+  const inLastRow = count - lastRowStart;
+  return Array.from({ length: count }, (_, i): BentoCell => {
+    if (i < 2) return { size: 'feature', span: 'md:col-span-3' };
+    if (i >= lastRowStart && inLastRow === 1) return { size: 'compact', span: 'md:col-span-6' };
+    if (i >= lastRowStart && inLastRow === 2) return { size: 'compact', span: 'md:col-span-3' };
+    return { size: 'compact', span: 'md:col-span-2' };
   });
 }

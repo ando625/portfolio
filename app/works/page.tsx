@@ -1,6 +1,5 @@
 import type { Metadata } from 'next';
-import { Container } from '../../components/layout/Container';
-import { SectionHeading } from '../../components/ui/Section';
+import { PageHeading } from '../../components/ui/Section';
 import { CategoryNav } from '../../components/works/CategoryNav';
 import { WorkGrid } from '../../components/works/WorkGrid';
 import { getActiveCategories, getPublishedWorks } from '../../lib/works.ts';
@@ -12,10 +11,10 @@ export const metadata: Metadata = {
 
 export default function WorksPage() {
   return (
-    <Container className="py-16">
-      <SectionHeading en="WORKS" ja="制作実績" as="h1" />
+    <div className="mx-auto w-full max-w-[1520px] px-5 py-16 sm:px-8 md:px-[6.6vw]">
+      <PageHeading en="WORKS" ja="制作実績" lead="これまでに作った Web アプリなどの制作実績の一覧です。" />
       <CategoryNav categories={getActiveCategories()} />
       <WorkGrid works={getPublishedWorks()} />
-    </Container>
+    </div>
   );
 }

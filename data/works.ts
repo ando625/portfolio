@@ -234,6 +234,7 @@ export const works: Work[] = [
     ],
     links: { repo: 'https://github.com/ando625/jobmatchAI' },
     createdOn: '2026-03',
+    screenTone: 'light',
   },
   {
     slug: 'checkpoint-ai',
@@ -320,6 +321,7 @@ export const works: Work[] = [
     ],
     links: { repo: 'https://github.com/ando625/checkpointAI' },
     createdOn: '2026-03',
+    screenTone: 'light',
   },
   {
     slug: 'snsapp',
@@ -372,5 +374,6 @@ export const works: Work[] = [
     tools: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Laravel 13', 'PHP 8.5', 'Python', 'MySQL', 'Docker'],
     links: { repo: 'https://github.com/ando625/snsapp' },
     createdOn: '2026-03',
+    screenTone: 'light',
   },
 ];

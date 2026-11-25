@@ -1,7 +1,6 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { Container } from '../../../../components/layout/Container';
-import { SectionHeading } from '../../../../components/ui/Section';
+import { PageHeading } from '../../../../components/ui/Section';
 import { CategoryNav } from '../../../../components/works/CategoryNav';
 import { WorkGrid } from '../../../../components/works/WorkGrid';
 import { CATEGORY_LABELS } from '../../../../lib/categories.ts';
@@ -30,10 +29,10 @@ export default async function CategoryPage({ params }: { params: Promise<Params>
   if (!category) notFound();
   const works = getPublishedWorks().filter((w) => w.category === category);
   return (
-    <Container className="py-16">
-      <SectionHeading en="WORKS" ja={`${CATEGORY_LABELS[category]}の制作実績`} as="h1" />
+    <div className="mx-auto w-full max-w-[1520px] px-5 py-16 sm:px-8 md:px-[6.6vw]">
+      <PageHeading en="WORKS" ja={`${CATEGORY_LABELS[category]}の制作実績`} />
       <CategoryNav categories={getActiveCategories()} current={category} />
-      <WorkGrid works={works} layout="bento" />
-    </Container>
+      <WorkGrid works={works} />
+    </div>
   );
 }

@@ -1,21 +1,27 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { bentoSpans } from '../lib/bento.ts';
+import { bentoLayout } from '../lib/bento.ts';
 
-// 3列のマス目に、隙間なく敷き詰められるかを数える（大きなカードは4マス）
-function cells(spans: string[]): number {
-  return spans.reduce((sum, s) => {
-    if (s.includes('row-span-2')) return sum + 4;
-    if (s.includes('col-span-3')) return sum + 3;
-    if (s.includes('col-span-2')) return sum + 2;
-    return sum + 1;
-  }, 0);
+// 6列のマス目で、使う列の合計を数える
+function columns(spans: string[]): number {
+  return spans.reduce((sum, s) => sum + Number(/col-span-(\d)/.exec(s)?.[1] ?? 6), 0);
 }
 
-test('Bento Grid は先頭を大きくし、最後の行に隙間を作らない', () => {
-  assert.deepEqual(bentoSpans(1), ['']);
-  for (let n = 2; n <= 12; n++) {
-    assert.equal(cells(bentoSpans(n)) % 3, 0, `${n} 件のとき隙間ができる`);
+test('Bento Grid は先頭の2件を大きくし、残りは3件ずつ並べる（デザイン案）', () => {
+  const five = bentoLayout(5);
+  assert.deepEqual(
+    five.map((c) => c.size),
+    ['feature', 'feature', 'compact', 'compact', 'compact'],
+  );
+  assert.deepEqual(
+    five.map((c) => c.span),
+    ['md:col-span-3', 'md:col-span-3', 'md:col-span-2', 'md:col-span-2', 'md:col-span-2'],
+  );
+});
+
+test('Bento Grid は最後の行に隙間を作らない', () => {
+  assert.deepEqual(bentoLayout(1), [{ size: 'feature', span: 'md:col-span-6' }]);
+  for (let n = 1; n <= 12; n++) {
+    assert.equal(columns(bentoLayout(n).map((c) => c.span)) % 6, 0, `${n} 件のとき隙間ができる`);
   }
-  assert.match(bentoSpans(5)[0]!, /row-span-2/);
 });
