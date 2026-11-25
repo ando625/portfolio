@@ -23,17 +23,14 @@ export default function ServicesPage() {
       {getActiveCategories().map((category) => {
         const inCategory = works.filter((w) => w.category === category);
         return (
-          <section key={category} className="border-line bg-night-2/60 mt-10 rounded-2xl border p-6 sm:p-8">
+          <section key={category} className="glass-panel mt-10 rounded-2xl p-6 sm:p-8">
             <h2 className="text-xl font-bold">{CATEGORY_LABELS[category]}</h2>
             <p className="mt-4 max-w-3xl leading-8">{CATEGORY_DESCRIPTIONS[category]}</p>
             <h3 className="text-mute mt-8 text-sm font-semibold">この仕事の制作実績（{inCategory.length}件）</h3>
             <ul className="mt-3 grid gap-3 sm:grid-cols-2">
               {inCategory.map((w) => (
                 <li key={w.slug}>
-                  <Link
-                    href={workPath(w.slug)}
-                    className="border-line hover:border-ruri/60 block h-full rounded-xl border px-4 py-3 transition-colors"
-                  >
+                  <Link href={workPath(w.slug)} className="glass-card block h-full rounded-xl px-4 py-3">
                     <span className="block font-semibold">{w.title}</span>
                     <span className="text-mute mt-1 block text-sm leading-6">{w.summary}</span>
                   </Link>

@@ -14,9 +14,9 @@ type Props = {
 
 // バブルの種類ごとのガラスの素材（AI で作った透明な WebP。docs/design-assets.md）。
 const GLASS: Record<BubbleKind, string> = {
-  'web-app': '/bubbles/bubble-blue.webp',
-  design: '/bubbles/bubble-purple.webp',
-  'ai-motion': '/bubbles/bubble-green.webp',
+  'web-app': '/bubbles/glass-main-blue.webp',
+  design: '/bubbles/glass-main-purple.webp',
+  'ai-motion': '/bubbles/glass-main-green.webp',
 };
 
 function KindIcon({ kind }: { kind: BubbleKind }) {

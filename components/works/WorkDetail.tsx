@@ -47,7 +47,7 @@ export function WorkDetail({ work }: { work: Work }) {
       </header>
 
       {thumbnail && isImage(thumbnail) && (
-        <div className="border-line mt-10 overflow-hidden rounded-2xl border">
+        <div className="glass-panel mt-10 overflow-hidden rounded-2xl p-3">
           <MediaImage media={thumbnail.media} sizes="(min-width: 1152px) 1088px, 100vw" priority className="w-full" />
         </div>
       )}
@@ -80,7 +80,7 @@ export function WorkDetail({ work }: { work: Work }) {
                 <li key={s.media.src} className={portrait ? 'md:row-span-2 md:justify-self-center' : ''}>
                   <figure>
                     <div
-                      className={`border-line overflow-hidden rounded-xl border ${portrait ? 'mx-auto max-w-[300px]' : ''}`}
+                      className={`glass-panel overflow-hidden rounded-xl p-2 ${portrait ? 'mx-auto max-w-[300px]' : ''}`}
                     >
                       <MediaImage
                         media={s.media}
@@ -117,7 +117,7 @@ export function WorkDetail({ work }: { work: Work }) {
                 <a
                   href={l.href}
                   rel="noopener noreferrer"
-                  className="border-ruri/60 text-ruri hover:bg-ruri/10 inline-block rounded-full border px-5 py-2 text-sm transition-colors"
+                  className="aurora-button text-ink inline-block rounded-full px-5 py-2 text-sm"
                 >
                   {l.label}
                 </a>

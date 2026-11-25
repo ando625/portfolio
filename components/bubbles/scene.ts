@@ -3,7 +3,7 @@
 import type { BubbleKind } from '../../lib/bubbles.ts';
 
 export type Place = { cx: number; cy: number; d: number };
-export type DecorKind = 'small' | 'flower' | 'purple' | 'green';
+export type DecorKind = 'small' | 'flower' | 'purple' | 'green' | 'glass';
 
 /** 作品のバブルの置き場所（作品の種類ごと） */
 export const SLOT: Record<BubbleKind, Place> = {
@@ -21,19 +21,54 @@ export const EMPTY_SLOT_GLASS: Partial<Record<BubbleKind, DecorKind>> = { design
 /** スマートフォン（縦に並べるとき）の飾りの置き場所。無いものはスマートフォンでは出さない */
 export type NarrowPlace = { left: string; top: string; size: string };
 
-export type DecorItem = Place & { kind: DecorKind; narrow?: NarrowPlace };
+/** kind が 'glass' のときは、src の飾りのガラス玉を使う */
+export type DecorItem = Place & { kind: DecorKind; src?: string; narrow?: NarrowPlace };
 
 const NARROW_GLASS: Record<string, NarrowPlace> = {
   purple: { left: '64%', top: '-4%', size: '30vw' },
   green: { left: '-6%', top: '62%', size: '26vw' },
 };
 
-/** 作品のバブル以外の飾り（花の大きめの泡と、小さな泡） */
+/**
+ * 作品のバブル以外の飾り（花の大きめの泡と、13個の小さなガラス玉。2026-11-25 本人が用意した素材）。
+ * 置き場所は、作品のバブルや左の文字と重ならない所にした。
+ */
 const EXTRA: DecorItem[] = [
   { cx: 0.6, cy: 0.0562, d: 0.088, kind: 'flower' },
-  { cx: 0.9, cy: 0.1238, d: 0.05, kind: 'small', narrow: { left: '6%', top: '2%', size: '9vw' } },
-  { cx: 0.8433, cy: 0.2673, d: 0.056, kind: 'small' },
-  { cx: 0.323, cy: 0.3116, d: 0.031, kind: 'small', narrow: { left: '84%', top: '86%', size: '8vw' } },
+  {
+    cx: 0.3,
+    cy: 0.04,
+    d: 0.034,
+    kind: 'glass',
+    src: '/bubbles/glass-deco-01.webp',
+    narrow: { left: '82%', top: '44%', size: '10vw' },
+  },
+  { cx: 0.335, cy: 0.315, d: 0.03, kind: 'glass', src: '/bubbles/glass-deco-02.webp' },
+  { cx: 0.555, cy: 0.33, d: 0.036, kind: 'glass', src: '/bubbles/glass-deco-03.webp' },
+  { cx: 0.86, cy: 0.04, d: 0.036, kind: 'glass', src: '/bubbles/glass-deco-04.webp' },
+  { cx: 0.95, cy: 0.06, d: 0.03, kind: 'glass', src: '/bubbles/glass-deco-05.webp' },
+  {
+    cx: 0.905,
+    cy: 0.135,
+    d: 0.045,
+    kind: 'glass',
+    src: '/bubbles/glass-deco-06.webp',
+    narrow: { left: '6%', top: '2%', size: '11vw' },
+  },
+  { cx: 0.965, cy: 0.215, d: 0.034, kind: 'glass', src: '/bubbles/glass-deco-07.webp' },
+  { cx: 0.87, cy: 0.235, d: 0.04, kind: 'glass', src: '/bubbles/glass-deco-08.webp' },
+  { cx: 0.8, cy: 0.33, d: 0.034, kind: 'glass', src: '/bubbles/glass-deco-09.webp' },
+  {
+    cx: 0.93,
+    cy: 0.32,
+    d: 0.032,
+    kind: 'glass',
+    src: '/bubbles/glass-deco-10.webp',
+    narrow: { left: '84%', top: '86%', size: '9vw' },
+  },
+  { cx: 0.52, cy: 0.025, d: 0.026, kind: 'glass', src: '/bubbles/glass-deco-11.webp' },
+  { cx: 0.68, cy: 0.025, d: 0.024, kind: 'glass', src: '/bubbles/glass-deco-12.webp' },
+  { cx: 0.6, cy: 0.345, d: 0.028, kind: 'glass', src: '/bubbles/glass-deco-13.webp' },
 ];
 
 /** 出すバブルの種類から、飾りの一覧を決める */

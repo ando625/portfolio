@@ -56,6 +56,15 @@ export function WorkCard({ work, size = 'normal' }: { work: Work; size?: CardSiz
         </div>
         <h3 className={`font-bold ${size === 'large' ? 'text-2xl' : 'text-lg'}`}>{work.title}</h3>
         <p className="text-mute text-sm leading-7">{work.summary}</p>
+        {/* デザイン案の丸い矢印（カード全体がリンクなので、飾りとして置く） */}
+        <span
+          aria-hidden="true"
+          className="mt-auto grid size-9 place-items-center place-self-end rounded-full ring-1 ring-white/45 transition-colors group-hover:bg-white/15"
+        >
+          <svg viewBox="0 0 24 24" className="size-4" fill="none" stroke="currentColor" strokeWidth="1.8">
+            <path d="M5 12h14m-5-5 5 5-5 5" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
+        </span>
       </div>
     </Link>
   );

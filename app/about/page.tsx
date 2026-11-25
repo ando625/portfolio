@@ -52,7 +52,7 @@ export default function AboutPage() {
         <SectionHeading en="STRENGTHS" ja="強み" />
         <ul className="mt-8 grid gap-6 md:grid-cols-3">
           {STRENGTHS.map((s) => (
-            <li key={s.title} className="border-line bg-night-2/60 rounded-2xl border p-6">
+            <li key={s.title} className="glass-panel rounded-2xl p-6">
               <h3 className="text-lg font-bold">{s.title}</h3>
               <p className="text-mute mt-3 text-sm leading-7">{s.body}</p>
               <p className="mt-4 flex flex-wrap gap-x-4 gap-y-1 text-sm">

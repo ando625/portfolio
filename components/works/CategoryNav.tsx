@@ -17,11 +17,7 @@ export function CategoryNav({ categories, current }: { categories: WorkCategory[
             <Link
               href={item.href}
               aria-current={item.active ? 'page' : undefined}
-              className={`inline-block rounded-full border px-4 py-1.5 text-sm transition-colors ${
-                item.active
-                  ? 'border-ruri bg-ruri/15 text-ink'
-                  : 'border-line text-mute hover:border-ruri/60 hover:text-ink'
-              }`}
+              className={`glass-pill inline-block rounded-full px-5 py-1.5 text-sm ${item.active ? 'text-ink' : 'text-mute hover:text-ink'}`}
             >
               {item.label}
             </Link>

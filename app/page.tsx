@@ -23,7 +23,14 @@ export default function Home() {
           aria-hidden="true"
           className="absolute inset-x-0 top-0 -z-10 h-[100svh] md:-top-[7vw] md:aspect-[1672/941] md:h-auto"
         >
-          <Image src="/bubbles/aurora.webp" alt="" fill priority sizes="100vw" className="object-cover object-bottom" />
+          <Image
+            src="/bubbles/cords-aurora.webp"
+            alt=""
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover object-bottom"
+          />
           {/* 左の文字を読みやすくするため、左側だけ光を抑える */}
           <div className="from-night/75 via-night/25 absolute inset-0 bg-gradient-to-r via-35% to-transparent" />
           <div className="to-night absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-b from-transparent" />
@@ -85,7 +92,7 @@ export default function Home() {
         <SectionHeading en="SERVICES" ja="対応できること" />
         <ul className="mt-8 grid max-w-3xl gap-6">
           {getActiveCategories().map((c) => (
-            <li key={c} className="border-line bg-night-2/60 rounded-2xl border p-6">
+            <li key={c} className="glass-panel rounded-2xl p-6">
               <h3 className="text-lg font-bold">{CATEGORY_LABELS[c]}</h3>
               <p className="text-mute mt-3 text-sm leading-7">{CATEGORY_DESCRIPTIONS[c]}</p>
             </li>
