@@ -3,7 +3,7 @@
 ## 構成
 - Next.js（React でページを作る仕組み）の App Router と、静的 export（作ったページを置くだけの方式）（`output: 'export'`）。
 - TypeScript（型のある JavaScript のこと）と Tailwind CSS（クラス名で見た目を付ける道具）。
-- ほとんどの部品は Server Components（ビルド時に作り終える部品のこと）。ブラウザで動く必要がある部品だけ `'use client'` にする（ヘッダーの開閉メニュー・YouTube・動画ファイル・トップのバブルの4つ）。
+- ほとんどの部品は Server Components（ビルド時に作り終える部品のこと）。ブラウザで動く必要がある部品だけ `'use client'` にする（ヘッダーの開閉メニュー・ヘッダーの今いるページの印・YouTube・動画ファイル・トップのバブル）。
 
 ```
 data/works.ts    作品の台帳（ここだけを書き換える）
@@ -87,7 +87,7 @@ type DesignDetails = {
 
 - 動的ルート（`[slug]`・`[category]`）は、generateStaticParams（作り置くページの一覧を返す関数）で、公開する分だけ作る。
 - カテゴリの絞り込みは、カテゴリ別のページへのリンクにする（静的 export では URL の `?` 以降をビルド時に読めないため。ページごとに URL ができるので、応募文に貼れる）。
-- メニューは `Works / Services / About / Contact`。
+- メニューは `Works / Services / About / Contact`。画面では日本語を大きく、英語を小さく添える（制作実績 WORKS・できること SERVICES・プロフィール ABOUT。2026-11-26 本人が決めた）。今いるページのメニューには、下に光る線を引く。
 
 ## トップのバブル（`docs/adr/0005-design-glass-bubbles.md`）
 | バブル | カテゴリ | 押したときに移るページ |
