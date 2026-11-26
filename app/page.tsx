@@ -24,7 +24,7 @@ export default function Home() {
           className="absolute inset-x-0 top-0 -z-10 h-[100svh] overflow-hidden [mask-image:linear-gradient(to_bottom,#000_80%,transparent)] md:aspect-[1602/982] md:h-auto"
         >
           <Image
-            src="/bubbles/hero-aurora-cords-2.webp"
+            src="/bubbles/hero-aurora-cords-3.webp"
             alt=""
             fill
             priority
