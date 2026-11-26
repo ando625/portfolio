@@ -21,16 +21,18 @@ export default function Home() {
       <div className="relative isolate -mt-16">
         <div
           aria-hidden="true"
-          className="absolute inset-x-0 top-0 -z-10 h-[100svh] overflow-hidden [mask-image:linear-gradient(to_bottom,#000_80%,transparent)] md:-top-[4vw] md:aspect-[1672/941] md:h-auto"
+          className="absolute inset-x-0 top-0 -z-10 h-[100svh] overflow-hidden [mask-image:linear-gradient(to_bottom,#000_80%,transparent)] md:aspect-[1602/981] md:h-auto"
         >
           <Image
-            src="/bubbles/cords-aurora-far.webp"
+            src="/bubbles/hero-aurora-cords.webp"
             alt=""
             fill
             priority
             sizes="100vw"
-            className="object-cover object-bottom md:origin-right md:translate-x-[6%] md:scale-[1.06]"
+            className="object-cover object-bottom"
           />
+          {/* 画像の上の端にある暗い帯の境目を、ヘッダーの下でなめらかにつなぐ */}
+          <div className="from-night via-night/70 absolute inset-x-0 top-0 h-[9%] bg-gradient-to-b to-transparent" />
           {/* 左の文字を読みやすくするため、左側だけ光を抑える */}
           <div className="from-night/75 via-night/25 absolute inset-0 bg-gradient-to-r via-35% to-transparent" />
         </div>
