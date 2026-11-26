@@ -55,33 +55,19 @@ Do not add: aurora, candles, champagne, windows, fantasy elements.
 Mood: modern, efficient, appetising.
 ```
 
-## 3. JobMatch AI（`jobmatch-ai`）
-スキルの一致度と AI の診断で、合う求人が分かる転職マッチングサービス。
-本物の画面は、白と薄い灰色の明るい作りに、藍色がかった紫のボタン、ロゴは紫とピンクの花のような形。スコアは緑（見本: `ai-match.webp`）。
-```text
-Subject: a bright, clean abstract illustration of a good match.
-On a soft white-to-pale-lavender background, two groups of rounded shapes float towards each other:
-one group in indigo-violet, the other in soft pink. Where they meet in the centre, they join
-with a gentle glow and a small fresh-green spark, like a perfect fit being found.
-A few thin, light grey lines connect them, like a calm network.
-Style: modern flat-meets-soft-3D illustration, lots of white space, friendly and trustworthy.
-Do not add: dark backgrounds, aurora, neon.
-Mood: hopeful, clear, encouraging.
-```
+## 3. JobMatch AI（`jobmatch-ai`）・4. CheckPoint AI（`checkpoint-ai`）は、AI で作らない
+2つのアプリは、Freepik（無料で使えるイラストの素材集）の絵をアプリの中で使っている。ヘッダー写真も、その絵をそのまま使う。
+（2026-11-26 AI で作った抽象画は、アプリの雰囲気と合わなかった。本人の判断で、アプリと同じ素材を使う）
 
-## 4. CheckPoint AI（`checkpoint-ai`）
-AI が業務報告を要約し、仕事の危険度を自動で仕分けする報告管理ツール。
-本物の画面は、白と薄い灰色の明るい作りに、青のロゴ。報告は 緑（順調）・橙（要確認）・赤（リスクあり）で色分けし、グラフに紫も使う（見本: `thumbnail.webp`・`ai-insights.webp`）。
-```text
-Subject: a bright, clean abstract illustration of calm organisation.
-On a soft white and very light grey background, many small blank white cards (no text) with soft shadows
-float in from the left and are gently sorted into three neat lanes: a green lane, an orange lane and a red lane.
-In the centre, a clear blue glass lens looks over the cards, as if checking everything at once.
-A few soft, smooth chart curves and bars in blue and light violet sit quietly in the background.
-Style: modern business illustration, soft 3D, lots of white space, tidy and reassuring.
-Do not add: dark backgrounds, aurora, neon.
-Mood: reassuring, orderly, nothing is missed.
-```
+| 作品 | 使う絵（アプリの中のファイル） | 中身 |
+|---|---|---|
+| JobMatch AI | `repos/jobmatchAI/frontend/public/hoom.jpg`（8000×4000） | ロボットと人が並んでパソコンに向かう。アプリの「特徴」の欄の絵 |
+| CheckPoint AI | `repos/checkpointAI/next/public/19729.jpg`（7509×5000） | 4人が報告書のチェックリストを虫眼鏡で確かめる。アプリのトップの絵 |
+
+- 16:9 にするとき、JobMatch AI は左右を少し切る。CheckPoint AI は上の人の頭が切れるので、切らずに左右へ背景の色（薄い灰色）を足す。
+- Freepik の無料の利用規約では、使うたびに「Designed by Freepik」と freepik.com へのリンクを、絵の近くかページの下（フッター）に書く必要がある（2026-11-26 Freepik のヘルプのページで確認。https://www.freepik.com/ai/faq/attribution-how-when-and-where ）。
+- AI の画像生成に Freepik の絵を渡して描き直させることはしない（作り変えてよいかを、規約で確かめられていないため）。
+- 公開の前に、本人が Freepik の今の規約をもう一度確かめ、確かめた日を台帳と `docs/design-assets.md` に書く。
 
 ## 5. SNSアプリ（`snsapp`）
 投稿の気持ちを読み取って、お祝いや寄り添いの演出を返す SNS（アプリ名は EagleChat）。
