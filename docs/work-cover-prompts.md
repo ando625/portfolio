@@ -6,7 +6,8 @@
 ## 決まり（どの作品にも共通）
 - 作品の「世界」や「使われる場面」を表す絵にする。実在しないアプリの画面・文字・ボタンは描かない（本物の画面は、これまでどおり画面写真で見せる）。
 - 文字・ロゴ・透かしを入れない。人の顔を大きく描かない。
-- サイトの色（濃紺の夜・オーロラの青と紫・少しの青緑・金の光・ガラス）に合わせる。強いネオンにしない。
+- 絵の中身と色は、その作品の本物の画面の雰囲気（色・写真の撮り方）に合わせる。サイトの色（濃紺の夜）は、絵の端を暗く落として馴染ませるだけにする。強いネオンにしない。
+  （2026-11-26 Digital Menu で、サイトの色に寄せすぎてオーロラの窓・シャンパンの絵になり、白黒で落ち着いたアプリと合わなかったため）
 - 大事なものは真ん中寄りに置き、四方に少し余白を残す（カードやページで端が少し切れても困らないように）。
 - 使った AI ツールとプラン、規約を確かめた日を、台帳と `docs/design-assets.md` に書く。
 
@@ -19,8 +20,8 @@
 Create a wide header image for a portfolio website.
 Size: exactly 1920 x 1080 pixels (16:9, landscape).
 Style: cinematic, photorealistic with a soft painterly finish; calm and luxurious.
-Colour palette: deep navy night (#0a1230), aurora light in blue and violet with a little teal,
-small accents of warm gold light and clear glass. No harsh neon.
+Colour palette: follow the mood described in the subject below (it matches the real app).
+Only let the outer edges fall off softly into deep navy-black (#0a1230) so the image blends into a dark website. No harsh neon.
 Composition: keep the main subject in the centre 70% of the frame, leave calm space around the edges.
 Do not include: any text, letters, numbers, logos, watermarks, user-interface screens, buttons,
 or large human faces.
@@ -38,12 +39,16 @@ Mood: sacred, quiet, inviting the viewer to explore.
 
 ## 2. Digital Menu（`qrorder`）
 QR コードから注文できる、飲食店向けのモバイルオーダー。
+本物の画面は、白と黒だけの落ち着いた作り。料理は暗い背景の写真（真上から撮ったピザ、木の板の上のステーキ）。
 ```text
-Subject: a warm, stylish restaurant table at night, seen at a slight angle.
-On the dark wooden table: a freshly baked pizza, a glass of sparkling drink, and a small table stand
-holding a plain square card (the card is blank, no code or text on it).
-Soft golden light from pendant lamps, the window behind shows a blurred navy night with faint aurora colours.
-Mood: welcoming, efficient, modern dining.
+Subject: a dark, moody overhead (top-down) food photograph, like the photos in a modern restaurant menu.
+On a matte black table: a Neapolitan margherita pizza with fresh basil in the centre, a sliced grilled steak
+on a wooden board with rosemary and a little steam beside it, and a small black coffee cup.
+At one edge, a hand holds a smartphone (screen dark, nothing on it) above a small table stand
+with a plain white square card (blank, no code or text).
+Style: editorial, minimal and clean, black-and-white surroundings, only the food has natural colour.
+Do not add: aurora, candles, champagne, windows, fantasy elements.
+Mood: modern, efficient, appetising.
 ```
 
 ## 3. JobMatch AI（`jobmatch-ai`）
