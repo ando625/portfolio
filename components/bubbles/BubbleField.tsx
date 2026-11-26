@@ -53,6 +53,7 @@ export function BubbleField({ bubbles }: { bubbles: BubbleData[] }) {
     let raf = 0;
     let last = 0;
     let onScreen = true;
+    let edge = 0;
 
     const draw = () =>
       bodies.forEach((b, i) => {
@@ -76,12 +77,14 @@ export function BubbleField({ bubbles }: { bubbles: BubbleData[] }) {
         const hy = p.cy * width;
         return { x: hx, y: hy, vx: 0, vy: 0, r: r * HIT, hx, hy, phase: i * 1.7 };
       });
+      // ぶつかる大きさは見た目より小さい（HIT）。見た目の玉が下の端で切れないよう、その差の分だけ手前で止める
+      edge = Math.max(0, ...bodies.map((b) => b.r / HIT - b.r));
       draw();
     };
     const tick = (now: number) => {
       step(
         bodies,
-        { left: width * LEFT_WALL, top: TOP_WALL_PX, right: width, bottom: height },
+        { left: width * LEFT_WALL, top: TOP_WALL_PX, right: width, bottom: height - edge },
         (now - last) / 1000,
         pointer,
       );

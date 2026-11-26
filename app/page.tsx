@@ -38,7 +38,7 @@ export default function Home() {
         </div>
 
         {/* 広い画面では、デザイン案と同じ 1672:610 の枠に、幅に対する割合（cqw）で置く */}
-        <section className="@container relative overflow-hidden pt-16 md:aspect-[1672/610] md:pt-0">
+        <section className="@container relative overflow-hidden pt-16 md:aspect-[1672/640] md:pt-0">
           <div className="relative z-20 px-5 pt-10 sm:px-8 md:absolute md:top-[6.8cqw] md:left-[8.4cqw] md:w-[19cqw] md:p-0">
             <h1 className="font-serif text-5xl leading-[1.25] tracking-[0.08em] whitespace-nowrap sm:text-6xl md:text-[max(2.2rem,4.1cqw)]">
               想像を、
