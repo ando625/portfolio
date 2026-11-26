@@ -55,19 +55,43 @@ Do not add: aurora, candles, champagne, windows, fantasy elements.
 Mood: modern, efficient, appetising.
 ```
 
-## 3. JobMatch AI（`jobmatch-ai`）・4. CheckPoint AI（`checkpoint-ai`）は、AI で作らない
-2つのアプリは、Freepik（無料で使えるイラストの素材集）の絵をアプリの中で使っている。ヘッダー写真も、その絵をそのまま使う。
-（2026-11-26 AI で作った抽象画は、アプリの雰囲気と合わなかった。本人の判断で、アプリと同じ素材を使う）
+## 3. JobMatch AI（`jobmatch-ai`）・4. CheckPoint AI（`checkpoint-ai`）
+2つのアプリは、Freepik（無料で使えるイラストの素材集）の絵をアプリの中で使っている（ロボットと人・虫眼鏡で報告書を確かめる人たち）。
+ヘッダー写真は、その「題材」だけを借りて、SNSアプリのヘッダー（パステルのガラス風）の絵柄で新しく作る。5枚の絵柄が近くなり、一覧で並べたときにそろう。
+（2026-11-26 抽象画はアプリと合わなかった。Freepik の絵をそのまま使う案も出たが、本人の提案で、SNSアプリの絵柄に寄せて作り直す）
 
-| 作品 | 使う絵（アプリの中のファイル） | 中身 |
-|---|---|---|
-| JobMatch AI | `repos/jobmatchAI/frontend/public/hoom.jpg`（8000×4000） | ロボットと人が並んでパソコンに向かう。アプリの「特徴」の欄の絵 |
-| CheckPoint AI | `repos/checkpointAI/next/public/19729.jpg`（7509×5000） | 4人が報告書のチェックリストを虫眼鏡で確かめる。アプリのトップの絵 |
+- 見本として添えるのは、SNSアプリのヘッダー画像（本人が作ったもの）だけにする。Freepik の絵は ChatGPT に渡さない（作り変えてよいかを、規約で確かめられていないため）。
+- 題材は言葉で伝え、Freepik の絵の配置や人物をまねさせない。
+- 作り直しても合わなかったときの予備: Freepik の絵をそのまま使う（JobMatch AI は `repos/jobmatchAI/frontend/public/hoom.jpg`、CheckPoint AI は `repos/checkpointAI/next/public/19729.jpg`）。そのときは「Designed by Freepik」と freepik.com へのリンクを、絵の近くかフッターに書く（2026-11-26 Freepik のヘルプのページで確認。https://www.freepik.com/ai/faq/attribution-how-when-and-where ）。
 
-- 16:9 にするとき、JobMatch AI は左右を少し切る。CheckPoint AI は上の人の頭が切れるので、切らずに左右へ背景の色（薄い灰色）を足す。
-- Freepik の無料の利用規約では、使うたびに「Designed by Freepik」と freepik.com へのリンクを、絵の近くかページの下（フッター）に書く必要がある（2026-11-26 Freepik のヘルプのページで確認。https://www.freepik.com/ai/faq/attribution-how-when-and-where ）。
-- AI の画像生成に Freepik の絵を渡して描き直させることはしない（作り変えてよいかを、規約で確かめられていないため）。
-- 公開の前に、本人が Freepik の今の規約をもう一度確かめ、確かめた日を台帳と `docs/design-assets.md` に書く。
+### 3. JobMatch AI
+本物の画面は、白い明るい作りに藍色がかった紫のボタン。スコアは緑。アプリの中の絵は、ロボットと人が並んで働く場面。
+```text
+Subject: a friendly AI robot and a young job seeker sit side by side at a desk, each with an open laptop
+(laptop screens are blank, no text). The robot is small, round and white with a soft glowing face.
+The person is a simple, stylised character shown from the side, face small and simple.
+Between them, blank rounded speech bubbles and a few soft gears float upwards, and where their ideas meet,
+a small fresh-green spark of light shines, like a good match being found.
+Style: bright, airy pastel illustration made of soft translucent glass and gentle low-poly facets,
+very light lavender and white background, soft glow. Colours: indigo-violet, soft pink, white, one small green accent.
+Do not add: dark backgrounds, aurora, neon, any text.
+Mood: friendly, hopeful, trustworthy.
+```
+
+### 4. CheckPoint AI
+本物の画面は、白い明るい作りに青のロゴ。報告は 緑（順調）・橙（要確認）・赤（リスクあり）で色分け。アプリの中の絵は、虫眼鏡で報告書のチェックリストを確かめる人たち。
+```text
+Subject: a large translucent glass clipboard with a report checklist stands in the centre
+(blank lines only, no text): a few rows have soft check marks. A big clear glass magnifying glass
+hovers over it, as if checking everything at once. Two or three small, stylised office workers
+stand around it, seen from the side or back, looking at the report together.
+Next to the clipboard, small blank report cards flow into three soft lanes of light: green, orange and red.
+A few soft chart bars and a smooth line chart float in the background.
+Style: bright, airy pastel illustration made of soft translucent glass and gentle low-poly facets,
+very light blue-grey and white background, soft glow. Colours: clear blue, white, with small green, orange and red accents.
+Do not add: dark backgrounds, aurora, neon, any text.
+Mood: reassuring, orderly, nothing is missed.
+```
 
 ## 5. SNSアプリ（`snsapp`）
 投稿の気持ちを読み取って、お祝いや寄り添いの演出を返す SNS（アプリ名は EagleChat）。
