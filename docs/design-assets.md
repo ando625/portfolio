@@ -27,6 +27,7 @@
 | `bubble-small.webp`（200px・17KB） | 虹色の透明な小さな泡 | 小さな飾りの泡 | `Glass/虹色に輝く透明な球体.png` | 未記入 | 未記入 |
 | `bubble-purple.webp`（今は使っていない。2026-11-25 に `aurora-orb-*` へ替えた・560px・61KB） | 紫のガラス玉。星・光の帯・金箔の模様。中央は透明度30 | DESIGN の場所の飾り（作品ができたら DESIGN のバブル） | `glass-assets/purple-galaxy-ai/purple-galaxy-ai-1.png`（模様は AI の画像編集で描いた。見本: `Glass/紫水晶銀河のガラスオーブ.png`） | 未記入 | 未記入 |
 | `bubble-green.webp`（今は使っていない。2026-11-25 に `aurora-orb-*` へ替えた・560px・64KB） | 緑のガラス玉。雪の結晶・金箔の模様。中央は透明度30 | AI MOTION の場所の飾り（作品ができたら AI MOTION のバブル） | `glass-assets/green-snow-ai/green-snow-ai.png`（模様は AI の画像編集で描いた。見本: `Glass/エメラルドと金箔の雪華クリスタルオーブ.png`） | 未記入 | 未記入 |
+| `public/works/〔slug〕/cover.webp`（5作品・各 1600×900・31〜203KB） | 作品の世界を表す絵（ヘッダー画像）。日本神秘紀行・Digital Menu・JobMatch AI・CheckPoint AI・SNSアプリ | 制作実績の一覧の大きいカードと、作品の詳細ページの上 | 2026-11-26 に本人が `docs/work-cover-prompts.md` の指示文で作り、会話で渡した画像（1672×941。元のファイルは手元に無い） | ChatGPT（プランは未記入） | 未記入 |
 | `aurora.webp`（1672px・29KB） | 夜のオーロラと水面。文字もガラス玉も無い | トップ以外のページの上の背景（`components/layout/PageBackdrop.tsx`） | `幻想的な夜のオーロラと水面.png` | ChatGPT（AURORA GLASS の実装指示書に書いてあった。プランは未記入） | 未記入 |
 | `background.webp`（1672px・21KB） | 藍色の漆の台と、紫と緑の組紐 | 今は使っていない（2026-11-25 に `aurora.webp` へ替えた。元に戻せるよう残す） | `藍色漆面と組紐の静謐な情景.png` | 未記入 | 未記入 |
 

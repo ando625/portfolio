@@ -30,13 +30,40 @@ function Arrow({ className = '' }: { className?: string }) {
 
 /**
  * 制作実績の一覧のカード（AURORA GLASS のデザイン案）。カード全体が詳細ページへのリンク。
- * - feature（大）: 暗い画像は枠いっぱいに敷いて文字を重ね、白い画面はノートパソコン風の枠に入れて文字を右に置く
+ * - feature（大）: 作品の絵（cover）があれば絵を上・文字を下に置く。無ければ、暗い画像は枠いっぱいに敷いて文字を重ね、白い画面はノートパソコン風の枠に入れて文字を右に置く
  * - compact（小）: 画像を左、文字を右に置く
  */
 export function ShowcaseCard({ work, size }: { work: Work; size: BentoSize }) {
   const thumb = thumbnailOf(work);
   const light = work.screenTone === 'light';
   const label = CATEGORY_LABELS[work.category];
+
+  // 大きいカードで、作品の世界を表す絵（cover）があれば、絵を上・文字を下に置く（2026-11-26 本人が選んだ）
+  const cover = work.attachments.find((a) => a.role === 'cover')?.media;
+  if (size === 'feature' && cover?.kind === 'image') {
+    return (
+      <Link href={workPath(work.slug)} className="group glass-card flex h-full flex-col overflow-hidden rounded-3xl">
+        <span className="block overflow-hidden">
+          <MediaImage
+            media={cover}
+            sizes="(min-width: 768px) 50vw, 100vw"
+            className="aspect-video w-full object-cover transition-transform duration-700 group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+          />
+        </span>
+        <div className="flex flex-1 flex-col gap-3 p-6 sm:p-8">
+          <div className="text-mute flex items-center gap-3 text-xs">
+            <span className="whitespace-nowrap">
+              <Tag tone="ruri">{label}</Tag>
+            </span>
+            {work.createdOn && <span>{work.createdOn.replace('-', '.')}</span>}
+          </div>
+          <h3 className="text-2xl font-bold">{work.title}</h3>
+          <p className="text-mute text-sm leading-7">{work.summary}</p>
+          <Arrow className="mt-auto self-end" />
+        </div>
+      </Link>
+    );
+  }
 
   if (size === 'feature' && thumb && !light) {
     return (

@@ -28,6 +28,16 @@ export const works: Work[] = [
     ],
     attachments: [
       {
+        role: 'cover',
+        media: {
+          kind: 'image',
+          src: '/works/mystic-japan/cover.webp',
+          alt: '夕暮れの紫の空の下、湖に立つ朱色の鳥居と滝・灯りのともる塔を描いた絵',
+          width: 1600,
+          height: 900,
+        },
+      },
+      {
         role: 'thumbnail',
         media: {
           kind: 'image',
@@ -90,6 +100,16 @@ export const works: Work[] = [
       '日別の売上・注文件数・人気料理のランキングを、管理画面のダッシュボードで見られる',
     ],
     attachments: [
+      {
+        role: 'cover',
+        media: {
+          kind: 'image',
+          src: '/works/qrorder/cover.webp',
+          alt: '黒いテーブルを真上から撮った、ピザ・ステーキ・コーヒーと、スマートフォンを持つ手と卓上のカード',
+          width: 1600,
+          height: 900,
+        },
+      },
       {
         role: 'thumbnail',
         media: {
@@ -154,6 +174,16 @@ export const works: Work[] = [
       '企業と求職者が、応募から面接の調整までアプリの中でやり取りできるメッセージ機能',
     ],
     attachments: [
+      {
+        role: 'cover',
+        media: {
+          kind: 'image',
+          src: '/works/jobmatch-ai/cover.webp',
+          alt: 'パステルのガラス風の絵。ロボットと人が並んでパソコンに向かい、間の吹き出しが緑に光る',
+          width: 1600,
+          height: 900,
+        },
+      },
       {
         role: 'thumbnail',
         media: {
@@ -253,6 +283,16 @@ export const works: Work[] = [
     ],
     attachments: [
       {
+        role: 'cover',
+        media: {
+          kind: 'image',
+          src: '/works/checkpoint-ai/cover.webp',
+          alt: 'パステルのガラス風の絵。チェックリストの付いたクリップボードを虫眼鏡と3人が確かめ、報告が緑・橙・赤の3列に流れる',
+          width: 1600,
+          height: 900,
+        },
+      },
+      {
         role: 'thumbnail',
         media: {
           kind: 'image',
@@ -339,6 +379,16 @@ export const works: Work[] = [
       'スマートフォンでもパソコンでも、文字が重ならず押しやすいレイアウトにした',
     ],
     attachments: [
+      {
+        role: 'cover',
+        media: {
+          kind: 'image',
+          src: '/works/snsapp/cover.webp',
+          alt: 'パステルの多角形の鷲が飛び、金色と水色に光る吹き出しが浮かぶ絵',
+          width: 1600,
+          height: 900,
+        },
+      },
       {
         role: 'thumbnail',
         media: {

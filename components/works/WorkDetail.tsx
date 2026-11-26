@@ -35,6 +35,7 @@ function Block({
  */
 export function WorkDetail({ work }: { work: Work }) {
   const thumbnail = work.attachments.find((a) => a.role === 'thumbnail');
+  const cover = work.attachments.find((a) => a.role === 'cover');
   const screenshots = work.attachments.filter((a) => a.role === 'screenshot').filter(isImage);
   const links = [
     work.links?.demo && { href: work.links.demo, label: '公開中のサイトを見る' },
@@ -49,6 +50,18 @@ export function WorkDetail({ work }: { work: Work }) {
       >
         ← 制作実績の一覧へ
       </Link>
+
+      {/* 作品の世界を表す絵（cover）。あれば、名前の上に横長で置く */}
+      {cover && isImage(cover) && (
+        <div className="mt-8 overflow-hidden rounded-3xl shadow-[0_18px_40px_rgb(2_4_20/0.7)] ring-1 ring-white/20">
+          <MediaImage
+            media={cover.media}
+            sizes="(min-width: 1520px) 1400px, 100vw"
+            priority
+            className="aspect-[16/7] w-full object-cover"
+          />
+        </div>
+      )}
 
       {/* 作品の顔（AURORA GLASS）: 左に名前と説明、右に画面。白っぽい画面はノートパソコン風の枠に入れる */}
       <header className="glass-panel mt-8 grid items-center gap-8 rounded-3xl p-6 sm:p-10 md:grid-cols-[1fr_1.35fr]">
@@ -72,7 +85,12 @@ export function WorkDetail({ work }: { work: Work }) {
             <DeviceFrame media={thumbnail.media} sizes="(min-width: 768px) 50vw, 100vw" />
           ) : (
             <div className="overflow-hidden rounded-2xl shadow-[0_18px_40px_rgb(2_4_20/0.7)] ring-1 ring-white/20">
-              <MediaImage media={thumbnail.media} sizes="(min-width: 768px) 50vw, 100vw" priority className="w-full" />
+              <MediaImage
+                media={thumbnail.media}
+                sizes="(min-width: 768px) 50vw, 100vw"
+                priority={!cover}
+                className="w-full"
+              />
             </div>
           ))}
       </header>

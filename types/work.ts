@@ -26,7 +26,8 @@ export type Media = ImageMedia | VideoMedia | YouTubeMedia;
 
 export type Attachment = {
   // thumbnail: 一覧のカード / screenshot: 画面写真 / demo: 操作を説明する動画 / work: 動画そのものが作品
-  role: 'thumbnail' | 'screenshot' | 'demo' | 'work';
+  // cover: 一覧の大きいカードと詳細ページの上に使う、作品の世界を表す絵（画面ではない。docs/work-cover-prompts.md）
+  role: 'thumbnail' | 'screenshot' | 'demo' | 'work' | 'cover';
   media: Media;
   caption?: string;
 };
