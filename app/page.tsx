@@ -21,10 +21,10 @@ export default function Home() {
       <div className="relative isolate -mt-16">
         <div
           aria-hidden="true"
-          className="absolute inset-x-0 top-0 -z-10 h-[100svh] [mask-image:linear-gradient(to_bottom,#000_62%,transparent)] md:-top-[7vw] md:aspect-[1672/941] md:h-auto"
+          className="absolute inset-x-0 top-0 -z-10 h-[100svh] [mask-image:linear-gradient(to_bottom,#000_62%,transparent)] md:aspect-[1672/941] md:h-auto"
         >
           <Image
-            src="/bubbles/cords-aurora.webp"
+            src="/bubbles/cords-aurora-far.webp"
             alt=""
             fill
             priority
