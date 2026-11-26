@@ -55,13 +55,16 @@ export function Bubble({ data, ref, popping = false, float = false, onClick }: P
         }`}
       >
         {/* ガラスの玉（画像は玉が枠の 92% ほどなので、少し大きく描いて枠いっぱいにする） */}
-        <Image
-          src={glass}
-          alt=""
-          fill
-          sizes="(min-width: 768px) 35vw, 84vw"
-          className="work-glass scale-[1.08] object-contain drop-shadow-[0_24px_40px_rgb(4_8_26/0.6)]"
-        />
+        {/* 影は外側の箱に付ける（透かしの mask と同じ箱に付けると、影が四角く切れて枠のように見えるため） */}
+        <span className="absolute inset-0 drop-shadow-[0_24px_40px_rgb(4_8_26/0.6)]">
+          <Image
+            src={glass}
+            alt=""
+            fill
+            sizes="(min-width: 768px) 35vw, 84vw"
+            className="work-glass scale-[1.08] object-contain"
+          />
+        </span>
         {/* ガラスの中に浮かぶ作品の画面 */}
         {data.image && (
           <span className={`absolute left-1/2 -translate-x-1/2 -rotate-3 ${PREVIEW}`}>
