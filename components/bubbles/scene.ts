@@ -30,20 +30,13 @@ const NARROW_GLASS: Record<string, NarrowPlace> = {
 };
 
 /**
- * 作品のバブル以外の飾り（花の大きめの泡と、小さなガラス玉5個。2026-11-25 本人が用意した素材）。
- * 多すぎたので、似た色どうしから1つずつ選んだ（ミント・金と氷青・ラベンダーの桜・桜色・紫）。
+ * 作品のバブル以外の飾り（花の大きめの泡と、小さなガラス玉3個。2026-11-25 本人が用意した素材）。
+ * 多すぎたので、似た色どうしから1つずつ選んだ（金と氷青・ラベンダーの桜・桜色）。
+ * 見出しのすぐ右上のミントの玉と、右下の紫の玉は、2026-11-26 本人の指示で外した。
  * 置き場所は、作品のバブルや左の文字・上のメニューと重ならない所にした。
  */
 const EXTRA: DecorItem[] = [
   { cx: 0.615, cy: 0.088, d: 0.084, kind: 'flower' },
-  {
-    cx: 0.3,
-    cy: 0.07,
-    d: 0.034,
-    kind: 'glass',
-    src: '/bubbles/glass-deco-03.webp',
-    narrow: { left: '82%', top: '44%', size: '10vw' },
-  },
   { cx: 0.555, cy: 0.33, d: 0.036, kind: 'glass', src: '/bubbles/glass-deco-09.webp' },
   {
     cx: 0.905,
@@ -53,7 +46,6 @@ const EXTRA: DecorItem[] = [
     src: '/bubbles/glass-deco-06.webp',
     narrow: { left: '6%', top: '2%', size: '11vw' },
   },
-  { cx: 0.85, cy: 0.3, d: 0.034, kind: 'glass', src: '/bubbles/glass-deco-12.webp' },
   {
     cx: 0.955,
     cy: 0.25,
