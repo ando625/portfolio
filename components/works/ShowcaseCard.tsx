@@ -31,7 +31,7 @@ function Arrow({ className = '' }: { className?: string }) {
 /**
  * 制作実績の一覧のカード（AURORA GLASS のデザイン案）。カード全体が詳細ページへのリンク。
  * - feature（大）: 作品の絵（cover）があれば絵を上・文字を下に置く。無ければ、暗い画像は枠いっぱいに敷いて文字を重ね、白い画面はノートパソコン風の枠に入れて文字を右に置く
- * - compact（小）: 画像を左、文字を右に置く
+ * - compact（小）: 画像を左、文字を右に置く。作品の絵（cover）があれば、画面写真の代わりに絵を出す
  */
 export function ShowcaseCard({ work, size }: { work: Work; size: BentoSize }) {
   const thumb = thumbnailOf(work);
@@ -91,6 +91,9 @@ export function ShowcaseCard({ work, size }: { work: Work; size: BentoSize }) {
   }
 
   const feature = size === 'feature';
+  // 小さいカードも、作品の絵（cover）があれば画面写真の代わりに使う（2026-11-27 本人が選んだ）。絵は枠に入れない
+  const image = cover?.kind === 'image' ? cover : thumb;
+  const framed = light && image === thumb;
   return (
     <Link
       href={workPath(work.slug)}
@@ -98,16 +101,16 @@ export function ShowcaseCard({ work, size }: { work: Work; size: BentoSize }) {
         feature ? 'rounded-3xl md:grid-cols-[1.25fr_1fr]' : 'rounded-2xl sm:grid-cols-[44%_1fr]'
       }`}
     >
-      {thumb &&
-        (light ? (
+      {image &&
+        (framed ? (
           <DeviceFrame
-            media={thumb}
+            media={image}
             sizes={feature ? '(min-width: 768px) 30vw, 100vw' : '(min-width: 768px) 16vw, 100vw'}
           />
         ) : (
           <span className="block overflow-hidden rounded-xl shadow-[0_14px_30px_rgb(2_4_20/0.6)] ring-1 ring-white/20">
             <MediaImage
-              media={thumb}
+              media={image}
               sizes={feature ? '(min-width: 768px) 30vw, 100vw' : '(min-width: 768px) 16vw, 100vw'}
               className="aspect-video w-full object-cover transition-transform duration-500 group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
             />
