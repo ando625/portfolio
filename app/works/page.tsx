@@ -18,6 +18,23 @@ export default function WorksPage() {
         <PageHeading en="WORKS" ja="制作実績" lead="これまでに作った Web アプリなどの制作実績の一覧です。" />
         <CategoryNav categories={getActiveCategories()} />
         <WorkGrid works={getPublishedWorks()} />
+        {/* 一覧に載せていない制作物も見てもらえるよう、GitHub への入口を置く（2026-11-27 本人の依頼） */}
+        <section className="glass-card mt-16 flex flex-col items-start gap-4 rounded-3xl p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
+          <div>
+            <p className="text-ruri text-xs tracking-[0.3em]">GITHUB</p>
+            <h2 className="mt-2 text-xl font-bold">ほかの制作物</h2>
+            <p className="text-mute mt-2 text-sm leading-7">
+              ここに載せていないアプリや、学習で作ったものは GitHub で公開しています。
+            </p>
+          </div>
+          <a
+            href="https://github.com/ando625"
+            rel="noopener noreferrer"
+            className="aurora-button text-ink inline-block shrink-0 rounded-full px-5 py-2 text-sm"
+          >
+            GitHub を見る
+          </a>
+        </section>
       </div>
     </>
   );

@@ -105,7 +105,7 @@ export const works: Work[] = [
         media: {
           kind: 'image',
           src: '/works/qrorder/cover.webp',
-          alt: '黒いテーブルを真上から撮った、ピザ・ステーキ・コーヒーと、スマートフォンを持つ手と卓上のカード',
+          alt: '黒いテーブルを真上から撮った、ピザ・ステーキ・コーヒーと、スマートフォンを持つ手と卓上の QR コードのカード',
           width: 1600,
           height: 900,
         },
@@ -115,7 +115,7 @@ export const works: Work[] = [
         media: {
           kind: 'image',
           src: '/works/qrorder/thumbnail.webp',
-          alt: 'Digital Menu のトップ画面。ピザの写真の上に店名、読み取り用の QR コード（見本）、入店ボタン',
+          alt: 'Digital Menu のトップ画面。ピザの写真の上に店名と入店ボタン',
           width: 1200,
           height: 675,
         },
