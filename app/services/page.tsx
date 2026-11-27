@@ -8,7 +8,7 @@ import { PageBackdrop } from '../../components/layout/PageBackdrop';
 
 export const metadata: Metadata = {
   title: '対応できること',
-  description: '制作実績のある仕事の種類と、その作品の一覧です。',
+  description: '自主制作で実際に作ったものがある分野と、その作品の一覧です。',
 };
 
 // 公開中の作品があるカテゴリだけを、作品へのリンク付きで出す（作品の無い仕事は「できること」に書かない）
@@ -20,7 +20,7 @@ export default function ServicesPage() {
       <Container className="py-16">
         <SectionHeading en="SERVICES" ja="対応できること" as="h1" />
         <p className="text-mute mt-5 max-w-2xl leading-8">
-          ここに載せているのは、実際に作った作品がある仕事だけです。作品が増えたら、対応できることも増やしていきます。
+          ここに載せているのは、自主制作で実際に作ったものがある分野だけです。作品が増えたら、対応できることも増やしていきます。
         </p>
 
         {getActiveCategories().map((category) => {
@@ -29,7 +29,7 @@ export default function ServicesPage() {
             <section key={category} className="glass-panel mt-10 rounded-2xl p-6 sm:p-8">
               <h2 className="text-xl font-bold">{CATEGORY_LABELS[category]}</h2>
               <p className="mt-4 max-w-3xl leading-8">{CATEGORY_DESCRIPTIONS[category]}</p>
-              <h3 className="text-mute mt-8 text-sm font-semibold">この仕事の制作実績（{inCategory.length}件）</h3>
+              <h3 className="text-mute mt-8 text-sm font-semibold">この分野の自主制作（{inCategory.length}件）</h3>
               <ul className="mt-3 grid gap-3 sm:grid-cols-2">
                 {inCategory.map((w) => (
                   <li key={w.slug}>
