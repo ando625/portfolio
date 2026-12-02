@@ -1,3 +1,4 @@
+import type { CSSProperties } from 'react';
 import { bentoLayout } from '../../lib/bento.ts';
 import type { Work } from '../../types/work.ts';
 import { ShowcaseCard } from './ShowcaseCard';
@@ -11,7 +12,13 @@ export function WorkGrid({ works }: { works: Work[] }) {
   return (
     <ul className="mt-10 grid gap-6 md:grid-cols-6">
       {works.map((w, i) => (
-        <li key={w.slug} className={cells[i]!.span}>
+        <li
+          key={w.slug}
+          className={cells[i]!.span}
+          data-reveal
+          // 同じ行のカードは、少しずつずらして出す
+          style={{ '--reveal-delay': `${(i < 2 ? i : (i - 2) % 3) * 90}ms` } as CSSProperties}
+        >
           <ShowcaseCard work={w} size={cells[i]!.size} />
         </li>
       ))}

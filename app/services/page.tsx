@@ -26,7 +26,7 @@ export default function ServicesPage() {
         {getActiveCategories().map((category) => {
           const inCategory = works.filter((w) => w.category === category);
           return (
-            <section key={category} className="glass-panel mt-10 rounded-2xl p-6 sm:p-8">
+            <section key={category} data-reveal className="glass-panel mt-10 rounded-2xl p-6 sm:p-8">
               <h2 className="text-xl font-bold">{CATEGORY_LABELS[category]}</h2>
               <p className="mt-4 max-w-3xl leading-8">{CATEGORY_DESCRIPTIONS[category]}</p>
               <h3 className="text-mute mt-8 text-sm font-semibold">この分野の自主制作（{inCategory.length}件）</h3>

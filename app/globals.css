@@ -177,3 +177,41 @@ body {
     animation: none;
   }
 }
+
+/* 画面に入ったときに、下からふわっと出す（components/motion/RevealOnScroll.tsx）。
+   隠すのは部品が動いてから（.reveal-ready）なので、JavaScript が無くても中身は見える */
+.reveal-ready [data-reveal] {
+  opacity: 0;
+  transform: translate3d(0, 28px, 0);
+  transition:
+    opacity 0.7s ease,
+    transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+.reveal-ready [data-reveal].is-revealed {
+  opacity: 1;
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .reveal-ready [data-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* 「作品の世界」で、作品が入れ替わるたびに説明をふわっと出す（components/works/WorkScroller.tsx） */
+@keyframes worlds-caption {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+  }
+}
+.worlds-caption {
+  animation: worlds-caption 0.6s ease-out;
+}
+@media (prefers-reduced-motion: reduce) {
+  .worlds-caption {
+    animation: none;
+  }
+}

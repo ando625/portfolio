@@ -4,6 +4,7 @@ import { BubbleField } from '../components/bubbles/BubbleField';
 import { Container } from '../components/layout/Container';
 import { SectionHeading } from '../components/ui/Section';
 import { WorkCard } from '../components/works/WorkCard';
+import { WorkScroller, type ScrollerItem } from '../components/works/WorkScroller';
 import { buildBubbles } from '../lib/bubbles.ts';
 import { CATEGORY_DESCRIPTIONS, CATEGORY_LABELS } from '../lib/categories.ts';
 import { getActiveCategories, getPublishedWorks, getWorkBySlug } from '../lib/works.ts';
@@ -15,6 +16,13 @@ const FEATURED_SLUG = 'qrorder';
 export default function Home() {
   const bubbles = buildBubbles(getPublishedWorks());
   const featured = getWorkBySlug(FEATURED_SLUG);
+  // 「作品の世界」には、作品の絵（cover）がある作品だけを出す
+  const worlds: ScrollerItem[] = getPublishedWorks().flatMap((w) => {
+    const cover = w.attachments.find((a) => a.role === 'cover')?.media;
+    return cover?.kind === 'image'
+      ? [{ slug: w.slug, title: w.title, summary: w.summary, label: CATEGORY_LABELS[w.category], cover }]
+      : [];
+  });
   return (
     <>
       {/* 1画面目と代表作（ADR-0005・AURORA GLASS）。オーロラの背景を、ヘッダーの下から代表作のうしろまで敷く */}
@@ -77,6 +85,8 @@ export default function Home() {
         </section>
       </div>
 
+      {worlds.length > 0 && <WorkScroller items={worlds} />}
+
       {/* 下の方（代表作から下）。上の玉と組紐に合わせた背景を敷き、上の端は透かして1画面目の背景につなげる */}
       <div className="relative isolate pb-10">
         <div
@@ -97,7 +107,7 @@ export default function Home() {
         {featured && (
           <Container className="pt-12 md:pt-4">
             <SectionHeading en="FEATURED" ja="代表作" />
-            <div className="mt-8">
+            <div className="mt-8" data-reveal>
               <WorkCard work={featured} size="wide" />
             </div>
             <Link href="/works/" className="text-ruri mt-8 inline-block underline underline-offset-4">
@@ -110,7 +120,7 @@ export default function Home() {
           <SectionHeading en="SERVICES" ja="対応できること" />
           <ul className="mt-8 grid max-w-3xl gap-6">
             {getActiveCategories().map((c) => (
-              <li key={c} className="glass-panel rounded-2xl p-6">
+              <li key={c} data-reveal className="glass-panel rounded-2xl p-6">
                 <h3 className="text-lg font-bold">{CATEGORY_LABELS[c]}</h3>
                 <p className="text-mute mt-3 text-sm leading-7">{CATEGORY_DESCRIPTIONS[c]}</p>
               </li>
