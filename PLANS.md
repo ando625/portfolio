@@ -2,6 +2,13 @@
 
 元の指示書は `../PORTFOLIO_PLAN.md`（Phase 1 → Phase 2 → Phase 3）。この PLANS.md は Phase 2（このサイトを作って公開する）の計画。
 
+## 待っていること
+- [ ] **2026-12-07 以降に、最初の push**（GitHub の `ando625/portfolio` はまだ空）
+  - 2026-12-03 に push しようとしたら、pre-push（push の直前に走る検査）の `make ci` の `npm audit` が止めた。開発のときだけ使う部品（`devDependencies`）の弱点: `cross-spawn`（critical。Windows でバッチファイルを動かすときだけ）・`minimatch` と `typescript-eslint` など（moderate）
+  - `npm audit fix` で直る版（`cross-spawn@7.1.2` は 2026-11-29、`minimatch@11.0.10` は 2026-11-30 公開）は、公開から7日たっていないため、`docs/update-policy.md` の cooldown（新しい版をしばらく待つ決まり）で待つと本人が決めた
+  - 12-07 にやること: `npm audit fix` → `package-lock.json` だけが変わったことを確かめる → `make ci` が緑 → 部品の更新だけの単独コミット → `git push -u origin main`
+  - そのとき、もっと新しい版がまた出ていたら、もう一度 `npm view 〔部品名〕 time` で7日たっているかを確かめる
+
 ## Phase 2 で作るもの
 - [ ] 土台（`docs/setup-decisions.md` の決定のとおり。Docker（アプリを箱に入れて動かす仕組み）・検査・CI（push のたびに自動で検査する仕組み）・文書）
 - [x] 作品データの型（`types/work.ts`）・作品の台帳（作品の情報を書いた1つのファイル）（`data/works.ts`）・台帳を読む係（`lib/works.ts`）
