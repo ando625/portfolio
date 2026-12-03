@@ -344,6 +344,8 @@ export const works: Work[] = [
           width: 1280,
           height: 720,
         },
+        // 右のイラストは Freepik の無料素材（アプリの repos/checkpointAI/next/public/19729.jpg）。表記は Freepik のヘルプの決まり（Designed by Freepik とリンク）に合わせる（2026-11-26 確認）
+        credit: { text: 'Designed by Freepik', href: 'https://www.freepik.com/' },
       },
     ],
     tools: [

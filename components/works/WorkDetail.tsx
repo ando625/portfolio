@@ -137,7 +137,23 @@ export function WorkDetail({ work }: { work: Work }) {
                           className="w-full"
                         />
                       </div>
-                      {s.caption && <figcaption className="text-mute mt-3 text-center text-sm">{s.caption}</figcaption>}
+                      {(s.caption || s.credit) && (
+                        <figcaption className="text-mute mt-3 text-center text-sm">
+                          {s.caption}
+                          {s.credit && (
+                            <span className="mt-1 block text-xs">
+                              アプリ内のイラスト:{' '}
+                              <a
+                                href={s.credit.href}
+                                rel="noopener noreferrer"
+                                className="hover:text-ink underline underline-offset-4"
+                              >
+                                {s.credit.text}
+                              </a>
+                            </span>
+                          )}
+                        </figcaption>
+                      )}
                     </figure>
                   </li>
                 );

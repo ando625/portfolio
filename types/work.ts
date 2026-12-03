@@ -30,6 +30,8 @@ export type Attachment = {
   role: 'thumbnail' | 'screenshot' | 'demo' | 'work' | 'cover';
   media: Media;
   caption?: string;
+  // 画面写真に、他の人の素材（無料のイラストなど）が写っているときの表記。ライセンスで決められた文とリンクを書く
+  credit?: { text: string; href: string };
 };
 
 export type VideoDetails = {
