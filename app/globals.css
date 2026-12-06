@@ -200,7 +200,7 @@ body {
   }
 }
 
-/* 「作品の世界」で、作品が入れ替わるたびに説明をふわっと出す（components/works/WorkScroller.tsx） */
+/* 「作品をめぐる」で、作品が入れ替わるたびに説明をふわっと出す（components/works/WorkScroller.tsx） */
 @keyframes worlds-caption {
   from {
     opacity: 0;

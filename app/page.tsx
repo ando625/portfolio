@@ -16,7 +16,7 @@ const FEATURED_SLUG = 'qrorder';
 export default function Home() {
   const bubbles = buildBubbles(getPublishedWorks());
   const featured = getWorkBySlug(FEATURED_SLUG);
-  // 「作品の世界」には、作品の絵（cover）がある作品だけを出す
+  // 「作品をめぐる」には、作品の絵（cover）がある作品だけを出す
   const worlds: ScrollerItem[] = getPublishedWorks().flatMap((w) => {
     const cover = w.attachments.find((a) => a.role === 'cover')?.media;
     return cover?.kind === 'image'

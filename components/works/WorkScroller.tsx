@@ -16,7 +16,7 @@ export type ScrollerItem = {
 };
 
 /**
- * トップの「作品の世界」（2026-12-02 本人が選んだ「2」）。
+ * トップの「作品をめぐる」（2026-12-02 本人が選んだ「2」。2026-12-06 見出しを「作品の世界」から変えた。世界中の作品と読まれないように）。
  * スクロールしている間、ガラス玉を画面に留め、玉の中の絵を作品ごとの絵（cover）に入れ替える。
  * - 作品の名前は、どれも常にリンクとして並べる（動きが無くても、全部の作品へ移れる）
  * - OS の「動きを減らす」設定のときは、入れ替えのときのフェードを止める
@@ -64,9 +64,9 @@ export function WorkScroller({ items }: { items: ScrollerItem[] }) {
       <div className="sticky top-0 flex h-[100svh] items-center pt-16">
         <Container className="grid w-full items-center gap-6 md:grid-cols-[1fr_1.1fr] md:gap-12">
           <div>
-            <p className="text-ruri text-xs font-semibold tracking-[0.3em]">WORLDS</p>
+            <p className="text-ruri text-xs font-semibold tracking-[0.3em]">WORKS TOUR</p>
             <h2 id="worlds-heading" className="mt-2 text-2xl font-bold sm:text-3xl">
-              作品の世界
+              作品をめぐる
             </h2>
             <ol className="mt-5 md:mt-8">
               {items.map((w, i) => (
