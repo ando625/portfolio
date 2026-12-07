@@ -17,7 +17,7 @@ export type ScrollerItem = {
 
 /**
  * トップの「作品をめぐる」（2026-12-02 本人が選んだ「2」。2026-12-06 見出しを「作品の世界」から変えた。世界中の作品と読まれないように）。
- * スクロールしている間、ガラス玉を画面に留め、玉の中の絵を作品ごとの絵（cover）に入れ替える。
+ * スクロールしている間、四角い絵の枠を画面に留め、中の絵を作品ごとの絵（cover）に入れ替える。
  * - 作品の名前は、どれも常にリンクとして並べる（動きが無くても、全部の作品へ移れる）
  * - OS の「動きを減らす」設定のときは、入れ替えのときのフェードを止める
  */
@@ -91,32 +91,21 @@ export function WorkScroller({ items }: { items: ScrollerItem[] }) {
             </p>
           </div>
 
-          <div className="relative mx-auto aspect-square w-[min(64vw,300px)] md:w-[min(42vw,540px)]">
-            <span className="absolute inset-0 drop-shadow-[0_24px_40px_rgb(4_8_26/0.6)]">
+          {/* 2026-12-07 本人の指示で、ガラス玉をやめて四角い絵にした（上のヒーローに玉があるため） */}
+          <div className="border-line/40 relative mx-auto aspect-video w-full max-w-[640px] overflow-hidden rounded-2xl border shadow-[0_24px_40px_rgb(4_8_26/0.6)]">
+            {items.map((w, i) => (
               <Image
-                src="/bubbles/glass-main-blue.webp"
-                alt=""
+                key={w.slug}
+                src={w.cover.src}
+                alt={i === active ? w.cover.alt : ''}
+                aria-hidden={i === active ? undefined : true}
                 fill
-                sizes="(min-width: 768px) 42vw, 64vw"
-                className="work-glass scale-[1.08] object-contain"
+                sizes="(min-width: 768px) 50vw, 90vw"
+                className={`object-cover transition-[opacity,transform] duration-700 ease-out motion-reduce:transition-none ${
+                  i === active ? 'scale-100 opacity-100' : 'scale-105 opacity-0'
+                }`}
               />
-            </span>
-            <span className="absolute inset-[12%] overflow-hidden rounded-full [mask-image:radial-gradient(circle,#000_60%,transparent_71%)]">
-              {items.map((w, i) => (
-                <Image
-                  key={w.slug}
-                  src={w.cover.src}
-                  alt={i === active ? w.cover.alt : ''}
-                  aria-hidden={i === active ? undefined : true}
-                  fill
-                  sizes="(min-width: 768px) 32vw, 50vw"
-                  className={`object-cover transition-[opacity,transform] duration-700 ease-out motion-reduce:transition-none ${
-                    i === active ? 'scale-100 opacity-100' : 'scale-110 opacity-0'
-                  }`}
-                />
-              ))}
-            </span>
-            <span aria-hidden="true" className="glass-shine absolute inset-[6%] rounded-full" />
+            ))}
           </div>
         </Container>
       </div>
