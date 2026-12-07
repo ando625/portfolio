@@ -5,7 +5,6 @@ import { Container } from '../components/layout/Container';
 import { IntroCurtain } from '../components/motion/IntroCurtain';
 import { SectionHeading } from '../components/ui/Section';
 import { WorkCard } from '../components/works/WorkCard';
-import { WorkScroller, type ScrollerItem } from '../components/works/WorkScroller';
 import { buildBubbles } from '../lib/bubbles.ts';
 import { CATEGORY_DESCRIPTIONS, CATEGORY_LABELS } from '../lib/categories.ts';
 import { getActiveCategories, getPublishedWorks, getWorkBySlug } from '../lib/works.ts';
@@ -17,13 +16,6 @@ const FEATURED_SLUG = 'qrorder';
 export default function Home() {
   const bubbles = buildBubbles(getPublishedWorks());
   const featured = getWorkBySlug(FEATURED_SLUG);
-  // 「作品をめぐる」には、作品の絵（cover）がある作品だけを出す
-  const worlds: ScrollerItem[] = getPublishedWorks().flatMap((w) => {
-    const cover = w.attachments.find((a) => a.role === 'cover')?.media;
-    return cover?.kind === 'image'
-      ? [{ slug: w.slug, title: w.title, summary: w.summary, label: CATEGORY_LABELS[w.category], cover }]
-      : [];
-  });
   return (
     <>
       <IntroCurtain />
@@ -86,8 +78,6 @@ export default function Home() {
           {bubbles.length > 0 && <BubbleField bubbles={bubbles} />}
         </section>
       </div>
-
-      {worlds.length > 0 && <WorkScroller items={worlds} />}
 
       {/* 下の方（代表作から下）。上の玉と組紐に合わせた背景を敷き、上の端は透かして1画面目の背景につなげる */}
       <div className="relative isolate pb-10">

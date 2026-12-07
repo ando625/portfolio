@@ -200,22 +200,6 @@ body {
   }
 }
 
-/* 「作品をめぐる」で、作品が入れ替わるたびに説明をふわっと出す（components/works/WorkScroller.tsx） */
-@keyframes worlds-caption {
-  from {
-    opacity: 0;
-    transform: translate3d(0, 10px, 0);
-  }
-}
-.worlds-caption {
-  animation: worlds-caption 0.6s ease-out;
-}
-@media (prefers-reduced-motion: reduce) {
-  .worlds-caption {
-    animation: none;
-  }
-}
-
 /* トップのオープニング（components/motion/IntroCurtain.tsx）。
    0〜1.5秒: 暗い中にロゴが浮かぶ／1.1〜1.9秒: ロゴに光が走る／1.9秒〜: 真ん中から穴が広がり、1画面目が見えてくる */
 @property --intro-hole {
