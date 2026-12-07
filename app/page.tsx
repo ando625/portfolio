@@ -2,6 +2,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { BubbleField } from '../components/bubbles/BubbleField';
 import { Container } from '../components/layout/Container';
+import { IntroCurtain } from '../components/motion/IntroCurtain';
 import { SectionHeading } from '../components/ui/Section';
 import { WorkCard } from '../components/works/WorkCard';
 import { WorkScroller, type ScrollerItem } from '../components/works/WorkScroller';
@@ -25,11 +26,12 @@ export default function Home() {
   });
   return (
     <>
+      <IntroCurtain />
       {/* 1画面目と代表作（ADR-0005・AURORA GLASS）。オーロラの背景を、ヘッダーの下から代表作のうしろまで敷く */}
       <div className="relative isolate -mt-16">
         <div
           aria-hidden="true"
-          className="absolute inset-x-0 top-0 -z-10 h-[100svh] overflow-hidden [mask-image:linear-gradient(to_bottom,#000_80%,transparent)] md:aspect-[1602/982] md:h-auto"
+          className="intro-world absolute inset-x-0 top-0 -z-10 h-[100svh] overflow-hidden [mask-image:linear-gradient(to_bottom,#000_80%,transparent)] md:aspect-[1602/982] md:h-auto"
         >
           <Image
             src="/bubbles/hero-aurora-cords-3.webp"
