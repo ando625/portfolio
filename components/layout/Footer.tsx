@@ -7,9 +7,14 @@ export function Footer() {
     <footer className="border-line/60 mt-24 border-t">
       <Container className="text-mute flex flex-wrap items-center justify-between gap-4 py-8 text-sm">
         <p>© {new Date().getFullYear()} ando-studio</p>
-        <Link href={CONTACT_PATH} className="hover:text-ink underline underline-offset-4">
-          お問い合わせ
-        </Link>
+        <div className="flex gap-6">
+          <Link href="/process/" className="hover:text-ink underline underline-offset-4">
+            制作の流れ
+          </Link>
+          <Link href={CONTACT_PATH} className="hover:text-ink underline underline-offset-4">
+            お問い合わせ
+          </Link>
+        </div>
       </Container>
     </footer>
   );

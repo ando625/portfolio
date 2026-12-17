@@ -6,9 +6,11 @@ import { CONTACT_PATH } from '../../lib/contact.ts';
 
 // メニュー（docs/spec.md）。日本語を大きく、英語を小さく添える（2026-11-26 本人が決めた）。
 // お問い合わせは、狭い画面ではロゴと並びきらないので出さない（フッターとトップの下から移れる）。
-const NAV: { href: string; en: string; ja: string; wide?: boolean }[] = [
+// 制作の流れも、スマートフォンの幅では出さない（フッターから移れる）。
+const NAV: { href: string; en: string; ja: string; wide?: boolean; mid?: boolean }[] = [
   { href: '/works/', en: 'WORKS', ja: '制作実績' },
   { href: '/services/', en: 'SERVICES', ja: 'できること' },
+  { href: '/process/', en: 'PROCESS', ja: '制作の流れ', mid: true },
   { href: '/about/', en: 'ABOUT', ja: 'プロフィール' },
   { href: CONTACT_PATH, en: 'CONTACT', ja: 'お問い合わせ', wide: true },
 ];
@@ -21,7 +23,7 @@ export function NavLinks() {
       {NAV.map((item) => {
         const current = pathname.startsWith(item.href);
         return (
-          <li key={item.href} className={item.wide ? 'hidden lg:block' : undefined}>
+          <li key={item.href} className={item.wide ? 'hidden lg:block' : item.mid ? 'hidden sm:block' : undefined}>
             <Link
               href={item.href}
               aria-current={current ? 'page' : undefined}
