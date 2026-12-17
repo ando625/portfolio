@@ -22,6 +22,27 @@ function readInventory(): Map<string, Row> {
   return rows;
 }
 
+// 4 の例外: docs/update-policy.md の「例外の記録」の2列目に `部品@版` で書いた版（`@next/*@16.5.2` のように `/*` も使える）
+function readCooldownExceptions(): { name: string; version: string }[] {
+  const text = readFileSync('docs/update-policy.md', 'utf8');
+  const section = text.split('## 例外の記録')[1]?.split(/\n## /)[0] ?? '';
+  const list: { name: string; version: string }[] = [];
+  for (const line of section.split('\n')) {
+    const cell = line.split('|')[2] ?? '';
+    for (const [, spec] of cell.matchAll(/`([^`]+@[^`@]+)`/g)) {
+      const at = spec!.lastIndexOf('@');
+      list.push({ name: spec!.slice(0, at), version: spec!.slice(at + 1) });
+    }
+  }
+  return list;
+}
+
+function isCooldownException(name: string, version: string, list: { name: string; version: string }[]) {
+  return list.some(
+    (x) => x.version === version && (x.name.endsWith('/*') ? name.startsWith(x.name.slice(0, -1)) : x.name === name),
+  );
+}
+
 const pkg = JSON.parse(readFileSync('package.json', 'utf8'));
 const direct: Record<string, string> = { ...pkg.dependencies, ...pkg.devDependencies };
 const lock = JSON.parse(readFileSync('package-lock.json', 'utf8'));
@@ -69,6 +90,7 @@ async function local() {
 
 async function remote() {
   const now = Date.now();
+  const exceptions = readCooldownExceptions();
   const entries = Object.entries(lock.packages as Record<string, { version?: string; link?: boolean }>)
     .filter(([path, p]) => path.startsWith('node_modules/') && p.version && !p.link)
     .map(([path, p]) => ({ name: path.slice(path.lastIndexOf('node_modules/') + 13), version: p.version! }));
@@ -98,7 +120,11 @@ async function remote() {
       }
       // 4 できたばかりの版
       const published = meta.time?.[e.version];
-      if (published && now - Date.parse(published) < MIN_AGE_DAYS * 864e5) {
+      if (
+        published &&
+        now - Date.parse(published) < MIN_AGE_DAYS * 864e5 &&
+        !isCooldownException(e.name, e.version, exceptions)
+      ) {
         problems.push(`${e.name}@${e.version}: 公開から${MIN_AGE_DAYS}日たっていない（${published.slice(0, 10)}）`);
       }
     }
