@@ -4,22 +4,19 @@ import { BubbleField } from '../components/bubbles/BubbleField';
 import { Container } from '../components/layout/Container';
 import { IntroCurtain } from '../components/motion/IntroCurtain';
 import { SectionHeading } from '../components/ui/Section';
-import { WorkCard } from '../components/works/WorkCard';
+import { WorkGrid } from '../components/works/WorkGrid';
 import { buildBubbles } from '../lib/bubbles.ts';
 import { CATEGORY_DESCRIPTIONS, CATEGORY_LABELS } from '../lib/categories.ts';
 import { CONTACT_PATH } from '../lib/contact.ts';
-import { getActiveCategories, getPublishedWorks, getWorkBySlug } from '../lib/works.ts';
-
-// 代表作（docs/spec.md のトップ）
-const FEATURED_SLUG = 'qrorder';
+import { getActiveCategories, getPublishedWorks } from '../lib/works.ts';
 
 export default function Home() {
-  const bubbles = buildBubbles(getPublishedWorks());
-  const featured = getWorkBySlug(FEATURED_SLUG);
+  const works = getPublishedWorks();
+  const bubbles = buildBubbles(works);
   return (
     <>
       <IntroCurtain />
-      {/* 1画面目と代表作（ADR-0005・AURORA GLASS）。オーロラの背景を、ヘッダーの下から代表作のうしろまで敷く */}
+      {/* 1画面目（ADR-0005・AURORA GLASS）。オーロラの背景を、ヘッダーの下から制作実績のうしろまで敷く */}
       <div className="relative isolate -mt-16">
         <div
           aria-hidden="true"
@@ -79,7 +76,7 @@ export default function Home() {
         </section>
       </div>
 
-      {/* 下の方（代表作から下）。上の玉と組紐に合わせた背景を敷き、上の端は透かして1画面目の背景につなげる */}
+      {/* 下の方（制作実績から下）。上の玉と組紐に合わせた背景を敷き、上の端は透かして1画面目の背景につなげる */}
       <div className="relative isolate pb-10">
         <div
           aria-hidden="true"
@@ -96,17 +93,17 @@ export default function Home() {
           <div className="from-night/85 via-night/45 absolute inset-0 bg-gradient-to-r via-45% to-transparent" />
         </div>
 
-        {featured && (
+        {/* 左右から出るカードが、画面の横にはみ出してスクロールを作らないようにする */}
+        <div className="overflow-x-clip">
           <Container className="pt-12 md:pt-4">
-            <SectionHeading en="FEATURED" ja="代表作" />
-            <div className="mt-8" data-reveal>
-              <WorkCard work={featured} size="wide" />
-            </div>
+            <SectionHeading en="WORKS" ja="制作実績" />
+            <p className="text-mute mt-4 text-sm leading-7">すべて個人で企画・制作した、自主制作の Web アプリです。</p>
+            <WorkGrid works={works} varied />
             <Link href="/works/" className="text-ruri mt-8 inline-block underline underline-offset-4">
               制作実績をすべて見る
             </Link>
           </Container>
-        )}
+        </div>
 
         <Container className="mt-20">
           <SectionHeading en="SERVICES" ja="対応できること" />
