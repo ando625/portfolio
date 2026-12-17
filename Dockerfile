@@ -1,5 +1,5 @@
 # 開発・検査用のコンテナ（版は .nvmrc と同じにする。ずれは make check が止める）
-FROM node:26.13.1-trixie-slim
+FROM node:26.15.0-trixie-slim
 
 WORKDIR /app
 
