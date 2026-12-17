@@ -78,7 +78,7 @@ export default function ProcessPage() {
           <p className="mt-4 leading-8">「こんなものは作れる？」という段階のご相談でも大丈夫です。</p>
           <Link
             href={CONTACT_PATH}
-            className="aurora-button text-ink mt-6 inline-block rounded-full px-7 py-3 text-sm font-semibold"
+            className="contact-button mt-6 inline-block rounded-full px-7 py-3 text-sm font-semibold"
           >
             お問い合わせへ
           </Link>

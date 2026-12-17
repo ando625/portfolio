@@ -151,6 +151,22 @@ body {
     0 0 18px rgb(120 130 255 / 0.35);
 }
 
+/* 「お問い合わせへ」のボタン: 白い地に濃紺の文字で、いちばん目立たせる（2026-12-17 本人が決めた） */
+.contact-button {
+  border: 1px solid rgb(255 255 255 / 0.9);
+  background: #f7f9ff;
+  color: var(--color-night);
+  box-shadow: 0 0 18px rgb(141 184 255 / 0.25);
+  transition:
+    box-shadow 0.25s ease,
+    background-color 0.25s ease;
+}
+.contact-button:hover,
+.contact-button:focus-visible {
+  background: #ffffff;
+  box-shadow: 0 0 26px rgb(141 184 255 / 0.55);
+}
+
 /* 映り込み: 左上の光と、右下の細い反射 */
 .glass-shine {
   pointer-events: none;

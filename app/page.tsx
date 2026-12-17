@@ -131,7 +131,7 @@ export default function Home() {
             </div>
             <Link
               href={CONTACT_PATH}
-              className="aurora-button text-ink inline-block shrink-0 rounded-full px-7 py-3 text-sm font-semibold"
+              className="contact-button inline-block shrink-0 rounded-full px-7 py-3 text-sm font-semibold"
             >
               お問い合わせへ
             </Link>
