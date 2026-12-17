@@ -17,10 +17,13 @@ export function DecorBubble({
   ref,
   item,
   float = false,
+  turn,
 }: {
   ref?: Ref<HTMLDivElement>;
   item: DecorItem;
   float?: boolean;
+  /** オープニングで出る順番（0 から） */
+  turn: number;
 }) {
   const narrow = item.narrow;
   const style = {
@@ -43,7 +46,8 @@ export function DecorBubble({
         height={400}
         sizes="(min-width: 768px) 28vw, 30vw"
         loading="eager"
-        className={`size-full scale-[1.08] object-contain ${item.kind === 'small' ? 'opacity-80' : ''}`}
+        style={{ '--turn': turn } as CSSProperties}
+        className={`intro-ball size-full scale-[1.08] object-contain ${item.kind === 'small' ? 'opacity-80' : ''}`}
       />
     </div>
   );

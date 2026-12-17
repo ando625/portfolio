@@ -23,22 +23,22 @@ export default function Home() {
           className="intro-world absolute inset-x-0 top-0 -z-10 h-[100svh] overflow-hidden [mask-image:linear-gradient(to_bottom,#000_80%,transparent)] md:aspect-[1602/982] md:h-auto"
         >
           <Image
-            src="/bubbles/hero-aurora-cords-3.webp"
+            src="/bubbles/hero-aurora-cords.webp"
             alt=""
             fill
             priority
             sizes="100vw"
             className="object-cover object-bottom"
           />
-          {/* 画像の右上にある暗い帯の境目を、ヘッダーの下でなめらかにつなぐ（左上の組紐は暗くしない） */}
-          <div className="from-night via-night/70 absolute top-0 right-0 left-[45%] h-[9%] bg-gradient-to-b to-transparent [mask-image:linear-gradient(to_right,transparent,#000_20%)]" />
+          {/* 画像の上の端にある暗い帯の境目を、ヘッダーの下でなめらかにつなぐ */}
+          <div className="from-night via-night/70 absolute inset-x-0 top-0 h-[9%] bg-gradient-to-b to-transparent" />
           {/* 左の文字を読みやすくするため、左側だけ光を抑える */}
           <div className="from-night/75 via-night/25 absolute inset-0 bg-gradient-to-r via-35% to-transparent" />
         </div>
 
         {/* 広い画面では、デザイン案と同じ 1672:610 の枠に、幅に対する割合（cqw）で置く */}
         <section className="@container relative overflow-hidden pt-16 md:aspect-[1672/640] md:pt-0">
-          <div className="relative z-20 px-5 pt-10 sm:px-8 md:absolute md:top-[6.8cqw] md:left-[8.4cqw] md:w-[19cqw] md:p-0">
+          <div className="intro-late relative z-20 px-5 pt-10 sm:px-8 md:absolute md:top-[6.8cqw] md:left-[8.4cqw] md:w-[19cqw] md:p-0">
             <h1 className="font-serif text-5xl leading-[1.25] tracking-[0.08em] whitespace-nowrap sm:text-6xl md:text-[max(2.2rem,4.1cqw)]">
               想像を、
               <br />
@@ -77,7 +77,7 @@ export default function Home() {
       </div>
 
       {/* 下の方（制作実績から下）。上の玉と組紐に合わせた背景を敷き、上の端は透かして1画面目の背景につなげる */}
-      <div className="relative isolate pb-10">
+      <div className="intro-late relative isolate pb-10">
         <div
           aria-hidden="true"
           className="absolute inset-0 -z-10 [mask-image:linear-gradient(to_bottom,transparent,#000_14%,#000_80%,transparent)]"

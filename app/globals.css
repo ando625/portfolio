@@ -211,97 +211,220 @@ body {
 }
 
 /* トップのオープニング（components/motion/IntroCurtain.tsx）。
-   0〜1.5秒: 暗い中にロゴが浮かぶ／1.1〜2.0秒: ロゴに光が走る／1.9〜2.5秒: ロゴが消える／2.4秒〜: 真ん中から穴が広がり、1画面目が見えてくる
-   穴は、ふちのぼかし（12%）の分だけマイナスから始める。0% から始めると、ぼかしの所が最初から透けてロゴに穴が開く */
-@property --intro-hole {
-  syntax: '<percentage>';
-  inherits: false;
-  initial-value: -12%;
+   0.4〜2.6秒: 水面からロゴが浮かぶ／2.8〜5秒: ネオンのように1文字ずつ灯る／4.7秒〜: 玉の場所を空ける／
+   --intro-balls から: ガラス玉が --intro-gap ごとに1個ずつ灯る／--intro-site から: ロゴが左上へ移り、サイト全体が見える。
+   隠すのは動きの前だけ（fill は backwards）なので、終わったあとのホバーなどの邪魔をしない */
+:root {
+  --intro-balls: 5.6s;
+  --intro-gap: 0.8s;
+  /* 玉は広い画面で7個、スマートフォンで5個。最後の玉が灯るころに始める */
+  --intro-site: 10.8s;
 }
-.intro-curtain {
-  position: fixed;
-  inset: 0;
-  z-index: 60;
-  display: grid;
-  place-items: center;
-  pointer-events: none;
-  background: radial-gradient(60rem 40rem at 50% 50%, var(--color-night-2), #050a1e 70%);
-  mask-image: radial-gradient(circle at 50% 50%, transparent var(--intro-hole), #000 calc(var(--intro-hole) + 12%));
-  animation: intro-open 1.3s cubic-bezier(0.65, 0, 0.35, 1) 2.4s forwards;
+@media (max-width: 767px) {
+  :root {
+    --intro-site: 9.2s;
+  }
 }
-.intro-logo {
-  position: relative;
-  width: min(72vw, 560px);
-  opacity: 0;
-  animation:
-    intro-logo-in 1.3s cubic-bezier(0.22, 1, 0.36, 1) 0.2s forwards,
-    intro-logo-out 0.6s ease-in 1.9s forwards;
-}
-.intro-logo-shine {
+.intro-stage {
+  /* 着く場所は、ヘッダーのロゴと同じにする（components/layout/Header.tsx） */
+  --to-left: 1rem;
+  --to-width: 110.5px;
+  /* 玉が出ている間の高さ。玉と重ならない所（スマートフォンは玉の上、広い画面は玉の下） */
+  --room: 27svh;
   position: absolute;
-  inset: 0;
-  background: linear-gradient(105deg, transparent 35%, rgb(255 255 255 / 0.85) 50%, transparent 65%) no-repeat;
-  background-size: 250% 100%;
-  background-position: 120% 0;
-  mask: url('/brand/logo.webp') center / contain no-repeat;
-  mix-blend-mode: screen;
-  animation: intro-shine 0.9s ease-in-out 1.1s forwards;
+  top: 50svh;
+  left: 50%;
+  z-index: 60;
+  width: min(66vw, 520px);
+  translate: -50% -50%;
+  pointer-events: none;
+  visibility: hidden;
+  animation:
+    intro-room 1.3s cubic-bezier(0.65, 0, 0.35, 1) 4.7s forwards,
+    intro-fly 1.3s cubic-bezier(0.65, 0, 0.2, 1) var(--intro-site) forwards,
+    intro-show calc(var(--intro-site) + 2s) linear;
 }
-/* 幕のうしろで、1画面目の背景が少し大きい所から戻ってくる（世界が広がって見える） */
-html:not(.intro-skip) .intro-world {
-  animation: intro-world 1.8s cubic-bezier(0.22, 1, 0.36, 1) 2.3s both;
+@media (min-width: 640px) {
+  .intro-stage {
+    --to-left: 2rem;
+    --to-width: 132.6px;
+  }
 }
-@keyframes intro-logo-in {
+@media (min-width: 768px) {
+  .intro-stage {
+    --to-left: 6.6vw;
+    --room: 82svh;
+  }
+}
+@keyframes intro-show {
+  from,
+  to {
+    visibility: visible;
+  }
+}
+@keyframes intro-room {
+  to {
+    top: var(--room);
+  }
+}
+@keyframes intro-fly {
+  from {
+    top: var(--room);
+  }
+  to {
+    top: 32px;
+    left: var(--to-left);
+    width: var(--to-width);
+    translate: 0 -50%;
+  }
+}
+.intro-rise,
+.intro-mirror {
+  overflow: hidden;
+}
+.intro-rise {
+  animation: intro-glow 3s ease-out 2.8s backwards;
+}
+.intro-stage .logo-letter {
+  animation:
+    intro-rise 1.5s cubic-bezier(0.16, 1, 0.3, 1) calc(0.5s + var(--i) * 0.07s) backwards,
+    intro-neon 1s steps(1, end) calc(2.9s + var(--light) * 0.12s) backwards;
+}
+@keyframes intro-rise {
+  from {
+    transform: translateY(156px);
+  }
+}
+@keyframes intro-neon {
+  0% {
+    opacity: 0.16;
+  }
+  20% {
+    opacity: 1;
+  }
+  30% {
+    opacity: 0.2;
+  }
+  42% {
+    opacity: 0.85;
+  }
+  52% {
+    opacity: 0.25;
+  }
+  64%,
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes intro-glow {
+  from {
+    filter: drop-shadow(0 0 0 rgb(120 150 255 / 0));
+  }
+  45%,
+  70% {
+    filter: drop-shadow(0 0 16px rgb(120 150 255 / 0.9));
+  }
+  to {
+    filter: drop-shadow(0 0 0 rgb(120 150 255 / 0));
+  }
+}
+/* 水面の光の線と、映り込み。玉が出る前に消える */
+.intro-water,
+.intro-mirror {
+  position: absolute;
+  top: 100%;
+  opacity: 0;
+}
+.intro-water {
+  left: 50%;
+  width: min(96vw, 900px);
+  height: 2px;
+  translate: -50% 0;
+  background: linear-gradient(90deg, transparent, rgb(170 200 255 / 0.9), transparent);
+  animation: intro-water 4.6s ease-in-out 0.1s;
+}
+.intro-mirror {
+  left: 0;
+  width: 100%;
+  transform: scaleY(-0.7);
+  translate: 0 -14%;
+  filter: blur(1.5px);
+  mask-image: linear-gradient(to top, #000, transparent 75%);
+  animation: intro-mirror 4.6s ease-in-out 0.1s;
+}
+@keyframes intro-water {
   from {
     opacity: 0;
-    filter: blur(12px);
-    transform: scale(0.94);
+    scale: 0 1;
   }
-  to {
+  14%,
+  70% {
     opacity: 1;
-    filter: blur(0);
-    transform: scale(1);
+    scale: 1 1;
   }
 }
-@keyframes intro-logo-out {
-  from {
-    opacity: 1;
-    transform: scale(1);
+@keyframes intro-mirror {
+  14%,
+  70% {
+    opacity: 0.4;
   }
-  to {
+}
+/* ガラス玉。1個ずつ、少し下から浮かびながら灯る */
+.intro-ball {
+  animation: intro-ball 1.7s ease-out calc(var(--intro-balls) + var(--turn) * var(--intro-gap)) backwards;
+}
+@keyframes intro-ball {
+  0% {
     opacity: 0;
-    transform: scale(1.08);
+    translate: 0 48px;
+    filter: brightness(2.2);
+  }
+  16% {
+    opacity: 0.75;
+  }
+  24% {
+    opacity: 0.2;
+  }
+  38% {
+    opacity: 0.9;
+  }
+  46% {
+    opacity: 0.5;
+  }
+  62% {
+    opacity: 1;
   }
 }
-@keyframes intro-shine {
-  to {
-    background-position: -20% 0;
-  }
+/* 最後に見えてくるもの（1画面目の背景・文字・ヘッダー・下の方） */
+.intro-world,
+.intro-late,
+body:has(.intro-stage) > :is(header, footer) {
+  animation: intro-late 1.1s ease-out calc(var(--intro-site) + 0.8s) backwards;
 }
-@keyframes intro-open {
-  to {
-    --intro-hole: 150%;
-    visibility: hidden;
-  }
+.intro-world {
+  animation-duration: 1.8s;
+  animation-delay: var(--intro-site);
 }
-@keyframes intro-world {
+@keyframes intro-late {
   from {
-    transform: scale(1.15);
-    filter: brightness(0.5);
-  }
-  to {
-    transform: scale(1);
-    filter: brightness(1);
+    opacity: 0;
   }
 }
-.intro-skip .intro-curtain {
+.intro-skip .intro-stage {
   display: none;
 }
+.intro-skip :is(.intro-ball, .intro-world, .intro-late),
+.intro-skip body:has(.intro-stage) > :is(header, footer) {
+  animation: none;
+}
 @media (prefers-reduced-motion: reduce) {
-  .intro-curtain {
+  .intro-stage {
     display: none;
   }
-  html:not(.intro-skip) .intro-world {
+  .intro-ball,
+  .intro-world,
+  .intro-late,
+  body:has(.intro-stage) > :is(header, footer) {
     animation: none;
   }
 }

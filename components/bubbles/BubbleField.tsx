@@ -41,6 +41,8 @@ export function BubbleField({ bubbles }: { bubbles: BubbleData[] }) {
   const els = useRef<(HTMLElement | null)[]>([]);
   const [pop, setPop] = useState<{ x: number; y: number; index: number } | null>(null);
   const decor = useMemo(() => decorFor(bubbles.map((b) => b.kind)), [bubbles]);
+  // オープニングで出る順番。スマートフォンで出さない飾りを後ろにして、間が空かないようにする
+  const turns = useMemo(() => [...decor].sort((a, b) => Number(!a.narrow) - Number(!b.narrow)), [decor]);
   const places: Place[] = useMemo(() => [...bubbles.map((b) => SLOT[b.kind]), ...decor], [bubbles, decor]);
 
   useLayoutEffect(() => {
@@ -174,6 +176,7 @@ export function BubbleField({ bubbles }: { bubbles: BubbleData[] }) {
           }}
           popping={pop?.index === i}
           float={mode === 'float'}
+          turn={i}
           onClick={(e) => onBubbleClick(e, i, b.href)}
         />
       ))}
@@ -185,9 +188,10 @@ export function BubbleField({ bubbles }: { bubbles: BubbleData[] }) {
             els.current[bubbles.length + k] = el;
           }}
           float={mode === 'float'}
+          turn={bubbles.length + turns.indexOf(d)}
         />
       ))}
-      <p className="text-mute z-20 flex items-center gap-3 text-sm md:absolute md:top-[33cqw] md:left-[9.3cqw] md:text-[max(0.75rem,0.95cqw)] md:leading-7">
+      <p className="intro-late text-mute z-20 flex items-center gap-3 text-sm md:absolute md:top-[33cqw] md:left-[9.3cqw] md:text-[max(0.75rem,0.95cqw)] md:leading-7">
         {mode === 'physics' && (
           <svg
             aria-hidden="true"

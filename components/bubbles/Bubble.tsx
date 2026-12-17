@@ -14,6 +14,8 @@ type Props = {
   ref?: Ref<HTMLAnchorElement>;
   popping?: boolean;
   float?: boolean;
+  /** オープニングで出る順番（0 から） */
+  turn: number;
   onClick?: MouseEventHandler<HTMLAnchorElement>;
 };
 
@@ -36,7 +38,7 @@ function KindIcon({ kind }: { kind: BubbleKind }) {
 }
 
 /** 作品のガラスのバブル1つ。ふつうのリンクなので、動きが無くても押せば移る */
-export function Bubble({ data, ref, popping = false, float = false, onClick }: Props) {
+export function Bubble({ data, ref, popping = false, float = false, turn, onClick }: Props) {
   const glass = GLASS[data.kind];
   // スマートフォンでは縦に並べ、広い画面では完成イメージの場所に置く（scene.ts）
   const style = placeVars(SLOT[data.kind]) as CSSProperties;
@@ -50,7 +52,8 @@ export function Bubble({ data, ref, popping = false, float = false, onClick }: P
       className={`group relative z-10 block size-[min(84vw,360px)] shrink-0 rounded-full md:absolute md:top-[var(--t)] md:left-[var(--l)] md:size-[var(--d)] ${float ? 'bubble-float' : ''}`}
     >
       <span
-        className={`relative block size-full transition-[transform,opacity] duration-300 ease-out ${
+        style={{ '--turn': turn } as CSSProperties}
+        className={`intro-ball relative block size-full transition-[transform,opacity] duration-300 ease-out ${
           popping ? 'scale-125 opacity-0' : 'group-hover:scale-[1.03] group-focus-visible:scale-[1.03]'
         }`}
       >
