@@ -34,7 +34,7 @@ export default function ContactPage() {
         </section>
         <section className="mt-10 max-w-3xl">
           <h2 className="text-lg font-bold">修正について</h2>
-          <p className="mt-3 leading-8">修正は1回まで無料です。2回目からは、別途料金をいただきます。</p>
+          <p className="mt-3 leading-8">修正は2回まで無料です。3回目からは、別途料金をいただきます。</p>
         </section>
       </Container>
     </>
