@@ -46,4 +46,4 @@
 - 名前の出し方: 屋号の ando-studio だけを出す（2026-11-21 に本人が決めた）
 
 ## 未決定
-- Google フォームの URL（フォームを作ったら Contact のページを作る。手順は `docs/how-to-contact-form.md`）
+- なし（2026-12-17）

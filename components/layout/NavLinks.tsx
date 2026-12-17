@@ -2,13 +2,15 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import { CONTACT_PATH } from '../../lib/contact.ts';
 
 // メニュー（docs/spec.md）。日本語を大きく、英語を小さく添える（2026-11-26 本人が決めた）。
-// Contact（お問い合わせ）は Google フォームができてから足す（リンク切れや仮の URL を置かないため）。
-const NAV = [
+// お問い合わせは、狭い画面ではロゴと並びきらないので出さない（フッターとトップの下から移れる）。
+const NAV: { href: string; en: string; ja: string; wide?: boolean }[] = [
   { href: '/works/', en: 'WORKS', ja: '制作実績' },
   { href: '/services/', en: 'SERVICES', ja: 'できること' },
   { href: '/about/', en: 'ABOUT', ja: 'プロフィール' },
+  { href: CONTACT_PATH, en: 'CONTACT', ja: 'お問い合わせ', wide: true },
 ];
 
 /** 今いるページのメニューは、下に光る線を引いて分かるようにする（読み上げソフトにも aria-current で伝える） */
@@ -19,7 +21,7 @@ export function NavLinks() {
       {NAV.map((item) => {
         const current = pathname.startsWith(item.href);
         return (
-          <li key={item.href}>
+          <li key={item.href} className={item.wide ? 'hidden lg:block' : undefined}>
             <Link
               href={item.href}
               aria-current={current ? 'page' : undefined}

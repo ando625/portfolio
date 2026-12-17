@@ -7,12 +7,12 @@ import { SectionHeading } from '../components/ui/Section';
 import { WorkCard } from '../components/works/WorkCard';
 import { buildBubbles } from '../lib/bubbles.ts';
 import { CATEGORY_DESCRIPTIONS, CATEGORY_LABELS } from '../lib/categories.ts';
+import { CONTACT_PATH } from '../lib/contact.ts';
 import { getActiveCategories, getPublishedWorks, getWorkBySlug } from '../lib/works.ts';
 
 // 代表作（docs/spec.md のトップ）
 const FEATURED_SLUG = 'qrorder';
 
-// 「お問い合わせへのボタン」は、Contact のページ（Google フォーム）ができてから足す
 export default function Home() {
   const bubbles = buildBubbles(getPublishedWorks());
   const featured = getWorkBySlug(FEATURED_SLUG);
@@ -121,6 +121,24 @@ export default function Home() {
           <Link href="/services/" className="text-ruri mt-8 inline-block underline underline-offset-4">
             対応できることを詳しく見る
           </Link>
+        </Container>
+
+        <Container className="mt-20">
+          <div
+            data-reveal
+            className="glass-panel flex flex-col items-start gap-6 rounded-2xl p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8"
+          >
+            <div>
+              <SectionHeading en="CONTACT" ja="お問い合わせ" />
+              <p className="text-mute mt-3 text-sm leading-7">制作のご相談は、こちらからお送りください。</p>
+            </div>
+            <Link
+              href={CONTACT_PATH}
+              className="aurora-button text-ink inline-block shrink-0 rounded-full px-7 py-3 text-sm font-semibold"
+            >
+              お問い合わせへ
+            </Link>
+          </div>
         </Container>
       </div>
     </>

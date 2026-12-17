@@ -136,7 +136,4 @@ type DesignDetails = {
 ## 検査
 `docs/setup-decisions.md` の D を見る。
 
-## 未決定
-- Google フォームの URL（それまで Contact のページとメニューの Contact は作らない）
-
 名前の出し方は、屋号の ando-studio だけに決めた（2026-11-21）。
