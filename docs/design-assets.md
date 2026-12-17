@@ -9,27 +9,34 @@
 ## 使っている素材
 | ファイル | 中身 | 使う場所 | 元の画像（作業フォルダの外） | 作った AI ツール | 規約を確かめた日 |
 |---|---|---|---|---|---|
-| `glass-main-blue.webp`（720px・49KB）・`glass-main-purple.webp`・`glass-main-green.webp`（560px）・`glass-main-flower.webp`（480px） | 青（羽根）・紫・緑（網目）・赤（白い花）のガラス玉 | WEB / APP のバブルと、DESIGN・AI MOTION の場所・花の大きめの飾り | 2026-11-25 に本人が会話で渡した4つ並びの画像（元のファイルは手元に無い）から切り出した | 未記入 | 未記入 |
-| `glass-deco-01.webp`〜`glass-deco-13.webp`（240px・10〜17KB） | 緑・水色・紫・金・桜色・赤の小さなガラス玉 13個 | トップの飾りのガラス玉（前の透明な小さな泡の代わり）。12 と 04 は各ページ上の飾りにも使う | `~/Downloads` の `*-1.png`〜`*-20.png` のうち13枚（対応は下） | 未記入 | 未記入 |
-| `public/brand/logo.webp`（748×168） | ロゴ（白い文字の ando-studio・CREATIVE DEVELOPMENT・金の線・右にガラス玉と組紐。透明な地） | 今は使っていない（2026-12-17 に、線で描いた SVG のロゴ `components/brand/Logo.tsx` に替えた） | 2026-11-26 に本人が会話で渡した画像（透明な地。元のファイルは手元に無い）。そのまま使い、余白だけ切った | 未記入 | 未記入 |
-| `hero-aurora-cords-3.webp`（1602×982・37KB） | `hero-aurora-cords-2.webp` の左上の組紐ととんぼ玉を、小さく角に寄せたもの | 今は使っていない（2026-12-17 に、左上の組紐が無い `hero-aurora-cords.webp` に戻した） | 2026-11-26 に本人が ChatGPT で作り、会話で渡した画像（元のファイルは手元に無い） | ChatGPT（プランは未記入） | 未記入 |
-| `hero-aurora-cords-2.webp`（1602×982・43KB） | `hero-aurora-cords.webp` に、左上の組紐ととんぼ玉を足したもの | 今は使っていない（`hero-aurora-cords-3.webp` に替えた） | 2026-11-26 に本人が ChatGPT で作り、会話で渡した画像（元のファイルは手元に無い） | ChatGPT（プランは未記入） | 未記入 |
-| `hero-aurora-cords.webp`（1602×981・29KB） | オーロラ・水面・奥の組紐ととんぼ玉。玉と文字の場所を空けた構図で作った | トップの1画面目と制作実績のうしろの背景（2026-12-17 から） | 2026-11-26 に本人が ChatGPT で作り、会話で渡した画像（元のファイルは手元に無い） | ChatGPT（プランは未記入） | 未記入 |
-| `cords-aurora-far.webp`（1671×941・78KB） | オーロラ・組紐・とんぼ玉。組紐と玉を奥（下）に置いた版 | 今は使っていない（`hero-aurora-cords.webp` に替えた） | 2026-11-26 に本人が会話で渡した画像（元のファイルは手元に無い） | 未記入 | 未記入 |
-| `cords-aurora.webp`（1672px・91KB） | オーロラ・紫と緑の組紐・ガラスのとんぼ玉 | 今は使っていない（組紐と玉が作品の玉に近すぎたため、`cords-aurora-far.webp` に替えた。元に戻せるよう残す） | 2026-11-25 に本人が会話で渡した画像（元のファイルは手元に無い） | 未記入 | 未記入 |
-| `cords-lower.webp`（1182×1331・65KB） | オーロラ・水面・組紐（上の玉と組紐に合わせて本人が作った） | トップの下の方（代表作から下）の背景 | 2026-11-25 に本人が会話で渡した画像（元のファイルは手元に無い） | 未記入 | 未記入 |
-| `aurora-orb-blue.webp`（720px・55KB） | 青のガラス玉。羽根の模様 | WEB / APP のバブル | `オーロラに浮かぶ幻想のクリスタル球.png` から切り出した | 未記入 | 未記入 |
-| `aurora-orb-flower.webp`（480px・27KB） | ばら色のガラス玉。桜の模様 | 大きめの飾りの泡 | 同上 | 未記入 | 未記入 |
-| `aurora-orb-purple.webp`（560px・38KB） | 紫のガラス玉。金の花と光の帯 | DESIGN の場所の飾り（作品ができたら DESIGN のバブル） | 同上 | 未記入 | 未記入 |
-| `aurora-orb-green.webp`（560px・45KB） | 緑のガラス玉。雪の結晶 | AI MOTION の場所の飾り（作品ができたら AI MOTION のバブル） | 同上 | 未記入 | 未記入 |
-| `bubble-blue.webp`（今は使っていない。2026-11-25 に `aurora-orb-*` へ替えた・720px・104KB） | 青のガラス玉。羽根引きの模様と金箔。中央は透明度30 | WEB / APP のバブル | `glass-assets/feather-transfer/blue-transfer-B.png`（模様の参照: `Glass/` のサファイア色の金箔マーブルガラス玉） | 未記入（本人に確かめる） | 未記入 |
-| `bubble-flower.webp`（今は使っていない。2026-11-25 に `aurora-orb-*` へ替えた・560px・66KB） | ばら色のガラス玉。桜と梅の花・細い糸の帯・金箔の模様。中央は透明度30 | 大きめの飾りの泡 | `glass-assets/pink-sakura-ai/pink-sakura-ai.png`（模様は AI の画像編集で描いた。見本: `Glass/桜と梅が舞う透明なガラス玉.png`） | 未記入 | 未記入 |
-| `bubble-small.webp`（200px・17KB） | 虹色の透明な小さな泡 | 小さな飾りの泡 | `Glass/虹色に輝く透明な球体.png` | 未記入 | 未記入 |
-| `bubble-purple.webp`（今は使っていない。2026-11-25 に `aurora-orb-*` へ替えた・560px・61KB） | 紫のガラス玉。星・光の帯・金箔の模様。中央は透明度30 | DESIGN の場所の飾り（作品ができたら DESIGN のバブル） | `glass-assets/purple-galaxy-ai/purple-galaxy-ai-1.png`（模様は AI の画像編集で描いた。見本: `Glass/紫水晶銀河のガラスオーブ.png`） | 未記入 | 未記入 |
-| `bubble-green.webp`（今は使っていない。2026-11-25 に `aurora-orb-*` へ替えた・560px・64KB） | 緑のガラス玉。雪の結晶・金箔の模様。中央は透明度30 | AI MOTION の場所の飾り（作品ができたら AI MOTION のバブル） | `glass-assets/green-snow-ai/green-snow-ai.png`（模様は AI の画像編集で描いた。見本: `Glass/エメラルドと金箔の雪華クリスタルオーブ.png`） | 未記入 | 未記入 |
-| `public/works/〔slug〕/cover.webp`（5作品・各 1600×900・31〜203KB） | 作品の世界を表す絵（ヘッダー画像）。日本神秘紀行・Digital Menu・JobMatch AI・CheckPoint AI・SNSアプリ | 制作実績の一覧の大きいカードと、作品の詳細ページの上 | 2026-11-26 に本人が `docs/work-cover-prompts.md` の指示文で作り、会話で渡した画像（1672×941。元のファイルは手元に無い） | ChatGPT（プランは未記入） | 未記入 |
-| `aurora.webp`（1672px・29KB） | 夜のオーロラと水面。文字もガラス玉も無い | トップ以外のページの上の背景（`components/layout/PageBackdrop.tsx`） | `幻想的な夜のオーロラと水面.png` | ChatGPT（AURORA GLASS の実装指示書に書いてあった。プランは未記入） | 未記入 |
-| `background.webp`（1672px・21KB） | 藍色の漆の台と、紫と緑の組紐 | 今は使っていない（2026-11-25 に `aurora.webp` へ替えた。元に戻せるよう残す） | `藍色漆面と組紐の静謐な情景.png` | 未記入 | 未記入 |
+| `glass-main-blue.webp`（720px・49KB）・`glass-main-purple.webp`・`glass-main-green.webp`（560px）・`glass-main-flower.webp`（480px） | 青（羽根）・紫・緑（網目）・赤（白い花）のガラス玉 | WEB / APP のバブルと、DESIGN・AI MOTION の場所・花の大きめの飾り | 2026-11-25 に本人が会話で渡した4つ並びの画像（元のファイルは手元に無い）から切り出した | ChatGPT | 2026-12-17 |
+| `glass-deco-01.webp`〜`glass-deco-13.webp`（240px・10〜17KB） | 緑・水色・紫・金・桜色・赤の小さなガラス玉 13個 | トップの飾りのガラス玉（前の透明な小さな泡の代わり）。12 と 04 は各ページ上の飾りにも使う | `~/Downloads` の `*-1.png`〜`*-20.png` のうち13枚（対応は下） | ChatGPT | 2026-12-17 |
+| `public/brand/logo.webp`（748×168） | ロゴ（白い文字の ando-studio・CREATIVE DEVELOPMENT・金の線・右にガラス玉と組紐。透明な地） | 今は使っていない（2026-12-17 に、線で描いた SVG のロゴ `components/brand/Logo.tsx` に替えた） | 2026-11-26 に本人が会話で渡した画像（透明な地。元のファイルは手元に無い）。そのまま使い、余白だけ切った | ChatGPT | 2026-12-17 |
+| `hero-aurora-cords-3.webp`（1602×982・37KB） | `hero-aurora-cords-2.webp` の左上の組紐ととんぼ玉を、小さく角に寄せたもの | 今は使っていない（2026-12-17 に、左上の組紐が無い `hero-aurora-cords.webp` に戻した） | 2026-11-26 に本人が ChatGPT で作り、会話で渡した画像（元のファイルは手元に無い） | ChatGPT | 2026-12-17 |
+| `hero-aurora-cords-2.webp`（1602×982・43KB） | `hero-aurora-cords.webp` に、左上の組紐ととんぼ玉を足したもの | 今は使っていない（`hero-aurora-cords-3.webp` に替えた） | 2026-11-26 に本人が ChatGPT で作り、会話で渡した画像（元のファイルは手元に無い） | ChatGPT | 2026-12-17 |
+| `hero-aurora-cords.webp`（1602×981・29KB） | オーロラ・水面・奥の組紐ととんぼ玉。玉と文字の場所を空けた構図で作った | トップの1画面目と制作実績のうしろの背景（2026-12-17 から） | 2026-11-26 に本人が ChatGPT で作り、会話で渡した画像（元のファイルは手元に無い） | ChatGPT | 2026-12-17 |
+| `cords-aurora-far.webp`（1671×941・78KB） | オーロラ・組紐・とんぼ玉。組紐と玉を奥（下）に置いた版 | 今は使っていない（`hero-aurora-cords.webp` に替えた） | 2026-11-26 に本人が会話で渡した画像（元のファイルは手元に無い） | ChatGPT | 2026-12-17 |
+| `cords-aurora.webp`（1672px・91KB） | オーロラ・紫と緑の組紐・ガラスのとんぼ玉 | 今は使っていない（組紐と玉が作品の玉に近すぎたため、`cords-aurora-far.webp` に替えた。元に戻せるよう残す） | 2026-11-25 に本人が会話で渡した画像（元のファイルは手元に無い） | ChatGPT | 2026-12-17 |
+| `cords-lower.webp`（1182×1331・65KB） | オーロラ・水面・組紐（上の玉と組紐に合わせて本人が作った） | トップの下の方（代表作から下）の背景 | 2026-11-25 に本人が会話で渡した画像（元のファイルは手元に無い） | ChatGPT | 2026-12-17 |
+| `aurora-orb-blue.webp`（720px・55KB） | 青のガラス玉。羽根の模様 | WEB / APP のバブル | `オーロラに浮かぶ幻想のクリスタル球.png` から切り出した | ChatGPT | 2026-12-17 |
+| `aurora-orb-flower.webp`（480px・27KB） | ばら色のガラス玉。桜の模様 | 大きめの飾りの泡 | 同上 | ChatGPT | 2026-12-17 |
+| `aurora-orb-purple.webp`（560px・38KB） | 紫のガラス玉。金の花と光の帯 | DESIGN の場所の飾り（作品ができたら DESIGN のバブル） | 同上 | ChatGPT | 2026-12-17 |
+| `aurora-orb-green.webp`（560px・45KB） | 緑のガラス玉。雪の結晶 | AI MOTION の場所の飾り（作品ができたら AI MOTION のバブル） | 同上 | ChatGPT | 2026-12-17 |
+| `bubble-blue.webp`（今は使っていない。2026-11-25 に `aurora-orb-*` へ替えた・720px・104KB） | 青のガラス玉。羽根引きの模様と金箔。中央は透明度30 | WEB / APP のバブル | `glass-assets/feather-transfer/blue-transfer-B.png`（模様の参照: `Glass/` のサファイア色の金箔マーブルガラス玉） | ChatGPT | 2026-12-17 |
+| `bubble-flower.webp`（今は使っていない。2026-11-25 に `aurora-orb-*` へ替えた・560px・66KB） | ばら色のガラス玉。桜と梅の花・細い糸の帯・金箔の模様。中央は透明度30 | 大きめの飾りの泡 | `glass-assets/pink-sakura-ai/pink-sakura-ai.png`（模様は AI の画像編集で描いた。見本: `Glass/桜と梅が舞う透明なガラス玉.png`） | ChatGPT | 2026-12-17 |
+| `bubble-small.webp`（200px・17KB） | 虹色の透明な小さな泡 | 小さな飾りの泡 | `Glass/虹色に輝く透明な球体.png` | ChatGPT | 2026-12-17 |
+| `bubble-purple.webp`（今は使っていない。2026-11-25 に `aurora-orb-*` へ替えた・560px・61KB） | 紫のガラス玉。星・光の帯・金箔の模様。中央は透明度30 | DESIGN の場所の飾り（作品ができたら DESIGN のバブル） | `glass-assets/purple-galaxy-ai/purple-galaxy-ai-1.png`（模様は AI の画像編集で描いた。見本: `Glass/紫水晶銀河のガラスオーブ.png`） | ChatGPT | 2026-12-17 |
+| `bubble-green.webp`（今は使っていない。2026-11-25 に `aurora-orb-*` へ替えた・560px・64KB） | 緑のガラス玉。雪の結晶・金箔の模様。中央は透明度30 | AI MOTION の場所の飾り（作品ができたら AI MOTION のバブル） | `glass-assets/green-snow-ai/green-snow-ai.png`（模様は AI の画像編集で描いた。見本: `Glass/エメラルドと金箔の雪華クリスタルオーブ.png`） | ChatGPT | 2026-12-17 |
+| `public/works/〔slug〕/cover.webp`（5作品・各 1600×900・31〜203KB） | 作品の世界を表す絵（ヘッダー画像）。日本神秘紀行・Digital Menu・JobMatch AI・CheckPoint AI・SNSアプリ | 制作実績の一覧の大きいカードと、作品の詳細ページの上 | 2026-11-26 に本人が `docs/work-cover-prompts.md` の指示文で作り、会話で渡した画像（1672×941。元のファイルは手元に無い） | ChatGPT | 2026-12-17 |
+| `aurora.webp`（1672px・29KB） | 夜のオーロラと水面。文字もガラス玉も無い | トップ以外のページの上の背景（`components/layout/PageBackdrop.tsx`） | `幻想的な夜のオーロラと水面.png` | ChatGPT | 2026-12-17 |
+| `background.webp`（1672px・21KB） | 藍色の漆の台と、紫と緑の組紐 | 今は使っていない（2026-11-25 に `aurora.webp` へ替えた。元に戻せるよう残す） | `藍色漆面と組紐の静謐な情景.png` | ChatGPT | 2026-12-17 |
+
+## 規約を確かめた結果（2026-12-17）
+- 本人の答え（2026-12-17）：この表の素材は、全部 ChatGPT で作った。
+- 確かめたページ：OpenAI の利用規約 https://openai.com/policies/terms-of-use/ （2026-01-01 から有効）と、使い方の決まり https://openai.com/policies/usage-policies/ （2026-11-20 から有効）。
+- 作った画像（Output）の権利は利用者のもの。OpenAI は自分の持つ権利を利用者に渡すと書いてある。商用利用やサイトへの掲載を禁じる決まりは無く、クレジットを書く義務も無い。無料プランと有料プランで違いは無い。
+- 守ること：AI で作った画像を「人が作った」と偽らない。OpenAI の名前やロゴを自分の看板のように使わない。実在の人の顔を、本物と間違えるような形で使わない。
+- 規約が変わることがあるので、新しい素材を足すときは、その日にもう一度確かめて日付を書く。
 
 ## 飾りのガラス玉の元の画像（`~/Downloads`）
 01 エメラルドの渦を纏う透明ガラス玉-15 / 02 ミントグリーンの輝くガラス玉-6 / 03 ミント色の羽根模様ガラス玉-2 / 04 ラベンダー渦巻きの輝くガラス玉-9 / 05 羽根と銀箔が舞うラベンダー水晶玉-1 / 06 金色と氷青の渦を抱く透明ガラス玉-16 / 07 桜と金彩が舞うガラス玉-18 / 08 桜と金彩の渦巻きガラス玉-7 / 09 桜色と金箔が舞うガラス玉-11 / 10 桜舞う紅玻璃の水晶玉-19 / 11 桜舞う深紅のガラスオーブ-20 / 12 紫の渦巻き煌めくガラス玉-10 / 13 紫の光を纏うガラス玉-13
