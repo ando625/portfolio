@@ -24,7 +24,7 @@ export default function ContactPage() {
           <a
             href={CONTACT_FORM_URL}
             rel="noopener noreferrer"
-            className="aurora-button text-ink mt-6 inline-block rounded-full px-7 py-3 text-sm font-semibold"
+            className="contact-button mt-6 inline-block rounded-full px-7 py-3 text-sm font-semibold"
           >
             フォームを開く
           </a>
