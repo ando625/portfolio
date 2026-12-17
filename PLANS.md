@@ -4,8 +4,8 @@
 
 ## 待っていること
 - [x] 最初の push（2026-12-17。`npm audit fix` は公開から7日以上の版だけで行い、Next.js 16.5.2 は `docs/update-policy.md` の例外の記録に書いた。GitHub Actions の ci は緑）
-- [ ] Cloudflare Pages に GitHub の `ando625/portfolio` をつなぐ（本人が画面で行う。設定は `docs/delivery-checklist.md` の「Cloudflare Pages の設定」）
-- [ ] 公開された `https://ando-studio.pages.dev` で、全ページ・404・セキュリティヘッダーを確かめる
+- [x] Cloudflare Pages に GitHub の `ando625/portfolio` をつないだ（2026-12-17。本人の Chrome で一緒に設定）
+- [x] 公開された `https://ando-studio.pages.dev` で、全ページ・404・セキュリティヘッダーを確かめた（2026-12-17）
 
 ## Phase 2 で作るもの
 - [ ] 土台（`docs/setup-decisions.md` の決定のとおり。Docker（アプリを箱に入れて動かす仕組み）・検査・CI（push のたびに自動で検査する仕組み）・文書）
@@ -21,7 +21,7 @@
 - [ ] ページのタイトル・説明文・OGP（SNS で共有したときの表示のこと）・`sitemap.xml`
 - [ ] `public/_headers`（Cloudflare Pages（無料でサイトを置ける場所のこと）でセキュリティ用のヘッダーを付ける設定）
 - [ ] 作品の追加手順書（`docs/how-to-add-work.md`）
-- [ ] 公開前のチェック（`docs/delivery-checklist.md`）を全部済ませて公開
+- [x] 公開前のチェック（`docs/delivery-checklist.md`）を全部済ませて公開（2026-12-17。`https://ando-studio.pages.dev`）
 
 ## デザインの見直し（2026-11-26 外部のレビューを受けて）
 レビューの要点: 世界観はできているが、装飾が強く「何を作れる人か」「どの作品が良いか」が伝わりにくい。

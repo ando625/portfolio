@@ -24,10 +24,10 @@
 - [x] `docs/security-design.md`（OWASP Top 10（Web の代表的な危険10種類のこと）にそった守り方）を書いた（2026-12-17）
 - [x] `public/_headers` を作った（中身は security-design.md に書く。2026-12-17：同じヘッダーで開き、CSP のエラーが出ないことを確かめた）
 - [x] GitHub の Secret scanning（GitHub が秘密を見つける仕組み）と Push protection（秘密を含む push を止める仕組み）を有効にした（リポジトリを公開する場合）（2026-12-17：`ando625/portfolio` は公開。両方とも有効）
-- [ ] `make ci` と GitHub Actions（GitHub 上で動く CI のこと）が緑
+- [x] `make ci` と GitHub Actions（GitHub 上で動く CI のこと）が緑（2026-12-17）
 
 ## Cloudflare Pages の設定
-- [ ] フレームワークの設定は「Next.js (Static HTML Export)」、ビルドのコマンドは `npx next build`、出力先は `out`
-- [ ] Node の版は `.nvmrc`（26.13.1）が使われている（ビルドのログで確かめる）
-- [ ] 本番のブランチは `main`。PR ごとのプレビューが作られる
-- [ ] 公開された URL で、全ページが開く（404 ページも）
+- [x] フレームワークの設定は「Next.js (Static HTML Export)」、ビルドのコマンドは `npx next build`、出力先は `out`（2026-12-17。プロジェクト名 `ando-studio`）
+- [x] Node の版は `.nvmrc`（26.13.1）が使われている（ビルドのログで確かめる）（2026-12-17：ログに node-v26.13.1）
+- [x] 本番のブランチは `main`。PR ごとのプレビューが作られる（2026-12-17：本番のブランチは `main`。プレビューは最初の PR で確かめる）
+- [x] 公開された URL で、全ページが開く（404 ページも）（2026-12-17：`https://ando-studio.pages.dev` の12ページが200、無い住所は404。セキュリティヘッダーも付いている。コンソールのエラーなし）
