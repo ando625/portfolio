@@ -211,11 +211,12 @@ body {
 }
 
 /* トップのオープニング（components/motion/IntroCurtain.tsx）。
-   0〜1.5秒: 暗い中にロゴが浮かぶ／1.1〜1.9秒: ロゴに光が走る／1.9秒〜: 真ん中から穴が広がり、1画面目が見えてくる */
+   0〜1.5秒: 暗い中にロゴが浮かぶ／1.1〜2.0秒: ロゴに光が走る／1.9〜2.5秒: ロゴが消える／2.4秒〜: 真ん中から穴が広がり、1画面目が見えてくる
+   穴は、ふちのぼかし（12%）の分だけマイナスから始める。0% から始めると、ぼかしの所が最初から透けてロゴに穴が開く */
 @property --intro-hole {
   syntax: '<percentage>';
   inherits: false;
-  initial-value: 0%;
+  initial-value: -12%;
 }
 .intro-curtain {
   position: fixed;
@@ -226,7 +227,7 @@ body {
   pointer-events: none;
   background: radial-gradient(60rem 40rem at 50% 50%, var(--color-night-2), #050a1e 70%);
   mask-image: radial-gradient(circle at 50% 50%, transparent var(--intro-hole), #000 calc(var(--intro-hole) + 12%));
-  animation: intro-open 1.3s cubic-bezier(0.65, 0, 0.35, 1) 1.9s forwards;
+  animation: intro-open 1.3s cubic-bezier(0.65, 0, 0.35, 1) 2.4s forwards;
 }
 .intro-logo {
   position: relative;
@@ -248,7 +249,7 @@ body {
 }
 /* 幕のうしろで、1画面目の背景が少し大きい所から戻ってくる（世界が広がって見える） */
 html:not(.intro-skip) .intro-world {
-  animation: intro-world 1.8s cubic-bezier(0.22, 1, 0.36, 1) 1.8s both;
+  animation: intro-world 1.8s cubic-bezier(0.22, 1, 0.36, 1) 2.3s both;
 }
 @keyframes intro-logo-in {
   from {
