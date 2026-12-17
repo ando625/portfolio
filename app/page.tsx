@@ -17,7 +17,7 @@ export default function Home() {
     <>
       <IntroCurtain />
       {/* 1画面目（ADR-0005・AURORA GLASS）。オーロラの背景を、ヘッダーの下から制作実績のうしろまで敷く */}
-      <div className="relative isolate -mt-16">
+      <div className="relative isolate -mt-16 overflow-x-clip">
         <div
           aria-hidden="true"
           className="intro-world absolute inset-x-0 top-0 -z-10 h-[100svh] overflow-hidden [mask-image:linear-gradient(to_bottom,#000_80%,transparent)] md:aspect-[1602/982] md:h-auto"
