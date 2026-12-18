@@ -227,17 +227,17 @@ body {
 }
 
 /* トップのオープニング（components/motion/IntroCurtain.tsx）。
-   0.4〜2.6秒: 水面からロゴが浮かぶ／2.8〜5秒: ネオンのように1文字ずつ灯る／4.9秒: ロゴが消える／
-   --intro-balls から: 青・緑・紫の玉が --intro-gap ごとに1つずつ現れて弾け、しぶきが水面に落ちて波紋になる／
-   --intro-site から: 夜明けのように下から景色が見えて、サイト全体が見える。
-   隠すのは動きの前と最中だけ（fill は backwards か、見えなくなって終わる）ので、終わったあとのホバーなどの邪魔をしない */
+   0.4〜2.6秒: 水面からロゴが浮かぶ／2.8〜5秒: ネオンのように1文字ずつ灯る／
+   --intro-site から: ロゴが左上へ移り、サイト全体（ガラス玉も）が見える。
+   隠すのは動きの前だけ（fill は backwards）なので、終わったあとのホバーなどの邪魔をしない */
 :root {
-  --intro-balls: 5.6s;
-  --intro-gap: 1.45s;
-  /* 最後の玉が弾けて、しぶきが水面に落ちるころに始める */
-  --intro-site: 10.4s;
+  /* ネオンが灯り終わるころに始める */
+  --intro-site: 5.3s;
 }
 .intro-stage {
+  /* 着く場所は、ヘッダーのロゴと同じにする（components/layout/Header.tsx） */
+  --to-left: 1rem;
+  --to-width: 110.5px;
   position: absolute;
   top: 50svh;
   left: 50%;
@@ -247,8 +247,19 @@ body {
   pointer-events: none;
   visibility: hidden;
   animation:
-    intro-out 0.7s ease-in 4.9s forwards,
-    intro-show 5.6s linear;
+    intro-fly 1.3s cubic-bezier(0.65, 0, 0.2, 1) var(--intro-site) forwards,
+    intro-show calc(var(--intro-site) + 2s) linear;
+}
+@media (min-width: 640px) {
+  .intro-stage {
+    --to-left: 2rem;
+    --to-width: 132.6px;
+  }
+}
+@media (min-width: 768px) {
+  .intro-stage {
+    --to-left: 6.6vw;
+  }
 }
 @keyframes intro-show {
   from,
@@ -256,10 +267,12 @@ body {
     visibility: visible;
   }
 }
-@keyframes intro-out {
+@keyframes intro-fly {
   to {
-    opacity: 0;
-    filter: blur(6px);
+    top: 32px;
+    left: var(--to-left);
+    width: var(--to-width);
+    translate: 0 -50%;
   }
 }
 .intro-rise,
@@ -312,7 +325,7 @@ body {
     filter: drop-shadow(0 0 0 rgb(120 150 255 / 0));
   }
 }
-/* ロゴの下の水面の光の線と、映り込み。ロゴが消える前に消える */
+/* 水面の光の線と、映り込み。玉が出る前に消える */
 .intro-water,
 .intro-mirror {
   position: absolute;
@@ -353,153 +366,26 @@ body {
     opacity: 0.4;
   }
 }
-/* 1画面目をおおう夜空。玉・しぶき・水面はこの中で動き、最後に下から上へ消えて（夜明け）サイトが見える */
-.intro-sky {
-  position: absolute;
-  inset: 0 0 auto;
-  z-index: 55;
-  height: 100svh;
-  overflow: hidden;
-  pointer-events: none;
-  visibility: hidden;
-  background: radial-gradient(120% 90% at 50% 40%, #16245c 0%, var(--color-night) 60%, #050a1e 100%);
-  animation:
-    intro-dawn 2s cubic-bezier(0.3, 0.6, 0.2, 1) var(--intro-site) forwards,
-    intro-show calc(var(--intro-site) + 2s) linear;
-}
-@keyframes intro-dawn {
-  /* はじめの形も書く（clip-path の none からは、なめらかに動かないため） */
-  from {
-    clip-path: inset(0 0 0 0);
-  }
-  to {
-    clip-path: inset(0 0 100% 0);
-  }
-}
-/* 玉が弾けたしぶきが落ちる水面（IntroCurtain.tsx の SEA と同じ高さ） */
-.intro-sea {
-  position: absolute;
-  top: 82svh;
-  left: 5%;
-  width: 90%;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, rgb(159 180 255 / 0.8), transparent);
-  opacity: 0;
-  animation: intro-sea 0.6s ease-out 4.9s forwards;
-}
-@keyframes intro-sea {
-  to {
-    opacity: 1;
-  }
-}
-/* 弾ける玉。--n 番目は --intro-balls + --n × --intro-gap に現れ、1秒後に弾ける */
-.intro-pop {
-  --at: calc(var(--intro-balls) + var(--n) * var(--intro-gap));
-  position: absolute;
-  width: 0;
-  height: 0;
-}
-.intro-pop > * {
-  position: absolute;
-  translate: -50% -50%;
-  opacity: 0;
-}
-.intro-pop-ball {
-  width: clamp(120px, 28vw, 40svh);
-  aspect-ratio: 1;
-  background: center / contain no-repeat;
-  animation: intro-pop 1.18s var(--at);
-}
-@keyframes intro-pop {
-  0% {
-    opacity: 0;
-    scale: 0.3;
-    animation-timing-function: cubic-bezier(0.2, 0.7, 0.2, 1);
-  }
-  42%,
-  85% {
-    opacity: 1;
-    scale: 1;
-  }
-  97% {
-    opacity: 1;
-    scale: 1.12;
-    filter: brightness(1.6);
-  }
-  100% {
-    opacity: 0;
-    scale: 1.3;
-  }
-}
-/* しぶき: 上へ跳ねてから、水面まで落ちる */
-.intro-drop {
-  border-radius: 50%;
-  background: var(--c);
-  box-shadow: 0 0 8px var(--c);
-  animation: intro-drop 1.1s calc(var(--at) + 1s);
-}
-@keyframes intro-drop {
-  0% {
-    opacity: 1;
-    transform: translate(0, 0);
-    animation-timing-function: cubic-bezier(0.2, 0.7, 0.4, 1);
-  }
-  35% {
-    opacity: 1;
-    transform: translate(calc(var(--dx) * 0.5), calc(var(--up) * -1));
-    animation-timing-function: ease-in;
-  }
-  100% {
-    opacity: 0.9;
-    transform: translate(calc(var(--dx) * 0.65), var(--land));
-  }
-}
-/* しぶきが落ちたところの波紋 */
-.intro-ripple {
-  top: var(--land);
-  width: 30vw;
-  aspect-ratio: 5 / 1;
-  border: 1.5px solid var(--c);
-  border-radius: 50%;
-  animation: intro-ripple 1.3s ease-out calc(var(--at) + 2s);
-}
-@keyframes intro-ripple {
-  0% {
-    opacity: 0;
-    scale: 0.1;
-  }
-  10% {
-    opacity: 1;
-    scale: 0.2;
-  }
-  100% {
-    opacity: 0;
-    scale: 2;
-  }
-}
-/* 夜明けで見えてくる景色は、はじめ少し明るく光り、ふつうの明るさに戻る。サイトの玉も順に光る */
-.intro-world {
-  animation: intro-light 2.2s ease-out var(--intro-site) backwards;
-}
-@keyframes intro-light {
-  from {
-    filter: brightness(1.8);
-  }
-}
+/* ガラス玉は、サイトと一緒に、少しずつずらして見えてくる */
 .intro-ball {
-  animation: intro-light 1.4s ease-out calc(var(--intro-site) + 0.4s + var(--turn) * 0.08s) backwards;
+  animation: intro-late 1.1s ease-out calc(var(--intro-site) + 0.6s + var(--turn) * 0.1s) backwards;
 }
-/* 文字・ヘッダー・下の方は、夜明けに合わせて見えてくる */
+/* 最後に見えてくるもの（1画面目の背景・文字・ヘッダー・下の方） */
+.intro-world,
 .intro-late,
 body:has(.intro-stage) > :is(header, footer) {
-  animation: intro-late 1.1s ease-out calc(var(--intro-site) + 0.3s) backwards;
+  animation: intro-late 1.1s ease-out calc(var(--intro-site) + 0.8s) backwards;
+}
+.intro-world {
+  animation-duration: 1.8s;
+  animation-delay: var(--intro-site);
 }
 @keyframes intro-late {
   from {
     opacity: 0;
   }
 }
-.intro-skip :is(.intro-stage, .intro-sky) {
+.intro-skip .intro-stage {
   display: none;
 }
 .intro-skip :is(.intro-ball, .intro-world, .intro-late),
@@ -507,8 +393,7 @@ body:has(.intro-stage) > :is(header, footer) {
   animation: none;
 }
 @media (prefers-reduced-motion: reduce) {
-  .intro-stage,
-  .intro-sky {
+  .intro-stage {
     display: none;
   }
   .intro-ball,

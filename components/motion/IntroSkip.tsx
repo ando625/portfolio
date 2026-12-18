@@ -3,7 +3,7 @@
 import { useLayoutEffect } from 'react';
 
 // オープニングが終わる時間（app/globals.css の時間より少し長くする）
-const END_MS = 13000;
+const END_MS = 9000;
 
 /** オープニングを、訪れた人の操作で終わらせる。一度見たら、サイトの中を移って戻っても出さない */
 export function IntroSkip() {
